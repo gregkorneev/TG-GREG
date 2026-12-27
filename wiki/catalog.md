@@ -1,0 +1,45 @@
+# Каталог файлов и проверок
+
+[Начало](README.md) · [Карта модели](animation.md) · [Сборка](build.md)
+
+Страницу обновляет `make wiki`. Для обработки скриптом используй `python3 -B tools/wiki.py --json`. Пути в JSON отсчитываются от корня проекта.
+
+Для пака используй TGS. В AEP редактируются слои и ключи, в SVG — первый кадр. Метрики относятся к текущим файлам и сохранённым локальным проверкам.
+
+## Standing · Navy
+
+**[Standing/Navy.tgs](../Standing/Navy.tgs)** · 23359 байт
+
+[After Effects](../Standing/Standing.aep) · [SVG](../Standing/Design/Navy.svg) · [JSON](../Standing/Design/Navy.json) · [PNG](../Standing/Design/Navy.png) · [WebP](../Standing/Preview/Navy.webp) · [Плеер](../Standing/index.html) · [Standing-v1.zip](../releases/Standing-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слои и контуры | 25 слоёв · 207 контуров |
+| Минимальное поле | 10 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,83131% |
+| Максимальная средняя ошибка RGB | 0,44225 из 255 |
+
+SHA-256 TGS `0c7c58bb13c0494904bbf3e69e883eacd999e234a9a0b2197fc645f6d40a1903`
+
+[Воспроизведение](../Standing/Tests/playback.json) · [After Effects](../Standing/Tests/AfterEffects.json) · [Bodymovin-TG](../Standing/Tests/Bodymovin-TG.json) · [Суммы файлов](../Standing/Tests/SHA256SUMS)
+
+## Seated · Laptop
+
+**[Seated/Laptop.tgs](../Seated/Laptop.tgs)** · 34321 байт
+
+[After Effects](../Seated/Seated.aep) · [SVG](../Seated/Design/Laptop.svg) · [JSON](../Seated/Design/Laptop.json) · [PNG](../Seated/Design/Laptop.png) · [WebP](../Seated/Preview/Laptop.webp) · [Плеер](../Seated/index.html) · [Seated-v1.zip](../releases/Seated-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слои и контуры | 40 слоёв · 372 контуров |
+| Минимальное поле | 16 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,86393% |
+| Максимальная средняя ошибка RGB | 0,62910 из 255 |
+
+SHA-256 TGS `19bcf10ea35230ff8124b418f684a66da4e6e3d948a04d2b5833fcbc1bb398f0`
+
+[Воспроизведение](../Seated/Tests/playback.json) · [After Effects](../Seated/Tests/AfterEffects.json) · [Bodymovin-TG](../Seated/Tests/Bodymovin-TG.json) · [Суммы файлов](../Seated/Tests/SHA256SUMS)
