@@ -1,9 +1,15 @@
 PYTHON ?= python3
 
-.PHONY: check publish
+.PHONY: check wiki check-wiki publish
 
-check:
+check: check-wiki
 	$(PYTHON) -B tools/check.py
+
+wiki:
+	$(PYTHON) -B tools/wiki.py --write
+
+check-wiki:
+	$(PYTHON) -B tools/wiki.py
 
 publish: check
 	@test "$$(git branch --show-current)" = main || { echo "Switch to main first"; exit 1; }

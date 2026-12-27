@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "Tests/SHA256SUMS"
+MODELS = (("Standing", "Navy"), ("Seated", "Laptop"))
 
 
 def verify_manifest(manifest, read_bytes):
@@ -107,7 +108,7 @@ if __name__ == "__main__":
     wardrobe = json.loads((ROOT / "Standing/Source/wardrobe.json").read_bytes())
     if set(wardrobe) != {"Navy"}:
         raise ValueError("Keep the Navy wardrobe")
-    for pose, movie in (("Standing", "Navy"), ("Seated", "Laptop")):
+    for pose, movie in MODELS:
         verify_model(ROOT / pose, movie)
         verify_archive(pose)
         rebuild(ROOT / pose, movie)

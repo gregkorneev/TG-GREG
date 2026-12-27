@@ -1,0 +1,158 @@
+"""Render the project catalog from local exports. Never modify animation files."""
+import argparse
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit
+
+from check import MODELS, ROOT
+
+WIKI = ROOT / "wiki"
+CATALOG = WIKI / "catalog.md"
+LABELS = {"aep": "After Effects", "svg": "SVG", "json": "JSON", "png": "PNG",
+          "webp": "WebP", "player": "Плеер"}
+
+
+def describe(pose, name):
+    folder = ROOT / pose
+    raw = (folder / f"{name}.tgs").read_bytes()
+    movie = json.loads(gzip.decompress(raw))
+    playback, = json.loads((folder / "Tests/playback.json").read_bytes())
+    frames = json.loads((folder / "Tests/AfterEffects.json").read_bytes())[name]
+    digest = sha256(raw).hexdigest()
+    if movie["nm"] != name or playback["sha256"] != digest:
+        raise ValueError(f"{pose}: сверьте TGS и Tests/playback.json")
+    if [f["frame"] for f in frames] != list(range(movie["ip"], movie["op"])):
+        raise ValueError(f"{pose}: неполный отчёт Tests/AfterEffects.json")
+
+    return {
+        "name": name,
+        "files": {
+            "tgs": f"{pose}/{name}.tgs",
+            "aep": f"{pose}/{pose}.aep",
+            "svg": f"{pose}/Design/{name}.svg",
+            "json": f"{pose}/Design/{name}.json",
+            "png": f"{pose}/Design/{name}.png",
+            "webp": f"{pose}/Preview/{name}.webp",
+            "player": f"{pose}/index.html",
+        },
+        "archives": [p.relative_to(ROOT).as_posix()
+                     for p in sorted((ROOT / "releases").glob(f"{pose}-v[0-9]*.zip"))],
+        "bytes": len(raw),
+        "sha256": digest,
+        "width": movie["w"],
+        "height": movie["h"],
+        "fps": movie["fr"],
+        "frames": movie["op"] - movie["ip"],
+        "layers": len(movie["layers"]),
+        "paths": playback["paths"],
+        "min_margin_px": playback["minimum_margin"],
+        "min_alpha_iou": min(f["alpha_iou"] for f in frames),
+        "max_rgb_mae": max(f["rgb_mae"] for f in frames),
+    }
+
+
+def markdown(models):
+    lines = [
+        "# Каталог файлов и проверок",
+        "",
+        "[Начало](README.md) · [Карта модели](animation.md) · [Сборка](build.md)",
+        "",
+        "Страницу обновляет `make wiki`. Для обработки скриптом используй "
+        "`python3 -B tools/wiki.py --json`. Пути в JSON отсчитываются от корня проекта.",
+        "",
+        "Для пака используй TGS. В AEP редактируются слои и ключи, в SVG — первый кадр. "
+        "Метрики относятся к текущим файлам и сохранённым локальным проверкам.",
+    ]
+    for pose, data in models.items():
+        files = data["files"]
+        links = [f"[{label}](../{files[key]})" for key, label in LABELS.items()]
+        archives = [f"[{Path(path).name}](../{path})" for path in data["archives"]]
+        tgs = files["tgs"]
+        overlap = f"{data['min_alpha_iou']:.5%}".replace(".", ",")
+        error = f"{data['max_rgb_mae']:.5f}".replace(".", ",")
+        lines.extend([
+            "",
+            f"## {pose} · {data['name']}",
+            "",
+            f"**[{tgs}](../{tgs})** · {data['bytes']} байт",
+            "",
+            " · ".join(links + archives),
+            "",
+            "| Параметр | Значение |",
+            "| --- | --- |",
+            f"| Холст | {data['width']} × {data['height']} |",
+            f"| Цикл | {data['frames']} кадров · {data['fps']} кадров/с · "
+            f"{data['frames'] / data['fps']:g} с |",
+            f"| Слои и контуры | {data['layers']} слоёв · {data['paths']} контуров |",
+            f"| Минимальное поле | {data['min_margin_px']} пикселей |",
+            f"| Минимальный IoU силуэтов в AE и tlottie | {overlap} |",
+            f"| Максимальная средняя ошибка RGB | {error} из 255 |",
+            "",
+            f"SHA-256 TGS `{data['sha256']}`",
+            "",
+            f"[Воспроизведение](../{pose}/Tests/playback.json) · "
+            f"[After Effects](../{pose}/Tests/AfterEffects.json) · "
+            f"[Bodymovin-TG](../{pose}/Tests/Bodymovin-TG.json) · "
+            f"[Суммы файлов](../{pose}/Tests/SHA256SUMS)",
+        ])
+    return "\n".join(lines) + "\n"
+
+
+def check_links():
+    # Wiki pages use inline Markdown links. Resolve paths without any network access.
+    pages = set(WIKI.rglob("*.md"))
+    index = WIKI / "README.md"
+    errors = []
+    graph = {}
+    for page in [ROOT / "AGENTS.md", ROOT / "README.md", *sorted(pages)]:
+        links = set()
+        for href in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
+            url = urlsplit(href)
+            if url.scheme or not url.path:
+                continue
+            path = (page.parent / unquote(url.path)).resolve()
+            if not path.is_relative_to(ROOT) or not path.exists():
+                errors.append(f"{page.relative_to(ROOT)} → {href}")
+            links.add(path)
+        graph[page] = links
+        if page.parent == ROOT and index not in links:
+            errors.append(f"{page.name} → wiki/README.md")
+    reachable = set()
+    pending = {index}
+    while pending:
+        page = pending.pop()
+        reachable.add(page)
+        pending.update((graph.get(page, set()) & pages) - reachable)
+    for page in sorted(pages - reachable):
+        errors.append(f"Нет пути от wiki/README.md к {page.relative_to(ROOT)}")
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true", help="refresh the Markdown catalog")
+    mode.add_argument("--json", action="store_true", help="emit current metadata as JSON")
+    args = parser.parse_args()
+    models = {pose: describe(pose, name) for pose, name in MODELS}
+    if args.json:
+        print(json.dumps(models, indent=2, ensure_ascii=False))
+        return
+    expected = markdown(models)
+    if not CATALOG.exists() or CATALOG.read_text(encoding="utf-8") != expected:
+        if not args.write:
+            raise ValueError("Каталог устарел. Выполните make wiki и проверьте изменения.")
+        CATALOG.write_text(expected, encoding="utf-8")
+    check_links()
+    print(f"Вики проверена. Поз в каталоге — {len(models)}. Локальные ссылки доступны.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError) as error:
+        raise SystemExit(str(error)) from error
