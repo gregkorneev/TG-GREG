@@ -23,9 +23,9 @@ def verify_manifest(manifest, read_bytes):
     return len(rows)
 
 
-def verify_archive(pose):
-    label = pose + "-v1"
-    with ZipFile(ROOT / "releases" / (label + ".zip")) as archive:
+def verify_archive(path):
+    label = path.stem
+    with ZipFile(path) as archive:
         def read(path):
             return archive.read(label + "/" + path)
 
@@ -67,7 +67,7 @@ def verify_holiday_rig(movie):
         if layers[child].get("parent") != layers[parent]["ind"]:
             raise ValueError(f"Detached {child}")
     cap = layers["Velvet cap"]["ks"]
-    if cap["p"]["k"][1] - cap["a"]["k"][1] < 25:
+    if cap["p"]["k"][1] - cap["a"]["k"][1] < 33:
         raise ValueError("Check the low fit of the cap on the forehead")
     for shoe in ("Oxford L", "Oxford R"):
         if "parent" in layers[shoe] or any(p["a"] for p in layers[shoe]["ks"].values()):
@@ -141,5 +141,9 @@ if __name__ == "__main__":
         raise ValueError("Keep the Navy wardrobe")
     for pose, movie in MODELS:
         verify_model(ROOT / pose, movie)
-        verify_archive(pose)
+        releases = ROOT / "releases"
+        verify_archive(releases / f"{pose}-v1.zip")
+        for path in sorted(releases.glob(f"{pose}-v[0-9]*.zip")):
+            if path.stem != pose + "-v1":
+                verify_archive(path)
         rebuild(ROOT / pose, movie)

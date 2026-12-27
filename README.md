@@ -8,7 +8,7 @@
 | :---: | :---: | :---: |
 | ![Открывает хлопушку](Holiday/Preview/Santa.webp) | ![Печатает и подмигивает](Seated/Preview/Laptop.webp) | ![Поворачивается и подмигивает](Standing/Preview/Navy.webp) |
 | [TGS](Holiday/Santa.tgs) · [After Effects](Holiday/Holiday.aep) · [SVG](Holiday/Design/Santa.svg) | [TGS](Seated/Laptop.tgs) · [After Effects](Seated/Seated.aep) · [SVG](Seated/Design/Laptop.svg) | [TGS](Standing/Navy.tgs) · [After Effects](Standing/Standing.aep) · [SVG](Standing/Design/Navy.svg) |
-| [Скачать комплект ZIP](releases/Holiday-v1.zip) | [Скачать комплект ZIP](releases/Seated-v1.zip) | [Скачать комплект ZIP](releases/Standing-v1.zip) |
+| [Скачать комплект ZIP](releases/Holiday-v2.zip) | [Скачать комплект ZIP](releases/Seated-v1.zip) | [Скачать комплект ZIP](releases/Standing-v1.zip) |
 | [Слои и сборка](Holiday/README.md) · [Персонаж](image2.PNG) | [Слои и сборка](Seated/README.md) · [Референс](image3.PNG) | [Слои и сборка](Standing/README.md) · [Референс](image2.PNG) |
 
 ## Просмотр и редактирование
