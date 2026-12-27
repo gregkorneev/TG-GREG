@@ -65,3 +65,23 @@ SHA-256 TGS `19bcf10ea35230ff8124b418f684a66da4e6e3d948a04d2b5833fcbc1bb398f0`
 SHA-256 TGS `9f24cd66de1ab551d5b63bbbe2fdf928860e0a8065845c5eb58cf8bed8e5c957`
 
 [Воспроизведение](../Holiday/Tests/playback.json) · [After Effects](../Holiday/Tests/AfterEffects.json) · [Bodymovin-TG](../Holiday/Tests/Bodymovin-TG.json) · [Суммы файлов](../Holiday/Tests/SHA256SUMS)
+
+## Like · ThumbsUp
+
+**[Like/ThumbsUp.tgs](../Like/ThumbsUp.tgs)** · 29731 Б
+
+[After Effects](../Like/Like.aep) · [SVG](../Like/Design/ThumbsUp.svg) · [JSON](../Like/Design/ThumbsUp.json) · [PNG](../Like/Design/ThumbsUp.png) · [WebP](../Like/Preview/ThumbsUp.webp) · [Плеер](../Like/index.html) · [Like-v1.zip](../releases/Like-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 35 |
+| Контуров | 256 |
+| Минимальное поле | 12 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,78673% |
+| Максимальная средняя ошибка RGB | 0,52443 из 255 |
+
+SHA-256 TGS `d42a73bcd087fb5e3e9fdc9916a40b66e111740f9094d36a9191961ee86a3252`
+
+[Воспроизведение](../Like/Tests/playback.json) · [After Effects](../Like/Tests/AfterEffects.json) · [Bodymovin-TG](../Like/Tests/Bodymovin-TG.json) · [Суммы файлов](../Like/Tests/SHA256SUMS)

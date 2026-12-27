@@ -1,0 +1,20 @@
+[
+  {
+    "name": "ThumbsUp",
+    "bytes": 29731,
+    "sha256": "d42a73bcd087fb5e3e9fdc9916a40b66e111740f9094d36a9191961ee86a3252",
+    "frames": 180,
+    "rate": 60,
+    "layers": 35,
+    "paths": 256,
+    "animated_paths": 56,
+    "gradients": 102,
+    "minimum_margin": 12,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.3617427455054389,
+    "largest_cross_difference": 0.39249229431152344,
+    "seam": 0.08171653747558594,
+    "p95_delta": 2.5093360900878903
+  }
+]
