@@ -1,4 +1,4 @@
-"""Optional cross-check. Render the Navy comp natively to a fresh temporary folder and compare to tlottie."""
+"""Optional cross-check. Render the specified comp natively to a fresh temporary folder and compare to tlottie."""
 import os
 import json
 import tempfile
@@ -24,11 +24,11 @@ def read_tiff(f):
     return a[:,:,:3].astype('int16')+((255-a[:,:,3:4]) if matte==0 else 0),a[:,:,3]
 
 
-def compare(name):
+def compare(name, project='Standing.aep'):
     rows=[]
     with tempfile.TemporaryDirectory() as tmp:
         target=Path(tmp)/(name+'_[####].tif')
-        args=[CLI,'-project',str(OUT/'Standing.aep'),'-comp',name,'-s','0','-e',str(END-1),
+        args=[CLI,'-project',str(OUT/project),'-comp',name,'-s','0','-e',str(END-1),
               '-OMtemplate',TEMPLATE,'-output',str(target),'-mfr','OFF','40','-close','DO_NOT_SAVE_CHANGES','-sound','OFF']
         run=subprocess.run(args,capture_output=True,timeout=180)
         if run.returncode:
