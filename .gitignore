@@ -1,0 +1,33 @@
+.DS_Store
+._*
+.local/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.log
+* Auto-Save/
+
+# Intermediate renders and editor traces
+/work/*
+!/work/*.cjs
+!/work/*.py
+
+# Local reference library, third-party artwork and signed download URLs
+/DurovLab/sources/*
+!/DurovLab/sources/telegram_manifest.json
+!/DurovLab/sources/COPYING-rlottie
+!/DurovLab/sources/LICENSE-*
+!/DurovLab/sources/validator/
+!/DurovLab/sources/tlottie.nosimd.wasm
+/DurovLab/experiments/adobe/
+/DurovLab/preview/*
+!/DurovLab/preview/navy*
+!/DurovLab/preview/ivory*
+/DurovLab/report/data.js
+/DurovLab/tools/*.dylib
+
+/.check-*/

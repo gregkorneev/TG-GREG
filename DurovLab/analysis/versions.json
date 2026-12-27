@@ -1,0 +1,11 @@
+{
+  "tag": "v5.5.2.3",
+  "source_commit": "e35d611d1a67f9e6ebf2fecd4fc322447a05927a",
+  "source_render_version": "4.8.0",
+  "zxp_render_version": "5.5.2",
+  "dataManager_sha256": "8ba326059dfa1a4a11bb531d91e09e512154b166ee55b621e7c9f8b2ff3f0805",
+  "same_dataManager": true,
+  "zxp_sha256": "1739102e96e6fdf107c1497c3aa764026f960beaf82e4eeb38bfd532d1ec1662",
+  "tlottie_commit": "92df98dc209bc39b1e567ec74a8c86a0af5239de",
+  "rlottie_commit": "53c9679069eb6b6513ccc3c892ef4f4a760658da"
+}

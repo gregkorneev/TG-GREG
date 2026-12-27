@@ -1,0 +1,105 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Как повторить исследование</title><link href="report/style.css" rel="stylesheet"></head><body id="top"><header><nav class="wrap"><a class="brand" href="index.html"><i></i>DurovLab</a><a href="index.html#compare">Сверка с AE</a><a href="index.html#collection">Каталог</a><a class="major" href="study.html">Полный отчёт ↗</a></nav></header><article><h1>Как повторить исследование</h1><details class="contents"><summary>Содержание</summary><a href="#section-1">1. Файлы и быстрый контроль</a><a href="#section-2">2. Среда на этом Mac</a><a href="#section-3">3. Повторить анализ с сохранёнными материалами</a><a href="#section-4">4. Сверка с установленными программами Adobe</a><a href="#section-5">5. Пересобрать две пробы костюма</a><a href="#section-6">6. Если понадобится обновить каталог</a></details>
+<blockquote>
+<p>Эти шаги рассчитаны на полный локальный снимок DurovLab. В чистом клоне для проверки персонажа выполните <code>make check</code> из корня репозитория.</p>
+</blockquote>
+<p>Откройте <a href="index.html">index.html</a> в Safari или Chrome из Finder. Сетевой сервер для просмотра не требуется. Проигрыватель берёт неизменённые TGS из локальной копии и загружает сохранённый WebAssembly-модуль tlottie. Интернет нужен только при переходе к внешним публикациям или при повторном получении исходных материалов.</p>
+<p>Выберите «Образец», № 044 или № 111, нажмите ▶ и остановите ползунок около кадра 80. В разделе «Костюм» переключите платок. В разделе сравнения выберите кадр 0, 80 или 103 и откройте карту разницы в полном размере. <a href="study.html">Полный отчёт и выводы</a></p>
+<h2 id="section-1">1. Файлы и быстрый контроль</h2>
+<p>Выполняйте команды в Terminal из папки <code>DurovLab</code>. Её можно перетащить из Finder в окно Terminal после команды <code>cd</code>. Сохраните структуру каталогов. Два исходных PNG находятся на уровень выше. В проекте не требуются пароли, токены, установка расширения Adobe или публикация в Telegram.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Каталог</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sources</code></td>
+<td>PD.aep, сохранённые документы TGS и JSON, исходный список Teleweb, оглавления, архивы участников, исходники библиотек и лицензии. Снимки внешних HTML-страниц хранятся как сырьё для анализа. Для чтения используйте ссылки на официальные страницы из отчёта.</td>
+</tr>
+<tr>
+<td><code>analysis</code></td>
+<td>CSV в UTF-8 и JSON с результатами. Номера эмодзи и длинные ID при импорте таблиц оставляйте текстом. В <code>contest.csv</code> размеры указаны в байтах либо в единицах самой карточки. Пустая ячейка означает отсутствие данных.</td>
+</tr>
+<tr>
+<td><code>experiments</code></td>
+<td>Сменные параметры, собственные JSON, TGS, копии документов Adobe и нативные TIFF.</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td>Статические кадры и карты разницы. В <code>catalog</code> сохранён один из измеренных кадров на файл. WebP для двух собственных проб уменьшены для просмотра.</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Исходники экспериментов и две собранные для Apple Silicon динамические библиотеки.</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Стиль, код плеера и встраиваемые данные. Файл <code>data.js</code> содержит исходные документы, публичная публикация этой папки не предусмотрена.</td>
+</tr>
+</tbody></table></div>
+<p>Быстрая локальная проверка с Python 3.12 использует только стандартную библиотеку. Для этого Mac можно задать уже имеющийся интерпретатор.</p>
+<pre><code class="language-sh">PY=&quot;$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3&quot;
+&quot;$PY&quot; tools/verify.py
+shasum -a 256 -c SHA256SUMS &gt; /dev/null &amp;&amp; echo &quot;Контрольные суммы совпали&quot;
+</code></pre>
+<p><code>verify.py</code> проверяет контрольную сумму PD.aep, 113 пар gzip/JSON, оригинальные записи конкурсных архивов, содержимое плеера, обе собственные пробы, версии и локальные ссылки. Список <code>SHA256SUMS</code> относится к выданному снимку. Времена рендера и некоторые сгенерированные файлы могут закономерно измениться при пересборке.</p>
+<h2 id="section-2">2. Среда на этом Mac</h2>
+<p>Проверены macOS arm64, Python 3.12.16, NumPy 2.3.5, Pillow 13.0.0, pypdf 6.21.4 и Node.js 22.23.5. В указанном выше Python уже есть NumPy, Pillow и pypdf. Отдельная установка py-aep 0.21.0 выполняется во временный каталог из сохранённых колёс. В следующих блоках предполагается одна и та же сессия Terminal.</p>
+<pre><code class="language-sh">LAB_DEPS=&quot;$(mktemp -d)&quot;
+&quot;$PY&quot; -m pip install --no-index --find-links sources/python --target &quot;$LAB_DEPS&quot; py-aep==0.21.0
+export PYTHONPATH=&quot;$LAB_DEPS&quot;
+export NODE_PATH=&quot;$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules&quot;
+&quot;$PY&quot; -c &#39;import numpy, PIL, pypdf, py_aep&#39;
+node --version
+</code></pre>
+<p>На другом компьютере подставьте свой Python 3.12. При необходимости установите в отдельное виртуальное окружение <code>numpy==2.3.5 pillow==13.0.0 pypdf==6.21.4 py-aep==0.21.0</code>. Часть локальных колёс собрана под arm64 macOS. Пакеты Node <code>marked</code> и <code>playwright</code> нужны только для пересборки страниц и автоматизированного теста браузера.</p>
+<p>Динамические библиотеки уже собраны. Для повторной сборки нужны Xcode Command Line Tools, CMake и Rust. Использованы CMake 4.5.1 и rustc 1.100.0. На этом Mac путь к компилятору Rust можно передать напрямую.</p>
+<pre><code class="language-sh">RUSTC=&quot;$HOME/.rustup/toolchains/1.100.0-aarch64-apple-darwin/bin/rustc&quot; sh tools/build.sh
+</code></pre>
+<p><a href="tools/build.sh">Сценарий сборки</a> распаковывает зафиксированные архивы во временный каталог и печатает его путь. Для rlottie включён общий CPU-путь без проблемной ARM-ассемблерной оптимизации и отключены собственные рабочие потоки. У tlottie включены CPU, стандартная библиотека и C API. Функции доступны через <a href="tools/render.py">ctypes</a>. При сравнении учитываются порядок каналов и предварительное умножение RGB на альфу.</p>
+<h2 id="section-3">3. Повторить анализ с сохранёнными материалами</h2>
+<p>Команды перезаписывают производные результаты. Если нужны исходные замеры времени, сохраните копию <code>analysis</code>. Исходные AEP и ZIP перечисленные анализаторы открывают для чтения. Код сторонних проектов и строки выражений не исполняются при разборе Python.</p>
+<pre><code class="language-sh">&quot;$PY&quot; tools/download.py sources
+&quot;$PY&quot; tools/overlap.py sources/pack analysis
+&quot;$PY&quot; tools/inspect_pack.py
+&quot;$PY&quot; tools/aep.py --save-copy
+&quot;$PY&quot; tools/submissions.py
+&quot;$PY&quot; tools/pairs.py
+&quot;$PY&quot; tools/playback.py --all &gt; analysis/full_playback.log
+</code></pre>
+<ul>
+<li><code>download.py</code> проверяет имеющиеся TGS по манифесту. При отсутствии файлов он обратится к публичным источникам. Для полностью автономной проверки целостности достаточно <code>verify.py</code>.</li>
+<li><code>overlap.py</code> сопоставляет точные последовательности с эталоном. <code>inspect_pack.py</code> записывает таблицы слоёв, каталог, миниатюры и сравнение с № 044. В <code>catalog.csv</code> поля <code>main</code> и <code>total</code> означают число верхних слоёв и число слоёв вместе с определениями вложенных композиций. <code>gf</code> и <code>gs</code> — градиентные заливки и обводки, <code>morphs</code> — число анимированных контуров <code>sh</code>.</li>
+<li><code>aep.py</code> сопоставляет геометрию в локальных координатах с допуском 0,001. При флаге <code>--save-copy</code> сохраняется копия с меткой LAB_ROOT, если её ещё нет. <code>submissions.py</code> читает сохранённые ZIP и применяет точное побайтовое сравнение. <code>pairs.py</code> проверяет совпавшие имена проектов в главной композиции. Нулевые числа в строках <code>different_layout</code> и <code>no_unique_60fps_comp</code> означают пропущенную проверку формы.</li>
+<li><code>playback.py --all</code> делает полный проход двух библиотек с выводом в <code>full_playback.json</code> и <code>full_playback.csv</code>. Поле <code>blank_mask</code> равно нулю для непустых кадров в обоих движках. Значения 1, 2 и 3 означали бы пустоту в tlottie, rlottie или обоих. Без параметра программа повторяет короткую серию из девяти документов. Показатель <code>edge</code> учитывает касание границы в tlottie. Времена в миллисекундах зависят от нагрузки.</li>
+<li>Отдельный кадр можно вывести командой ниже. Параметр <code>--engine rlottie</code> переключает библиотеку. При ненулевом <code>ip</code> номер здесь задаётся относительно начала.</li>
+</ul>
+<pre><code class="language-sh">&quot;$PY&quot; tools/render.py sources/tgs/contest435.tgs &quot;$LAB_DEPS/test.png&quot; --frame 80 --engine tlottie
+</code></pre>
+<h2 id="section-4">4. Сверка с установленными программами Adobe</h2>
+<p>Для обычного повторения расчётов достаточно готовых TIFF в <code>experiments/adobe</code>. Для нового нативного прохода используйте копию рабочей папки или перенесите ранее полученные TIFF в отдельное место. Сценарий пропускает уже существующие оригинальные кадры и проверяет байты <code>PD-copy.aep</code> перед открытием. Тест метаданных можно сравнить с <a href="analysis/metadata-80.log">его логом</a>.</p>
+<pre><code class="language-sh">sh tools/adobe_frames.sh
+</code></pre>
+<p>Путь по умолчанию — <code>/Applications/Adobe After Effects 2027/aerender</code>. Локализованный модуль вывода — «Последовательность TIFF с альфа-каналом». Для другого языка задайте <code>AERENDER</code> и <code>TEMPLATE</code>. В исходном тесте английский шаблон PNG отсутствовал. Подходящий TIFF на этом Mac несжатый, с четырьмя 8-битными каналами и белым цветом под прозрачностью. Четвёртый канал помечен как неопределённый. <code>checks.py</code> читает массив по смещению из TIFF и проверяет ожидаемый формат, чтобы не потерять альфу при автоматическом декодировании. Для другого шаблона сначала проверьте порядок каналов и цвет подложки.</p>
+<p>Контрольный файл Illustrator — <a href="experiments/adobe/TRUMP.ai">TRUMP.ai</a>. Для ручной проверки в панели «Слои» пропустите отсутствующую внешнюю ссылку и закройте копию без сохранения. <a href="analysis/illustrator-native.txt">Запись наблюдений</a> содержит имена всех 14 слоёв.</p>
+<h2 id="section-5">5. Пересобрать две пробы костюма</h2>
+<pre><code class="language-sh">&quot;$PY&quot; tools/suit.py
+node tools/telegram_check.cjs
+&quot;$PY&quot; tools/checks.py
+&quot;$PY&quot; tools/publish.py
+node tools/documents.cjs
+&quot;$PY&quot; tools/verify.py
+</code></pre>
+<p><a href="experiments/wardrobe.json">Параметры</a> хранят шесть шестнадцатеричных цифр на цвет, форму складки <code>peak</code> или <code>flat</code> и три оттенка платка. Варианты <code>navy</code> и <code>ivory</code> используют одинаковый галстук. Чтобы сохранить эксперимент с единственным изменённым слоем, оставляйте галстук одинаковым в обоих вариантах. Для самостоятельных правок удобнее отдельная копия каталога.</p>
+<ul>
+<li><code>suit.py</code> записывает JSON и детерминированный Python gzip с нулевым временем в заголовке. В нём нет заимствованных контуров.</li>
+<li><code>telegram_check.cjs</code> запускает часть опубликованного экспортёра через Node. Полученные им файлы имеют окончание <code>-tg.tgs</code>. Они являются основными демонстрационными файлами. Выдача предупреждения об устаревшем <code>Buffer</code> относится к оригинальному компрессору.</li>
+<li><code>checks.py</code> проверяет на готовых TIFF совпадение после переименования, проверяет 120 кадров на вариант и создаёт WebP для отчёта. <code>publish.py</code> обновляет локальный пакет данных плеера. <code>documents.cjs</code> строит HTML из Markdown.</li>
+<li>Дополнительная проверка сайта доступна через <code>node tools/web_test.cjs</code>. Для другого размещения Chromium задайте переменную <code>CHROMIUM</code> с путём к исполняемому файлу. Тест работает с изолированным профилем без сети. Снимки проверки попадают в папку <code>/private/tmp/durov-lab</code>.</li>
+</ul>
+<h2 id="section-6">6. Если понадобится обновить каталог</h2>
+<p>Все исходные данные уже на диске. Изменения состава набора лучше проверять в отдельной папке командой <code>&quot;$PY&quot; tools/download.py &quot;$LAB_DEPS/new-snapshot&quot;</code>. При изменении числа элементов программа остановится, чтобы не перенумеровать автоматически существующие связи. Актуальный TGS можно получать по постоянному адресу описания из <a href="sources/telegram_manifest.json">манифеста</a>. Временные ссылки CDN со временем перестают работать.</p>
+<p>Снимки <a href="https://contest.com/artists?mode=all">всех заявок</a> и <a href="https://contest.com/artists?mode=results">результатов</a> используются модулем <code>contest.py</code>. Сценарий <code>list_archives.py</code> обрабатывает локальные архивы, кеш оглавлений и запрашивает отсутствующие каталоги ZIP по диапазону байтов. <code>fetch_matches.py</code> получает кандидатов по размеру и CRC. <code>large_archives.py</code> предназначен только для отдельных тяжёлых загрузок. <code>readme_member.py</code> читает пояснение к заявке 7333 и проверяет CRC. Для обновления нужен доступ к сети и повторная проверка применимых условий. Выгрузки на сервер эти программы не делают.</p>
+<p><a href="index.html">Вернуться к просмотру</a> · <a href="study.html#section-10">Открыть план приёмки</a></p>
+</article><footer class="wrap"><a href="#top">Наверх ↑</a><a href="index.html">Просмотрщик TGS</a> · <a href="REPRODUCE.md">Исходник Markdown</a></footer></body></html>

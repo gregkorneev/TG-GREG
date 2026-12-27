@@ -1,0 +1,136 @@
+{
+  "sha256": "72d00956d228d572494eea3e8d43ebee86d3f49add3230e54578217b42861cd9",
+  "bytes": 1381661,
+  "comp": {
+    "name": "FunkoPD",
+    "w": 512,
+    "h": 512,
+    "fr": 60.0,
+    "seconds": 3.0,
+    "start": 0,
+    "work_frames": 179,
+    "renderer": "ADBE Advanced 3d",
+    "layers": 29,
+    "shapes": 28,
+    "nulls": 1,
+    "cameras": 0,
+    "light": 0,
+    "three_d": 0,
+    "model": 0,
+    "file_layers": 0,
+    "text": 0,
+    "precomp": 0,
+    "adjustments": 0,
+    "motion_blur": false
+  },
+  "footages": [
+    [
+      "Null 1",
+      "SolidSource"
+    ],
+    [
+      "Null 2",
+      "SolidSource"
+    ],
+    [
+      "Null 3",
+      "SolidSource"
+    ],
+    [
+      "Null 4",
+      "SolidSource"
+    ]
+  ],
+  "effects": [],
+  "expressions": 0,
+  "photoshop_in_xmp": true,
+  "matches_layer_names_parents_in_out": true,
+  "total_samples": 876,
+  "matches": 871,
+  "after_bisection": 876,
+  "max_normalized_error": 0.0006900024414058237,
+  "max_frame_delta": 0.00043750000000031264,
+  "max_coordinate_delta_same_size": 0.0005109863281251847,
+  "mismatches": [
+    {
+      "layer": "pl2",
+      "path": 2,
+      "source_frame": 82.169921875,
+      "frame": 82.17,
+      "error_frame": 7.81250000017053e-05,
+      "ae_vertices": 7,
+      "tgs_vertices": 8,
+      "closed_match": true,
+      "normalized_error": 0.0006275024414064134,
+      "max_abs_error": null,
+      "matched": false
+    },
+    {
+      "layer": "pl2",
+      "path": 2,
+      "source_frame": 100.0,
+      "frame": 100,
+      "error_frame": 0.0,
+      "ae_vertices": 7,
+      "tgs_vertices": 8,
+      "closed_match": true,
+      "normalized_error": 0.0006900024414058237,
+      "max_abs_error": null,
+      "matched": false
+    },
+    {
+      "layer": "pl2",
+      "path": 2,
+      "source_frame": 109.0,
+      "frame": 109,
+      "error_frame": 0.0,
+      "ae_vertices": 7,
+      "tgs_vertices": 8,
+      "closed_match": true,
+      "normalized_error": 0.0006428833007809942,
+      "max_abs_error": null,
+      "matched": false
+    },
+    {
+      "layer": "pl2",
+      "path": 2,
+      "source_frame": 118.0,
+      "frame": 118,
+      "error_frame": 0.0,
+      "ae_vertices": 7,
+      "tgs_vertices": 8,
+      "closed_match": true,
+      "normalized_error": 0.0005270996093749147,
+      "max_abs_error": null,
+      "matched": false
+    },
+    {
+      "layer": "pl2",
+      "path": 2,
+      "source_frame": 130.0,
+      "frame": 130,
+      "error_frame": 0.0,
+      "ae_vertices": 7,
+      "tgs_vertices": 8,
+      "closed_match": true,
+      "normalized_error": 0.0005838623046869884,
+      "max_abs_error": null,
+      "matched": false
+    }
+  ],
+  "totals": {
+    "paths": 144,
+    "visible": 141,
+    "gf": 77,
+    "enabled_gf": 76,
+    "gs": 13,
+    "enabled_gs": 11,
+    "gradient_animated": 3
+  },
+  "metadata_test": {
+    "new_label": "LAB_ROOT",
+    "layout_matches": true,
+    "copy_bytes": 1381665,
+    "original_unchanged": true
+  }
+}

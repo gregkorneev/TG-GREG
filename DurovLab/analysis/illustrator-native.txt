@@ -1,0 +1,18 @@
+Проверка Illustrator 31.0.1 на macOS
+Файл experiments/adobe/TRUMP.ai из ZIP #7410, экземпляр TRUMP/TRUMP.ai.
+При открытии отсутствовала внешняя ссылка 5330517489579922522.jpg. Выбрано «Пропустить». Документ открылся, панель «Слои» показала 14 слоёв. Копия закрыта без записи. Точное содержимое связанного JPG и его роль не установлены.
+Имена сверху вниз, включая исходную орфографию
+MOUTH
+EYE BROWS
+HAIR
+L 4 ARM
+BICEPS
+BLAZER
+Layer 20
+Layer 22
+PENTS
+L BOOT
+R BOOT
+hiar BIHIND
+GP:D BARS
+hair behinf the Ear

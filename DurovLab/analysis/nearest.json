@@ -1,0 +1,211 @@
+{
+  "nearest_by_identical_morphs": "044",
+  "modified_top_level_keys": [
+    "layers"
+  ],
+  "same_layer_order_and_parents": true,
+  "layers": [
+    {
+      "name": "uho",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "HAIR 2",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 1
+    },
+    {
+      "name": "uho back",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "br_L Outlines 2",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "br_R Outlines 2",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "EYE_L",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "EYE_R",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "mouth",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "nose",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "dop_pl Outlines 2",
+      "modified": [
+        "ks",
+        "shapes"
+      ],
+      "changed_paths": 5
+    },
+    {
+      "name": "HEAD",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 2
+    },
+    {
+      "name": "uh_L Outlines",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "uh_R Outlines",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "dop_pl",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 1
+    },
+    {
+      "name": "dopnog",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "kist_r_Pr",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "r_Lk",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 1
+    },
+    {
+      "name": "r_L",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "bot_Pr",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "bot_L",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "legs",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 1
+    },
+    {
+      "name": "kamm",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "TELO",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 1
+    },
+    {
+      "name": "r_Prk",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "r_Pr",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "pl1",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "pl2",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "kamm 2",
+      "modified": [
+        "shapes"
+      ],
+      "changed_paths": 0
+    },
+    {
+      "name": "all",
+      "modified": [],
+      "changed_paths": 0
+    }
+  ]
+}

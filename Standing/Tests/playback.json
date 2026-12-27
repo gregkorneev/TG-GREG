@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Navy",
+    "bytes": 23359,
+    "sha256": "0c7c58bb13c0494904bbf3e69e883eacd999e234a9a0b2197fc645f6d40a1903",
+    "frames": 180,
+    "rate": 60,
+    "layers": 25,
+    "paths": 207,
+    "animated_paths": 47,
+    "gradients": 87,
+    "minimum_margin": 10,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.3332436137729221,
+    "largest_cross_difference": 0.3416776657104492,
+    "seam": 0.03687477111816406,
+    "p95_delta": 1.116531181335449
+  }
+]

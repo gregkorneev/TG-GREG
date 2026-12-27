@@ -1,0 +1,53 @@
+{
+  "comparison": [
+    {
+      "frame": 0,
+      "engine": "tlottie",
+      "rgb_mae": 0.4898,
+      "alpha_mae": 0.16219,
+      "iou": 0.9986134,
+      "pixels_max_gt10": 2794
+    },
+    {
+      "frame": 0,
+      "engine": "rlottie",
+      "rgb_mae": 0.72797,
+      "alpha_mae": 0.58943,
+      "iou": 0.9979861,
+      "pixels_max_gt10": 4490
+    },
+    {
+      "frame": 80,
+      "engine": "tlottie",
+      "rgb_mae": 0.46626,
+      "alpha_mae": 0.16368,
+      "iou": 0.9985852,
+      "pixels_max_gt10": 2803
+    },
+    {
+      "frame": 80,
+      "engine": "rlottie",
+      "rgb_mae": 0.79273,
+      "alpha_mae": 0.62985,
+      "iou": 0.9980626,
+      "pixels_max_gt10": 5151
+    },
+    {
+      "frame": 103,
+      "engine": "tlottie",
+      "rgb_mae": 0.44444,
+      "alpha_mae": 0.16494,
+      "iou": 0.9987339,
+      "pixels_max_gt10": 2743
+    },
+    {
+      "frame": 103,
+      "engine": "rlottie",
+      "rgb_mae": 0.68476,
+      "alpha_mae": 0.56921,
+      "iou": 0.9982611,
+      "pixels_max_gt10": 4374
+    }
+  ],
+  "renamed_different_pixels": 0
+}

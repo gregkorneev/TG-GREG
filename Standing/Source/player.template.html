@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Синий костюм · Анимация</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#182433;background:#fbfaf7;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:min(680px,94%);margin:auto;padding:clamp(18px,3vh,42px) 0 20px}
+header,nav,.controls,.top,.actions,.sub,.strip,.options{display:flex;align-items:center;gap:12px}
+header,.top,.strip{justify-content:space-between}
+header{margin-bottom:18px}
+header span,.num,small{font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+header span{color:#566779}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.2vw,45px);letter-spacing:-.05em;line-height:1.1;margin-top:5px}
+h2{font-size:clamp(19px,2vw,26px);font-weight:650;letter-spacing:-.045em}
+a{color:#264f70;text-decoration:none;display:inline-block;font-weight:570}
+a:hover{text-decoration:underline}
+button,select{font:inherit;cursor:pointer;border:1px solid #d6dce1;background:white;color:#17273a;border-radius:10px;font-size:14px;padding:8px 13px;font-weight:540}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #208dcc;outline-offset:3px}
+.primary{display:inline-flex;align-items:center;border-radius:12px;background:#17273a;color:#fff;padding:13px 19px;font-size:14px;gap:12px}
+article{min-width:0}
+.show{display:grid;background:#e6edf3;overflow:hidden;border-radius:19px;position:relative;place-items:center}
+.show>canvas,.show>img{display:block;width:min(100%,58vh,525px);height:auto;aspect-ratio:1}
+[hidden]{display:none!important}
+.num{position:absolute;top:17px;left:19px;color:#425974;font-variant-numeric:tabular-nums}
+body[data-bg=dark] .show{background:#111821}
+body[data-bg=dark] .num{color:#eee}
+body[data-bg=grid] .show,.gridbox{background:repeating-conic-gradient(#e1e4e7 0% 25%,white 0% 50%) 50%/24px 24px}
+body[data-bg=white] .show{background:white;box-shadow:inset 0 0 0 1px #e0e0dd}
+.top{margin:14px 3px 0;flex-wrap:wrap;gap:6px}
+.dot{display:inline-block;border-radius:50%;width:.68em;height:.68em;margin-right:8px;background:#193058;box-shadow:inset 0 -3px 0 #10182a}
+.sub{font-size:14px;color:#526173;margin:4px 4px 0}
+nav{font-size:13px;font-weight:620;gap:10px}
+.controls{margin-top:20px;background:#182738;color:#f8fafb;padding:13px 19px;border-radius:15px;gap:15px}
+.controls button,.controls select{border:none;background:#2e4052;color:white}
+#play{background:#fafafa;border-radius:50%;width:39px;height:39px;color:#15283b;padding:0;font-size:15px;font-weight:760;flex-shrink:0}
+#time{flex:1;min-width:30px;accent-color:#b1dded;cursor:pointer}
+output{font-size:14px;font-variant-numeric:tabular-nums;min-width:69px;text-align:center}
+.strip{margin:15px 2px;flex-wrap:wrap}
+.options{gap:11px;color:#536273;font-size:14px}
+.options button{border-radius:50%;width:23px;height:23px;padding:0;border:1px solid #c6d1d8}
+.options [aria-pressed=true]{outline:2px solid #223c51;outline-offset:2px}
+.tone{background:#d4e5f2}
+.options .dark{background:#111821}.gridbox{background-size:12px}
+#file{display:none}
+small{color:#68727e;letter-spacing:.075em;font-variant-numeric:tabular-nums}
+#fallback{color:#874631}
+@media(max-width:720px){
+main{width:94%;padding:18px 0}
+header{gap:6px}header span{font-size:10px;letter-spacing:.07em}
+.show{border-radius:13px}.num{top:9px;left:8px;font-size:9px}
+.top{margin-top:10px}nav{gap:9px;font-size:12px}h2{font-size:18px}.sub{font-size:12px}
+.controls{gap:6px;padding:10px}.controls button,.controls select{padding:7px 8px;font-size:13px}
+#play{width:31px;height:31px;padding:0}.primary{font-size:12px;padding:10px;gap:3px}
+output{min-width:55px;font-size:12px}.strip{gap:16px}.options{flex-wrap:wrap}
+#frameBack,#frameNext{display:none}
+#file{display:inline}.full{display:none}
+}
+</style>
+<main>
+<header><div><span>Персонаж · Версия 01</span><h1>Синий костюм</h1></div>
+<a class="primary" href="Standing.aep"><span class="full" style="color:white">After Effects</span><b id="file">AEP</b> ↗</a></header>
+<article><div class="show"><span class="num">Navy</span><canvas id="Navy" width="512" height="512" aria-label="Поворот, улыбка и подмигивание"></canvas><img hidden src="Preview/Navy.webp" alt="Синий костюм"></div>
+<div class="top"><h2><i class="dot"></i>Подмигивание</h2><nav><a href="Navy.tgs">TGS</a><a href="Design/Navy.svg">SVG</a><a href="Design/Navy.png">PNG</a><a href="Design/Navy.json">JSON</a></nav></div>
+<p class="sub">Поворот к зрителю и улыбка</p></article>
+<p id="fallback" hidden>Открыто анимированное превью WebP. Для просмотра TGS по кадрам откройте эту страницу в актуальном Safari или Chrome.</p>
+<div class="controls">
+<button id="play" aria-label="Пауза" title="Пауза или пробел">Ⅱ</button>
+<button id="frameBack" aria-label="Кадр назад" title="Кадр назад">‹</button>
+<input type="range" id="time" min="0" max="179" value="0" step="1" aria-label="Кадр цикла">
+<button id="frameNext" aria-label="Кадр вперёд" title="Кадр вперёд">›</button>
+<output id="counter">0 / 179</output><select id="speed" aria-label="Скорость"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></div>
+<div class="strip"><div class="options">Фон
+<button data-tone="tone" aria-label="Цветной" title="Цветной" class="tone" aria-pressed="true"></button>
+<button data-tone="white" aria-label="Белый" title="Белый"></button>
+<button data-tone="dark" aria-label="Тёмный" title="Тёмный" class="dark"></button>
+<button data-tone="grid" aria-label="Прозрачность" title="Прозрачность" class="gridbox"></button></div>
+<small>512 × 512 &nbsp; · &nbsp; 60 кадров/с &nbsp; · &nbsp; 3 с</small>
+<a href="Preview/Navy.webp">WebP ↗</a></div>
+</main>
+<script>
+const source=/*LOCAL_FILES*/null
+const $=id=>document.getElementById(id)
+const toBytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const clock=$('time'), button=$('play'), rate=$('speed')
+let frame=0, running=false, handle, tl
+let player
+function show(n){
+  frame=(n+180)%180
+  {
+    const {obj,ctx,size}=player
+    const ptr=tl.tlottie_render(obj,frame,size,size,1)
+    if (!ptr) throw Error('Не удалось отрисовать кадр')
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(tl.memory.buffer,ptr,size*size*4),size,size),0,0)
+  }
+  clock.value=frame
+  $('counter').textContent=frame+' / 179'
+}
+function play(active){
+  running=active
+  cancelAnimationFrame(handle)
+  button.textContent=running?'Ⅱ':'▶'
+  button.setAttribute('aria-label',running?'Пауза':'Воспроизвести')
+  if (!running) return
+  const start=performance.now(), initial=frame
+  function next(now){
+    const target=(initial+Math.floor(Math.max(0,now-start)*Number(rate.value)*.06))%180
+    if(target!==frame)show(target)
+    if(running)handle=requestAnimationFrame(next)
+  }
+  handle=requestAnimationFrame(next)
+}
+function seek(n){play(false);show(Number(n))}
+document.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>{
+  document.body.dataset.bg=b.dataset.tone
+  document.querySelectorAll('[data-tone]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+})
+async function openLocal(){
+  tl=(await WebAssembly.instantiate(toBytes(source.wasm))).instance.exports
+  {
+    const name='Navy'
+    const stream=new Blob([toBytes(source[name])]).stream().pipeThrough(new DecompressionStream('gzip'))
+    const data=new Uint8Array(await new Response(stream).arrayBuffer())
+    const ptr=tl.tlottie_alloc(data.length)
+    new Uint8Array(tl.memory.buffer,ptr,data.length).set(data)
+    const obj=tl.tlottie_new(ptr,data.length)
+    tl.tlottie_free(ptr,data.length)
+    if(!obj || tl.tlottie_frame_count(obj)!==180)throw Error(name)
+    const c=$(name), size=window.devicePixelRatio>1.2?810:512
+    c.width=c.height=size
+    player={obj,ctx:c.getContext('2d'),size}
+  }
+  button.onclick=()=>play(!running)
+  clock.oninput=()=>seek(clock.value)
+  $('frameBack').onclick=()=>seek(frame-1)
+  $('frameNext').onclick=()=>seek(frame+1)
+  rate.onchange=()=>play(running)
+  document.addEventListener('keydown',e=>{
+    if(['INPUT','BUTTON','SELECT','A'].includes(e.target.tagName))return
+    if(e.code==='Space'){e.preventDefault();play(!running)}
+    if(e.code==='ArrowRight')seek(frame+1)
+    if(e.code==='ArrowLeft')seek(frame-1)
+  })
+  show(0)
+  play(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+}
+openLocal().catch(err=>{
+  document.getElementById('fallback').hidden=false
+  document.querySelector('.controls').hidden=true
+  document.querySelectorAll('.show img').forEach(i=>i.hidden=false)
+  document.querySelectorAll('canvas').forEach(i=>i.hidden=true)
+  console.error(err)
+})
+</script>
+</html>
+

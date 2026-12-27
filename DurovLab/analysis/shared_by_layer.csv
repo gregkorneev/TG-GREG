@@ -1,0 +1,74 @@
+contest_layer,kind,unique_tracks,files_any,files_all
+uho,paths,2,32,30
+uho,morphs,2,32,30
+uho,transforms,3,38,33
+HAIR 2,paths,7,21,9
+HAIR 2,morphs,7,21,9
+uho back,paths,1,29,29
+uho back,morphs,1,29,29
+uho back,transforms,1,33,33
+br_L Outlines 2,paths,1,50,50
+br_L Outlines 2,transforms,1,30,30
+br_R Outlines 2,paths,1,50,50
+br_R Outlines 2,transforms,1,31,31
+EYE_L,paths,6,36,27
+EYE_L,morphs,6,36,27
+EYE_L,transforms,1,35,35
+EYE_R,paths,6,35,22
+EYE_R,morphs,6,35,22
+EYE_R,transforms,2,37,34
+mouth,paths,3,24,24
+mouth,morphs,3,24,24
+nose,paths,4,49,27
+nose,morphs,3,33,30
+nose,transforms,2,40,29
+dop_pl Outlines 2,paths,6,7,1
+dop_pl Outlines 2,morphs,6,7,1
+dop_pl Outlines 2,transforms,1,6,6
+HEAD,paths,4,37,9
+HEAD,morphs,4,37,9
+HEAD,transforms,2,41,28
+uh_L Outlines,paths,1,50,50
+uh_L Outlines,transforms,3,37,28
+uh_R Outlines,paths,1,52,52
+uh_R Outlines,transforms,1,27,27
+dop_pl,paths,5,10,1
+dop_pl,morphs,5,10,1
+dop_pl,transforms,1,14,14
+dopnog,paths,2,4,4
+dopnog,morphs,2,4,4
+dopnog,transforms,3,5,4
+kist_r_Pr,paths,3,29,15
+kist_r_Pr,morphs,3,29,15
+kist_r_Pr,transforms,2,35,26
+r_Lk,paths,6,32,0
+r_Lk,morphs,6,32,0
+r_Lk,transforms,2,30,25
+r_L,paths,4,22,8
+r_L,morphs,4,22,8
+r_L,transforms,2,28,23
+bot_Pr,paths,12,20,3
+bot_Pr,morphs,12,20,3
+bot_Pr,transforms,2,18,16
+bot_L,paths,11,20,5
+bot_L,morphs,11,20,5
+bot_L,transforms,1,18,18
+legs,paths,16,21,0
+legs,morphs,16,21,0
+kamm,paths,5,34,28
+TELO,paths,10,38,2
+TELO,morphs,8,23,2
+TELO,transforms,3,40,24
+r_Prk,paths,3,26,18
+r_Prk,morphs,3,26,18
+r_Prk,transforms,2,32,28
+r_Pr,paths,3,28,16
+r_Pr,morphs,3,28,16
+r_Pr,transforms,2,31,24
+pl1,paths,3,12,10
+pl1,morphs,3,12,10
+pl1,transforms,2,14,10
+pl2,paths,2,7,6
+pl2,morphs,2,7,6
+pl2,transforms,2,16,10
+kamm 2,paths,4,27,21

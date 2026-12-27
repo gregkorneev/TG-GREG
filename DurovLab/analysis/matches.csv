@@ -1,0 +1,91 @@
+﻿label,entry,author,member,identical_tgs,identical_json,aep_same_stem,sha256,link
+001,7418,Merry Spider,PD_artcontest.tgs,True,True,PD_artcontest.aep,900db36d38fb15f42d924b09bea02070f822ffc4fa26063ff1a6cbc768a621b8,https://contest.com/artists/entry7418
+002,7347,Witty Beetle,T-Man.tgs,True,True,T-Man.aep,0dea92de457700823ad5205bd80889ced18219278dfea2afc538040c20f617f4,https://contest.com/artists/entry7347
+003,7339,Wise Swan,pavel.tgs,True,True,,a8eddfcfde70e9c92257eb72fb45b7ef871e448cf5ac19ddecca91bac76edac0,https://contest.com/artists/entry7339
+004,7273,Dreamy Bee,PD_Rome_anim/PD_Rome.tgs,True,True,PD_Rome_anim/PD_Rome.aep,3b1e87e34b1f97ae33cc18b636eedc6f55113d0ab0100b68658003d7b7f3a582,https://contest.com/artists/entry7273
+005,7273,Dreamy Bee,PD_Clown_anim/PD_clown.tgs,True,True,PD_Clown_anim/PD_clown.aep,76a72fc9c089756680bb364c98e10d6fa7800b7baf71e54a47781b2a6a003baf,https://contest.com/artists/entry7273
+007,7335,Mad Puma,PD magic TON.tgs,True,True,PD magic TON.aep,c1f9fc81f22959a6054511740760486605755ec18ca6cd7f533a03cd49e76eba,https://contest.com/artists/entry7335
+008,7428,Noble Bat,Viktoriia_Shyrshova_Artist_Contest/Neo.tgs,True,True,Viktoriia_Shyrshova_Artist_Contest/Neo.aep,397c8bc9822a0166ebe446e82f7257a6c8ecace77deee90411fc51b094aec6c6,https://contest.com/artists/entry7428
+009,7428,Noble Bat,Viktoriia_Shyrshova_Artist_Contest/Monk.tgs,True,True,Viktoriia_Shyrshova_Artist_Contest/Monk.aep,322c8d0ed252d7201601cedf00ad206ba37d7abad9111b56f7539f953cdede9e,https://contest.com/artists/entry7428
+010,7428,Noble Bat,Viktoriia_Shyrshova_Artist_Contest/Female.tgs,True,True,Viktoriia_Shyrshova_Artist_Contest/Female.aep,47d07be2d81c33088e49b40451a77dbcf6c6214ce838a811b21af2f2bc8e5a0f,https://contest.com/artists/entry7428
+011,7428,Noble Bat,Viktoriia_Shyrshova_Artist_Contest/Gentleman.tgs,True,True,Viktoriia_Shyrshova_Artist_Contest/Gentleman.aep,3d5d893495526df5aa962e7048bdb347cb0fcb6139c1dec35b4f8bc5c15394ca,https://contest.com/artists/entry7428
+013,7362,Regal Gorilla,архив/PD-surfer.tgs,True,True,архив/PD-Surfer.aep,a1019a36e65bbfaf0cfa734f5fcdcef2c384ba1e425bcf5159bc258a7c421076,https://contest.com/artists/entry7362
+014,7362,Regal Gorilla,архив/PDholo.tgs,True,True,,57f9887ed876cf174a790201657b213d1653afb6d6e2a3f4e0b16aafda96567d,https://contest.com/artists/entry7362
+015,7362,Regal Gorilla,архив/PD-chuma.tgs,True,True,архив/PD-chuma.aep,073112c12ec98e6441cc0ecb02a4a27983d07b87b453ec6b8927a3820bb55cbd,https://contest.com/artists/entry7362
+017,7420,Magic Gorilla,PD_Gift_LeoKirillov/LilFroggy.tgs,True,True,PD_Gift_LeoKirillov/lilfroggy.aep,c7b27f730c349a8328b6a3822fbb556e84876dd4cc876c58113381585fd6fa4c,https://contest.com/artists/entry7420
+018,7420,Magic Gorilla,PD_Gift_LeoKirillov/MeditatingPaul.tgs,True,True,PD_Gift_LeoKirillov/MeditatingPaul.aep,adcb5b37bfc178f005d0ada1ccb9d703db53477a4687424ae8e055950ad05122,https://contest.com/artists/entry7420
+019,7420,Magic Gorilla,PD_Gift_LeoKirillov/CandlePaul.tgs,True,True,PD_Gift_LeoKirillov/candlepaul.aep,2879ea9707b05165d74644be07de798d2f31d2f0fed055c9ad4d4e2e0ad31f00,https://contest.com/artists/entry7420
+020,7420,Magic Gorilla,PD_Gift_LeoKirillov/AquaPaul.tgs,True,True,,36fa7eeec755570e0a62e5a84b60b4582215c468268d483748bd36f6f4a2b4c6,https://contest.com/artists/entry7420
+021,7329,Stout Lynx,Durov_#1_Spartan_Animated/Gift_Durov_#1_Spartan.tgs,True,True,Durov_#1_Spartan_Animated/Gift_Durov_#1_Spartan.aep,d6470835c8b98f56d5e4536cb76cebe3e635f3899bcd4d6efb308bc1c389350d,https://contest.com/artists/entry7329
+022,7329,Stout Lynx,Durov_#2_Zeus_Animated/Gift_Durov_#2_Zeus.tgs,True,True,Durov_#2_Zeus_Animated/Gift_Durov_#2_Zeus.aep,7031f8be01836b3fc38b10fddd4d7073a6a0f3def2d5e1f1d346babe07c2b50b,https://contest.com/artists/entry7329
+023,7350,Stone Mule,Contest/Statue.tgs,True,True,,cd4ed5a668e68211c364dda22c3a112a25b2c49823a6f86fcdaed1c584472fd3,https://contest.com/artists/entry7350
+024,7350,Stone Mule,Contest/Devil.tgs,True,True,,88fe69d191138f21804baaa091feb8d584a3e3135e82bd60beed45f6e222cea2,https://contest.com/artists/entry7350
+025,7286,Crazy Hamster,FunkoBATMAN.tgs,True,True,FunkoBATMAN.aep,a1b4995839f391ba617db0e8c5d1fec58f8727b85cc21095e50e0ff4e78659e9,https://contest.com/artists/entry7286
+026,7375,Perfect Jaguar,PD_Redo.tgs,True,True,PD_Redo.aep,fcd4e4f205ef60c444b549280154edaf22a5f35ec2c9cad9062b4d6be88a97dd,https://contest.com/artists/entry7375
+027,7292,Posh Yak,FunkoPD-schoolboy.tgs,True,True,,41b8341ef1a849c02cf1626de87f6ba2d89101dcd90b87d31e8850f6c7f67cf6,https://contest.com/artists/entry7292
+028,7314,Agile Sloth,HeroDurovTG.tgs,True,True,,f6e73a35670dae43400c91c31606046a0aeff4e658753a5c2475b518cb270953,https://contest.com/artists/entry7314
+029,7314,Agile Sloth,StreetFighterDurov.tgs,True,True,StreetFighterDurov.aep,9b01f03408e4bfb480b2e23b6bc1cb1ebf736c4b5b91dd6fec2a3e83bc649ad9,https://contest.com/artists/entry7314
+030,7412,Fierce Mantis,PD_Star/pd_star.tgs,True,True,PD_Star/pd_star.aep,d1597344a43056bad58d97a5bf3ffe509079379639f72759b254a61a44e5b016,https://contest.com/artists/entry7412
+031,7412,Fierce Mantis,PD_Clone_Capsule/clone.tgs,True,True,PD_Clone_Capsule/clone.aep,654d19758e4ee871b281c6e41affadc36d84286295c3595f6af24bdf854ad0cd,https://contest.com/artists/entry7412
+036,7328,Funky Clam,TGS/5 Childhood Photo.tgs,True,True,Aep/5 Childhood Photo.aep,dd58f6acd9508bbf3f9b0ec85c33b2903a8b8076013b8746f73c91ee05e14844,https://contest.com/artists/entry7328
+046,7344,Kooky Beaver,Durov contest.tgs,True,True,,2dd19fc2c58f6ab4d4ce7688a3ef61d1789d12a8ae5c3582b6691408837c48a8,https://contest.com/artists/entry7344
+047,7298,Quick Lion,DasaGiftPD/FawkesDurov.tgs,True,True,DasaGiftPD/FawkesDurov.aep,b1fbebf8bac63e023bc52671fcf93a22b3523cacf2ff7bece8986174bbe149a5,https://contest.com/artists/entry7298
+048,7298,Quick Lion,DasaGiftPD/PD50cent.tgs,True,True,DasaGiftPD/PD50cent.aep,f00ffe2413e891a924462be73a1322adb4fe75250b12203241b7e48f632616b7,https://contest.com/artists/entry7298
+049,7298,Quick Lion,DasaGiftPD/PDMcFly.tgs,True,True,DasaGiftPD/PDMcFly.aep,46514c9688dc0afd8d2f49a3c3b455d2046f5371a6be91ba35ca7f1851eee5eb,https://contest.com/artists/entry7298
+050,7298,Quick Lion,DasaGiftPD/SnowBoardPD.tgs,True,True,DasaGiftPD/SNOWboardPD.aep,226dd6625527472a0e04389201982c2dbae96384c6691fe77b4eb92ed75241f3,https://contest.com/artists/entry7298
+051,7298,Quick Lion,DasaGiftPD/PiccoloPD.tgs,True,True,DasaGiftPD/PiccoloPD.aep,004ff77600099cce47e7fff44ba1c57b9d2eaa2431f7496c570c8c9cd0543958,https://contest.com/artists/entry7298
+052,7298,Quick Lion,DasaGiftPD/PDseeker.tgs,True,True,DasaGiftPD/PDseeker.aep,80112aca65fee85948364bb377ec773e46873cb93469772b17cd9ef5f130c4b1,https://contest.com/artists/entry7298
+053,7298,Quick Lion,DasaGiftPD/PDflare.tgs,True,True,DasaGiftPD/PDflare.aep,f26bc35ba61e29a2c38e3c12dc12b5688a46b71688d0c5e01228dd4e3d41f54e,https://contest.com/artists/entry7298
+054,7298,Quick Lion,DasaGiftPD/PDryu.tgs,True,True,DasaGiftPD/PDryu.aep,7b067243ee0cf83a27405b79511e6bad6474655ca9f58689732c9ea2dc571be4,https://contest.com/artists/entry7298
+055,7298,Quick Lion,DasaGiftPD/PDbikeslide.tgs,True,True,DasaGiftPD/PDbikeslide.aep,999acf1a2f2142dc3d5429adf2345d64d7b7196162b55ff9f75cb4d040a49029,https://contest.com/artists/entry7298
+056,7298,Quick Lion,DasaGiftPD/DragonPD.tgs,True,True,DasaGiftPD/DragonPD.aep,625facd1a2250d1089c232467f1f41642738db5af0687e38ed73697625278793,https://contest.com/artists/entry7298
+057,7298,Quick Lion,DasaGiftPD/PdGolfer.tgs,True,True,DasaGiftPD/PDGolfer.aep,c94458c79b9ff0a6246fb61ab9f1eb32c628f690d3e60c94c010d389ab40c720,https://contest.com/artists/entry7298
+058,7298,Quick Lion,DasaGiftPD/PDLucky.tgs,True,True,DasaGiftPD/PDLucky.aep,68c7dc2ff1b15ee28f0c660275587e4d3d4997c68f4cfd70f12ee83120ceabb6,https://contest.com/artists/entry7298
+059,7298,Quick Lion,DasaGiftPD/PDMasterChief.tgs,True,True,DasaGiftPD/PDMasterChief.aep,941b3f63157f3e3e89d904299129cbf9de656898a80d130db4836db82e2f9b52,https://contest.com/artists/entry7298
+060,7298,Quick Lion,DasaGiftPD/PDportal.tgs,True,True,DasaGiftPD/PDportal.aep,c7e25f6e93385fcee58ed06631b97ea39004f4e9b032bdffb48f6ba8df89dc53,https://contest.com/artists/entry7298
+061,7298,Quick Lion,DasaGiftPD/RedRidingHoodPD.tgs,True,True,DasaGiftPD/RedRidingHoodPD.aep,e8526546ec417c92c3d44a35f0df867c3f77d56536e211885fed33e91e755346,https://contest.com/artists/entry7298
+062,7411,Suave Leopard,TGS/DUROV_BABY.tgs,True,True,,f9b87388ee912755deea0bf87294a4e899868789a1566d1ff17d241eafe8f686,https://contest.com/artists/entry7411
+063,7411,Suave Leopard,TGS/DUROV_PRISONER.tgs,True,True,,7373a5b21d2127a2e1e8b18835232e7ba26c31f98b838c26b8a70881b708baae,https://contest.com/artists/entry7411
+064,7411,Suave Leopard,TGS/DUROV_SUPERMANtgs,True,True,,320329e21c7a92cb43e2cb11830ae46a2b6a3b97e0d06b8a02649ff538aa0d97,https://contest.com/artists/entry7411
+065,7321,Hairy Goose,PD_superman/FunkoPD_superman.tgs,True,True,,d9b4c5969501fa92ca5f6de33c0499ca2e34a0753c27ca3d02badb22321a2ac5,https://contest.com/artists/entry7321
+069,7326,Tactful Swan,Durov_unmasked.tgs,True,True,Durov_unmasked.aep,821bf39308b4a5d07a6cd7d9c4bec89273e47c8b6832e0e1e19ec25832541d90,https://contest.com/artists/entry7326
+070,7309,Posh Dodo,Paert Production Archive/5) Achilles.tgs,True,True,,9b2122ca254deee8b79d6935fae0c3965107d1199dd5de24bd41a18702e26035,https://contest.com/artists/entry7309
+071,7309,Posh Dodo,Paert Production Archive/6) Sperm.tgs,True,True,Paert Production Archive/6) Sperm.aep,c667fbdfcf68608592120dc5f8b73fe5b2c7b979f4a691ec9f2b3c6f84f74e67,https://contest.com/artists/entry7309
+072,7315,Suave Gull,YV_anim1.tgs,True,True,,a22171fd987b6796f0f721fbfd4120915ff2074aecd6c1d1e18869ed7bfe9427,https://contest.com/artists/entry7315
+073,7360,Gifted Lizard,SkeletonPD_Gift/SkeletonPD.tgs,True,True,SkeletonPD_Gift/SkeletonPD.aep,11b3291d416b5358e978bc7ceb8ed004e4ca548902738ee36c022175825f55c2,https://contest.com/artists/entry7360
+074,7352,Shiny Fish,arseniy_ivanov_artist_contest/SlaughterToPrevail.tgs,True,True,,1d568903ad7157f2697468669b971293f2c421d44a149f7a6e7d0d6d997b2921,https://contest.com/artists/entry7352
+075,7352,Shiny Fish,arseniy_ivanov_artist_contest/OmniMan.tgs,True,True,,1fb9ebb99dcdc275326786407daff52df1b38078e7dea5c95d33d90008303265,https://contest.com/artists/entry7352
+076,7429,Tactful Butterfly,damn.tgs,True,True,damn.aep,745c73c780a0f23ca2ce375a7ae6baca771198d99f507dd7ac0bfe1c4676a35f,https://contest.com/artists/entry7429
+077,7429,Tactful Butterfly,duck.tgs,True,True,duck.aep,ce0b028d20e2f8ac2ce66505ebaaddc6e499f7cbcc5baf8c7cd38a406f3e989b,https://contest.com/artists/entry7429
+078,7444,Fancy Mule,Frankenstein.tgs,True,True,Frankenstein.aep,a8d53c6c6f27cdc2f834eb286b1ad11d108e89d0fa249170be942a7d20c7a063,https://contest.com/artists/entry7444
+079,7283,Strict Antelope,bh stand.tgs,True,True,,04e3b109ece139ebad6d034681c5eaa9699759a43d9455182e0414bda2c66088,https://contest.com/artists/entry7283
+080,7330,Lucky Cock,PD Skin - TGS,True,True,,1e11495cb0f07468e7f7cb801d7a5149c0d78a328d25385574d6486c7e39914e,https://contest.com/artists/entry7330
+081,7285,Fluffy Fly,TGS/SkufPD.tgs,True,True,,0c1b3b0410a031816bfd5b2a9f50a7452d45b88238dded77e55c4a5b7367bea3,https://contest.com/artists/entry7285
+082,7285,Fluffy Fly,TGS/NeoPD.tgs,True,True,,eb2507aa24cff9518c383879075966088bafd7c3e4802c260a45a974f8e275e2,https://contest.com/artists/entry7285
+083,7285,Fluffy Fly,TGS/SuperPD.tgs,True,True,,30ba8ed185b882a9697ff3123f732d2786fc44de979885e9bd70a5a31d634ea6,https://contest.com/artists/entry7285
+084,7367,Quiet Squirrel,HeisenPD.tgs,True,True,HeisenPD.aep,513ccde403af31f1b3d602e85a0b5656ad50956ba05adc6b46c61c6cd1bd1ddb,https://contest.com/artists/entry7367
+085,7382,Daring Rat,durov concepts/Ufc Fighter/UFC.tgs,True,True,durov concepts/Ufc Fighter/UFC.aep,6740572d3fe4512e2818cce04664df956444424c83b6d33a32ec8768f6722971,https://contest.com/artists/entry7382
+086,7382,Daring Rat,durov concepts/Harry Potter/Harry Potter.tgs,True,True,durov concepts/Harry Potter/Harry Potter.aep,eeb82274389a9d6f9521e6bc9f081874429945ff749ee7f2aaf85e0787bd8465,https://contest.com/artists/entry7382
+087,7382,Daring Rat,durov concepts/Ninja/Ninja.tgs,True,True,durov concepts/Ninja/Ninja.aep,0e2c7077c65e362505d80f858ef294ee19523fb8f1125c4cdfa3976ac03aeb5d,https://contest.com/artists/entry7382
+088,7322,Tactful Goat,PD-Unitaz.tgs,True,True,PD-Unitaz.aep,e845627f2c9f438abc184fe983d146ef1ee2d82b9bcb19e7e37257b42ce542aa,https://contest.com/artists/entry7322
+089,7322,Tactful Goat,PD-dumbbells.tgs,True,True,PD-Dumbbells.aep,028057ad80e0f00f88cd3975e8daf4cc5c5da0c316677111504bbc674031eecd,https://contest.com/artists/entry7322
+090,7322,Tactful Goat,PD-Santa.tgs,True,True,PD-Santa.aep,b956e74ed929608ab34cae6058f15772c53c61c33100212497f62e2218c5a4c5,https://contest.com/artists/entry7322
+091,7322,Tactful Goat,PD-TON.tgs,True,True,PD-TON.aep,0efe42d79cc0777e9cb0c2b92e53268da74c5199fbcd5423b55477eadb7135a0,https://contest.com/artists/entry7322
+093,7447,Nimble Pigeon,Joker.tgs,True,True,,bf088a9a4c07bf7745e8d27af94249b2ce439df5e7c8a58acd13a20b7b7c7c93,https://contest.com/artists/entry7447
+094,7447,Nimble Pigeon,clown.tgs,True,True,,c7a6a96da8023b45d945d3f829ab4b1957338c01cbdeff0af09a55a2c4a09b8a,https://contest.com/artists/entry7447
+095,7455,Cuddly Starfish,PD_Variations/Levitating Meditating.tgs,True,True,,27e9f6e6f1b4fff3be7042c08836c5a82f9aa6ddfda20f350e953388bddf4347,https://contest.com/artists/entry7455
+096,7455,Cuddly Starfish,PD_Variations/Fire_Wizard_.tgs,True,True,,76db7b4362dd58730004d521e9891425387448311baccd4385c03faf3fa0d586,https://contest.com/artists/entry7455
+097,7455,Cuddly Starfish,PD_Variations/Hero lantern_.tgs,True,True,,fabd4794ce95aafd7a647b4ffc25259d75e264de0c13f104429b8c9d10a5cca1,https://contest.com/artists/entry7455
+098,7455,Cuddly Starfish,PD_Variations/Hero_flying_.tgs,True,True,,c313005b3a7c33573f7e3b4ead609b67af835ab66fa5775656368062f0daaffb,https://contest.com/artists/entry7455
+099,7455,Cuddly Starfish,PD_Variations/67.tgs,True,True,,fde14904e9fd6c4d4543da372f4461d4c2030036a394839a304e7ccbf9a22640,https://contest.com/artists/entry7455
+100,7263,Night Monkey,Akbarov_TelegramGifts.zip/NudeFunkoPD.tgs,True,True,Akbarov_TelegramGifts.zip/NudeFunkoPD.aep,377f7a95135426ad14903ed4cb14c84f39cbab21bd28a828a2743e10232cf087,https://contest.com/artists/entry7263
+103,7306,Slim Seal,kozel tgs.tgs,True,True,,303c6d04c882c9799cdce0fddc86237b49ee34d2f7ca85d282e0af011acf9ef5,https://contest.com/artists/entry7306
+104,7390,Small Tiger,AnimatedSticker (12).tgs,True,True,,67e25a7bd24ff569ab75c990bef77b5c3463b7cbb62f886d59a3737f8aefbbe9,https://contest.com/artists/entry7390
+105,7390,Small Tiger,AnimatedSticker (10).tgs,True,True,,ddf0b057dba50bb7557053f1db7bd1c7041effc4062437d64e06630ee68ee103,https://contest.com/artists/entry7390
+106,7383,Kind Lizard,251231-PD-kingleonidasdurov/1-PD-kingleonidas-no-helmet.tgs,True,True,251231-PD-kingleonidasdurov/1-PD-kingleonidas-no-helmet.aep,1dd0ae386953617157715abd1fab7e5ce30bc06c79eebe63ac760e87095667ad,https://contest.com/artists/entry7383
+107,7383,Kind Lizard,251231-PD-kingleonidasdurov/2-PD-kingleonidas-with-helmet.tgs,True,True,251231-PD-kingleonidasdurov/2-PD-kingleonidas-with-helmet.aep,dc38787e2937505723b6473f4d30088a03b0751b5658fd1a83d82b51eb5d8c6e,https://contest.com/artists/entry7383
+108,7381,Fluffy Walrus,pdGold.tgs,True,True,,bb370937255df7c77c8a07e7d1f7a291baaf86ff4f0bfd6058abaa809b17d083,https://contest.com/artists/entry7381
+109,7381,Fluffy Walrus,PD Superhero.tgs,True,True,,ce42aad5484a6045f7d27a3aa923bd8448d0ca991818a838d9ab3872512fe5cc,https://contest.com/artists/entry7381
+110,7434,Tanned Cobra,Gold_FunkoPD.tgs,True,True,Gold_FunkoPD.aep,a279d22e9651d2c113bcab24028707628740cc97a9a9f100710ff6d2afed05dc,https://contest.com/artists/entry7434
+111,7410,Bright Frog,TRUMP/TRUMP.tgs,True,True,TRUMP/TRUMP.aep,468111b656b2748bcc53adbd6e1ea9b9bacb849f816bc6bdf982653647b8e4e8,https://contest.com/artists/entry7410
+112,7410,Bright Frog,ZEUSE/ZEUSE.tgs,True,True,,3fce39c83a0267546a5212cd8a62eede9f9307d84cc7c7c31896578b011c5533,https://contest.com/artists/entry7410

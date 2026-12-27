@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Как устроен DurovSkins · Исследование и просмотр TGS</title>
+<link href="report/style.css" rel="stylesheet">
+<script src="report/data.js" defer></script>
+<script src="report/player.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top"><i></i> DurovLab</a><a href="#compare">Сверка с AE</a><a href="#suit">Костюм</a><a href="#collection">112 эмодзи</a><a class="major" href="study.html">Отчёт ↗</a></nav></header>
+<main id="top" class="wrap">
+<div class="intro"><div class="kicker">Техническое исследование &nbsp; / &nbsp; Telegram Custom Emoji</div>
+<h1>Как устроен DurovSkins</h1>
+<p>В основе образца Telegram лежат 28 векторных слоёв. Поворот головы, блеск глаз и складки ткани создают кривые Безье, градиенты и ключевые кадры.</p></div>
+<section id="view" class="viewer">
+<div class="screen">
+<div id="stage" class="stage">
+<div class="surface"><button data-bg="light" title="Светлый фон" aria-label="Светлый фон" aria-pressed="true"></button><button data-bg="dark" title="Тёмный фон" aria-label="Тёмный фон" aria-pressed="false"></button><button data-bg="grid" title="Прозрачность" aria-label="Прозрачность" aria-pressed="false"></button></div>
+<div id="badge" class="kicker">TGS · 512 × 512</div>
+<canvas width="512" height="512" id="image" aria-label="Выбранная анимация"></canvas>
+<img id="fallback" alt="Контрольный кадр"><p id="warning" hidden></p>
+</div>
+<div class="controls"><button id="play" aria-label="Воспроизвести" title="Воспроизвести" disabled>▶</button><input id="timeline" aria-label="Кадр" type="range" value="0" min="0" max="178" disabled><output id="counter">0 / 178</output></div>
+</div>
+<div class="info">
+<div class="kicker blue" id="category">ОБРАЗЕЦ ОРГАНИЗАТОРОВ</div>
+<h2 id="title">FunkoPD</h2>
+<div id="description"></div>
+<div id="facts" class="facts"></div>
+<div class="status" id="check"></div>
+<div id="links" class="links"></div>
+<div class="picks" id="picks"><button data-key="contest435">Образец</button><button data-key="044">№ 044</button><button data-key="091">№ 091</button><button data-key="111">№ 111</button><button data-key="036">№ 036</button><button data-key="navy">Проба костюма</button></div>
+</div></section>
+<div class="note">Выберите файл и нажмите ▶ или двигайте ползунок. Просмотр идёт локально через <a href="sources/LICENSE-tlottie">tlottie WASM</a>. Номера присвоены в этом исследовании. <a href="#collection">Открыть весь набор ↓</a></div>
+<section class="block" id="compare">
+<div class="kicker">01 &nbsp; / &nbsp; Контроль экспорта</div>
+<h2>Один кадр в трёх рендерах</h2>
+<p>Слева — исходный проект из <a href="https://t.me/contest/434">поста 434</a>. Рядом — готовый TGS из <a href="https://t.me/contest/435">поста 435</a>. Для всех 876 проверенных состояний контуров расхождение координат после выравнивания числа вершин меньше 0,001 пикселя.</p>
+<div class="toolbar" id="snapshots"><button data-frame="0">Кадр 0</button><button data-frame="80" aria-pressed="true">80</button><button data-frame="103">103</button></div>
+<div id="comparison" class="comparison"></div>
+<p class="note" id="metric"></p>
+</section>
+<section class="block" id="suit">
+<div class="kicker">02 &nbsp; / &nbsp; Программная замена детали</div>
+<h2>Один костюм, два платка</h2>
+<p>Для проверки взят один фрагмент ваших референсов. Пять слоёв, 37 собственных контуров и 15 градиентных заливок. Галстук отстаёт от движения корпуса. У платка меняются и форма, и цвет. Остальные четыре слоя идентичны.</p>
+<div class="swatches">
+<figure><img src="../image2.PNG" alt="Ваш персонаж стоя"><figcaption>Референс · стоя</figcaption></figure>
+<figure><img src="../image3.PNG" alt="Ваш персонаж за ноутбуком"><figcaption>Референс · в кресле</figcaption></figure>
+<figure><button class="sample" data-key="navy"><img src="preview/navy.png" alt="Красный платок"></button><figcaption><a href="experiments/navy-tg.tgs">Красный · 3 317 Б</a></figcaption></figure>
+<figure><button class="sample" data-key="ivory"><img src="preview/ivory.png" alt="Светлый платок"></button><figcaption><a href="experiments/ivory-tg.tgs">Светлый · 3 316 Б</a></figcaption></figure>
+</div>
+<div class="toolbar"><button data-key="navy">▶ Красный</button><button data-key="ivory">▶ Светлый</button><a href="experiments/wardrobe.json">Параметры</a><a href="tools/suit.py">Код</a></div>
+<div class="mini"><img src="preview/navy-100.png" width="100" height="100" alt="100 пикселей"><img src="preview/navy-32.png" width="32" height="32" alt="32 пикселя"><img src="preview/navy-20.png" width="20" height="20" alt="20 пикселей"><span>100, 32 и 20 пикселей. На самом маленьком размере форму платка различить трудно. Важнее сохранить красное пятно и светлый воротник.</span></div>
+<p class="note">Обе пробы прошли по 120 кадров в каждом из двух движков. Минимальное поле — 16 пикселей. Проверка на сервере Telegram остаётся отдельным этапом. <a href="analysis/wardrobe.json">Результаты измерений</a></p>
+</section>
+<section class="block" id="collection">
+<div class="kicker">03 &nbsp; / &nbsp; Каталог</div><h2>112 файлов DurovSkins</h2>
+<p>90 оригинальных TGS совпали до байта с работами из 42 конкурсных заявок. Точка у номера отмечает подтверждённую пару. Выберите миниатюру для просмотра файла, его характеристик и источника.</p>
+<div class="toolbar search"><input type="search" id="query" placeholder="Номер, имя композиции, автор, ID…" aria-label="Поиск по каталогу"><select id="filter" aria-label="Фильтр"><option value="all">Все файлы</option><option value="match">Есть совпадение с ZIP</option><option value="unmatched">Без совпадения</option><option value="shared">Общие анимированные контуры</option><option value="nongs">Без градиентных обводок</option><option value="passed">Прошли проверку слоёв</option></select><output id="total"></output></div>
+<div class="tiles" id="tiles"></div>
+</section>
+<section class="block end"><h2>Материалы исследования</h2><div class="links"><a href="study.html">Полный отчёт и план</a><a href="run.html">Как повторить</a><a href="analysis/contest.csv">196 заявок</a><a href="analysis/matches.csv">90 совпадений</a><a href="analysis/catalog.csv">Параметры TGS</a><a href="analysis/aep_layers.csv">Слои PD.aep</a><a href="sources/telegram_manifest.json">ID и SHA-256</a></div></section>
+</main><footer class="wrap">Локальные материалы исследования · Не публикуйте копии чужих работ без разрешения. <a href="#top">Наверх ↑</a></footer>
+</body></html>

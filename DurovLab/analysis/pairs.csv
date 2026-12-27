@@ -1,0 +1,57 @@
+﻿label,entry,project,comp,layers,root_paths,samples,matched,max_error,compared_frames,max_time_error,unpaired_paths,outcome
+001,7418,PD_artcontest.aep,FunkoPD,85,0,0,0,,0,,0,different_layout
+002,7347,T-Man.aep,,62,0,0,0,,0,,0,no_unique_60fps_comp
+004,7273,PD_Rome_anim/PD_Rome.aep,,1,0,0,0,,0,,0,no_unique_60fps_comp
+005,7273,PD_Clown_anim/PD_clown.aep,FunkoPD,1,0,0,0,,0,,0,partial
+007,7335,PD magic TON.aep,PD_magic,32,135,758,758,0.0005151367187501421,740,0.00048437500001341505,0,all_root_shapes
+008,7428,Viktoriia_Shyrshova_Artist_Contest/Neo.aep,neo 7,39,0,0,0,,0,,0,different_layout
+009,7428,Viktoriia_Shyrshova_Artist_Contest/Monk.aep,monk,23,0,0,0,,0,,0,different_layout
+010,7428,Viktoriia_Shyrshova_Artist_Contest/Female.aep,Comp 6,33,181,373,373,0.0005144042968749929,234,0.0,0,all_root_shapes
+011,7428,Viktoriia_Shyrshova_Artist_Contest/Gentleman.aep,FunkoPD 5,31,0,0,0,,0,,0,different_layout
+013,7362,архив/PD-Surfer.aep,FunkoPD,22,45,121,121,0.0004999999999999449,88,1.4210854715202004e-14,0,all_root_shapes
+015,7362,архив/PD-chuma.aep,FunkoPD,28,144,670,670,0.000500000000000167,633,0.0003906250000014211,0,all_root_shapes
+017,7420,PD_Gift_LeoKirillov/lilfroggy.aep,LilFroggy,27,166,363,363,0.0005129394531255826,231,1.4210854715202004e-14,0,all_root_shapes
+018,7420,PD_Gift_LeoKirillov/MeditatingPaul.aep,meditatingpaul,52,304,700,686,8.118292724609375,635,0.0,0,partial
+019,7420,PD_Gift_LeoKirillov/candlepaul.aep,CandlePaul,14,84,288,288,0.0005275878906161324,246,0.0002656249999972715,0,all_root_shapes
+021,7329,Durov_#1_Spartan_Animated/Gift_Durov_#1_Spartan.aep,Gift_Durov_#1_Spartan,44,0,0,0,,0,,0,different_layout
+022,7329,Durov_#2_Zeus_Animated/Gift_Durov_#2_Zeus.aep,Gift_Durov_#2_Zeus,40,0,0,0,,0,,0,different_layout
+025,7286,FunkoBATMAN.aep,FunkoBATMAN,32,103,603,603,0.0005109863281251847,583,0.0003906250000014211,1,partial
+026,7375,PD_Redo.aep,Comp 1,18,94,584,584,0.000500000000000167,569,0.0004687500000102318,0,all_root_shapes
+029,7314,StreetFighterDurov.aep,StreetFight,35,189,978,0,0.09948120117187642,880,0.0,0,partial
+030,7412,PD_Star/pd_star.aep,pd_star,104,139,524,524,0.0005100097656249858,472,2.842170943040401e-14,0,all_root_shapes
+031,7412,PD_Clone_Capsule/clone.aep,clone,64,104,343,343,0.0005148925781250924,310,1.4210854715202004e-14,0,all_root_shapes
+036,7328,Aep/5 Childhood Photo.aep,5 Childhood Photo,27,183,704,702,90.7131171875,667,0.00039062499999431566,0,partial
+047,7298,DasaGiftPD/FawkesDurov.aep,FawkesDurov_edit,40,0,0,0,,0,,0,different_layout
+048,7298,DasaGiftPD/PD50cent.aep,50,38,0,0,0,,0,,0,different_layout
+049,7298,DasaGiftPD/PDMcFly.aep,MARTYpd,44,0,0,0,,0,,0,different_layout
+050,7298,DasaGiftPD/SNOWboardPD.aep,PDSnowBoardCam,11,0,0,0,,0,,0,different_layout
+051,7298,DasaGiftPD/PiccoloPD.aep,Piccolo,35,0,0,0,,0,,0,different_layout
+052,7298,DasaGiftPD/PDseeker.aep,SeekerPD,38,0,0,0,,0,,0,different_layout
+053,7298,DasaGiftPD/PDflare.aep,CAM,1,0,0,0,,0,,0,different_layout
+054,7298,DasaGiftPD/PDryu.aep,FunkoPD,35,0,0,0,,0,,0,different_layout
+055,7298,DasaGiftPD/PDbikeslide.aep,Rounded,2,0,0,0,,0,,0,partial
+056,7298,DasaGiftPD/DragonPD.aep,DragonPD,37,0,0,0,,0,,0,different_layout
+057,7298,DasaGiftPD/PDGolfer.aep,PDGolfer,35,0,0,0,,0,,0,different_layout
+058,7298,DasaGiftPD/PDLucky.aep,LuckyFunkoPD,36,0,0,0,,0,,0,different_layout
+059,7298,DasaGiftPD/PDMasterChief.aep,HALOPD,34,0,0,0,,0,,0,different_layout
+060,7298,DasaGiftPD/PDportal.aep,Portal2CAM,3,3,2,2,0.00048144531250216005,0,,1,partial
+061,7298,DasaGiftPD/RedRidingHoodPD.aep,BonnieHoodPD,65,0,0,0,,0,,0,different_layout
+069,7326,Durov_unmasked.aep,,34,0,0,0,,0,,0,no_unique_60fps_comp
+071,7309,Paert Production Archive/6) Sperm.aep,Comp 2,11,0,0,0,,0,,0,different_layout
+073,7360,SkeletonPD_Gift/SkeletonPD.aep,SkeletonPD,31,0,0,0,,0,,0,different_layout
+076,7429,damn.aep,FunkoPD,35,143,834,834,0.0005102539062420419,803,0.0003906250000014211,0,all_root_shapes
+077,7429,duck.aep,FunkoPD,32,133,840,840,0.0005102539062420419,819,0.0003906250000014211,0,all_root_shapes
+078,7444,Frankenstein.aep,FunkoPD,32,0,0,0,,0,,0,different_layout
+084,7367,HeisenPD.aep,HeisenPD,45,0,0,0,,0,,0,different_layout
+085,7382,durov concepts/Ufc Fighter/UFC.aep,Artboard 1,11,121,487,487,0.0005000000000006111,487,0.0,0,all_root_shapes
+086,7382,durov concepts/Harry Potter/Harry Potter.aep,PkEDO0zavB4nVH9qnJ6njuGLl7s1xXVuOyQVMef3,6,110,285,285,0.0005000000000023874,212,0.00021874999999837996,0,all_root_shapes
+087,7382,durov concepts/Ninja/Ninja.aep,Ninja,11,135,248,248,0.0005000000000023874,150,0.0,0,all_root_shapes
+088,7322,PD-Unitaz.aep,FunkoPD,29,0,0,0,,0,,0,different_layout
+089,7322,PD-Dumbbells.aep,FunkoPD,25,135,485,485,0.0004998779296840894,431,1.4210854715202004e-14,0,all_root_shapes
+090,7322,PD-Santa.aep,FunkoPD,30,112,165,165,0.0005000000000006111,69,0.0004687500000102318,0,all_root_shapes
+091,7322,PD-TON.aep,FunkoPD,34,173,856,849,20.92584765625,799,0.00043750000000031264,0,partial
+100,7263,Akbarov_TelegramGifts.zip/NudeFunkoPD.aep,FunkoPD,20,0,0,0,,0,,0,different_layout
+106,7383,251231-PD-kingleonidasdurov/1-PD-kingleonidas-no-helmet.aep,FunkoPD,27,128,802,802,0.0006900024414058237,779,0.00043750000000031264,1,partial
+107,7383,251231-PD-kingleonidasdurov/2-PD-kingleonidas-with-helmet.aep,FunkoPD,33,127,806,806,0.0006900024414058237,783,0.00043750000000031264,1,partial
+110,7434,Gold_FunkoPD.aep,,29,0,0,0,,0,,0,no_unique_60fps_comp
+111,7410,TRUMP/TRUMP.aep,T,25,94,527,527,0.0004999999999999449,504,0.0003906250000014211,0,all_root_shapes

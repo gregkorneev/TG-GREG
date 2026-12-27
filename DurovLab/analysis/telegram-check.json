@@ -1,0 +1,579 @@
+[
+  {
+    "label": "001",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "002",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "003",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "004",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "005",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "006",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "007",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "008",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "009",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "010",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "011",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "012",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "013",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "014",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "015",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "016",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "017",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "018",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "019",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "020",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "021",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "022",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "023",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "024",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "025",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "026",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "027",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "028",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "029",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "030",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "031",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "032",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "033",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "034",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "035",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "036",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "037",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "038",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "039",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "040",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "041",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "042",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "043",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "044",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "045",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "046",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "047",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "048",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "049",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "050",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "051",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "052",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "053",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "054",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "055",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "056",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "057",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "058",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "059",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "060",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "061",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "062",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "063",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "064",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "065",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "066",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "067",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "068",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "069",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "070",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "071",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "072",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "073",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "074",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "075",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "076",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "077",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "078",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "079",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "080",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "081",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "082",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "083",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "084",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "085",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "086",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "087",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "088",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "089",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "090",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "091",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "092",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "093",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "094",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "095",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "096",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "097",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "098",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "099",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "100",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "101",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "102",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "103",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "104",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "105",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "106",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "107",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "108",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "109",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "110",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "111",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "112",
+    "passed_layer_checks": true,
+    "reason": ""
+  },
+  {
+    "label": "contest435",
+    "passed_layer_checks": false,
+    "reason": "Composition should not include any Gradient Strokes"
+  },
+  {
+    "label": "navy",
+    "passed_layer_checks": true,
+    "reason": "",
+    "official_compressor_bytes": 3317
+  },
+  {
+    "label": "ivory",
+    "passed_layer_checks": true,
+    "reason": "",
+    "official_compressor_bytes": 3316
+  }
+]

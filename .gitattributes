@@ -1,0 +1,20 @@
+# Preserve exact bytes of the verified exports, research tables and vendor files.
+Standing/** -text
+DurovLab/** -text
+*.aep binary
+*.tgs binary
+*.wasm binary
+*.PNG binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.webm binary
+*.mp4 binary
+*.zip binary
+
+# Keep CRLF CSV rows, signed-off release file endings and upstream code verbatim.
+*.csv whitespace=cr-at-eol
+Standing/** whitespace=-blank-at-eof
+Standing/Source/telegram/** -whitespace
+DurovLab/sources/validator/** -whitespace
+DurovLab/sources/COPYING-rlottie -whitespace
