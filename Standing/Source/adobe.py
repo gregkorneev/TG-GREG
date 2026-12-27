@@ -1,4 +1,4 @@
-"""Write the native 2D Navy AE composition with editable curves, gradient stops and temporal interpolation."""
+"""Write the native 2D AE composition with editable curves, gradient stops and temporal interpolation."""
 import json
 import py_aep as ae
 from py_aep.models.properties.gradient import Gradient, GradientColorStop
@@ -70,22 +70,22 @@ def make_comp(project,doc):
     print(comp.name,len(comp.layers),flush=True)
 
 
-def build_ae():
+def build_ae(name='Navy', stem='Standing'):
     project=ae.new(platform='macos').project
-    shot=json.loads((OUT/'Design/Navy.json').read_bytes())
+    shot=json.loads((OUT/'Design'/(name+'.json')).read_bytes())
     make_comp(project,shot)
-    output=OUT/'Standing.new.aep'
+    output=OUT/(stem+'.new.aep')
     project.save(output)
     parsed=ae.parse(output).project
     c,=parsed.compositions
-    assert c.name==shot['nm']=='Navy'
+    assert c.name==shot['nm']==name
     names={l['ind']:l['nm'] for l in shot['layers']}
     assert len(shot['layers'])==len(c.layers)
     assert (c.width,c.height,c.frame_rate,c.work_area_duration_frame)==(512,512,60,180)
     for l,row in zip(c.layers,shot['layers']):
         assert row['nm']==l.name
         assert (l.parent.name if l.parent else None)==names.get(row.get('parent'))
-    output.replace(OUT/'Standing.aep')
+    output.replace(OUT/(stem+'.aep'))
     print(c.name, 'checked',len(c.shape_layers),'shape layers',len(c.null_layers),'nulls')
 
 

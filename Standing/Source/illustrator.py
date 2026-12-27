@@ -54,11 +54,11 @@ def paint(defs,fill,ref):
     return 'url(#'+ref+')'
 
 
-def save(name):
+def save(name, pose='Standing'):
     movie=json.loads((OUT/'Design'/(name+'.json')).read_bytes())
     layers={r['ind']:r for r in movie['layers']}
     root=ET.Element('svg',xmlns='http://www.w3.org/2000/svg',width='512',height='512',viewBox='0 0 512 512')
-    ET.SubElement(root,'title').text=name+' / Standing'
+    ET.SubElement(root,'title').text=name+' / '+pose
     defs=ET.SubElement(root,'defs')
     for layer in movie['layers'][::-1]:
         if layer['ty']==3 or not first(layer['ks']['o']):

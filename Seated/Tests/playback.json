@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Laptop",
+    "bytes": 34321,
+    "sha256": "19bcf10ea35230ff8124b418f684a66da4e6e3d948a04d2b5833fcbc1bb398f0",
+    "frames": 180,
+    "rate": 60,
+    "layers": 40,
+    "paths": 372,
+    "animated_paths": 47,
+    "gradients": 158,
+    "minimum_margin": 16,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.46498516930474176,
+    "largest_cross_difference": 0.46909236907958984,
+    "seam": 0.045357704162597656,
+    "p95_delta": 1.1387635231018063
+  }
+]

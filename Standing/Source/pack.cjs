@@ -6,7 +6,9 @@ const path = require('node:path')
 const vm = require('node:vm')
 const zlib = require('node:zlib')
 const assert = require('node:assert/strict')
-const root = path.resolve(__dirname,'..')
+const root = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname,'..')
+const model = process.argv[3] || 'Navy'
+assert.match(model, /^[A-Za-z0-9_-]+$/)
 const from = name => fs.readFileSync(path.join(__dirname,'telegram',name),'utf8')
 const out=root
 const dir = path.join(root,'Design')
@@ -48,7 +50,7 @@ async function test(file) {
 }
 
 ;(async function(){
-  const row=await test(path.join(dir,'Navy.json'))
+  const row=await test(path.join(dir,model+'.json'))
   assert.ok(row.passed_layer_checks,row.reason)
   const results=[row]
   console.log(results)
