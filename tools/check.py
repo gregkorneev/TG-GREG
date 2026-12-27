@@ -11,7 +11,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "Tests/SHA256SUMS"
-MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"))
+MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
+          ("Tablet", "iPadAir"))
 
 
 def verify_manifest(manifest, read_bytes):
@@ -112,6 +113,46 @@ def verify_like_rig(movie):
         raise ValueError("Check the reach from pocket to thumbs up")
 
 
+def verify_tablet_rig(movie):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    verify_parents(layers, {
+        "AirPods Pro L": "Head", "AirPods Pro R": "Head", "Rear camera": "iPad Air",
+        "Apple inlay": "iPad Air", "Pencil grip": "Writing hand", "Writing hand": "Orbit Grip",
+        "Apple Pencil": "Orbit Pencil", "Orbit Pencil": "Orbit Grip",
+    })
+
+    def path(layer, name):
+        group = next(g for g in layers[layer]["shapes"] if g["nm"] == name)
+        return group["it"][0]["ks"]["k"]["v"]
+
+    for name in ("iPad Air", "Magic Keyboard", "AirPods Pro L", "AirPods Pro R"):
+        tr = layers[name]["ks"]
+        if (any(p["a"] for p in tr.values()) or tr["a"]["k"] != tr["p"]["k"]
+                or tr["s"]["k"] != [100, 100, 100] or tr["r"]["k"] != 0):
+            raise ValueError(f"Unexpected offset or animation of {name}")
+    case = path("iPad Air", "case silhouette")
+    bottom = max(y for x, y in case)
+    seam = sorted(x for x, y in case if y == bottom)
+    deck = [x for x, y in path("Magic Keyboard", "deck silhouette")]
+    if [min(deck), max(deck)] != seam:
+        raise ValueError("The keyboard must align with the bottom of the iPad")
+    for side in ("L", "R"):
+        ys = [y for x, y in path("AirPods Pro " + side, "shell edge")]
+        if max(ys) - min(ys) > 35:
+            raise ValueError(f"Check the fit and stem length of the {side} earbud")
+    order = list(layers)
+    stack = [order.index(layer) for layer in ("iPad Air", "Pencil grip", "Apple Pencil", "Writing hand")]
+    if stack != sorted(stack):
+        raise ValueError("The stylus should pass between the fingers and the palm behind the tablet")
+    pitch = layers["Orbit Pencil"]["ks"]["r"]["k"]
+    if pitch[0]["s"] != [0] or pitch[-1]["s"] != [0] or min(k["s"][0] for k in pitch) > -40:
+        raise ValueError("Check the tilt and return of the Pencil")
+    for name in ("Orbit Grip", "Writing hand", "Apple Pencil"):
+        track = layers[name]["ks"]["p"]["k"]
+        if track[0]["s"] != track[-1]["s"]:
+            raise ValueError(f"Broken loop on {name}")
+
+
 def verify_model(folder, name):
     def read(path):
         return (folder / path).read_bytes()
@@ -140,6 +181,8 @@ def verify_model(folder, name):
         verify_holiday_rig(movie)
     elif folder.name == "Like":
         verify_like_rig(movie)
+    elif folder.name == "Tablet":
+        verify_tablet_rig(movie)
     print(f"{folder.name}: {count} checksums, {len(frames)} frames, {len(raw)} bytes.", flush=True)
 
 

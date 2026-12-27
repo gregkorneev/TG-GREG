@@ -85,3 +85,23 @@ SHA-256 TGS `9f24cd66de1ab551d5b63bbbe2fdf928860e0a8065845c5eb58cf8bed8e5c957`
 SHA-256 TGS `d42a73bcd087fb5e3e9fdc9916a40b66e111740f9094d36a9191961ee86a3252`
 
 [Воспроизведение](../Like/Tests/playback.json) · [After Effects](../Like/Tests/AfterEffects.json) · [Bodymovin-TG](../Like/Tests/Bodymovin-TG.json) · [Суммы файлов](../Like/Tests/SHA256SUMS)
+
+## Tablet · iPadAir
+
+**[Tablet/iPadAir.tgs](../Tablet/iPadAir.tgs)** · 19172 Б
+
+[After Effects](../Tablet/Tablet.aep) · [SVG](../Tablet/Design/iPadAir.svg) · [JSON](../Tablet/Design/iPadAir.json) · [PNG](../Tablet/Design/iPadAir.png) · [WebP](../Tablet/Preview/iPadAir.webp) · [Плеер](../Tablet/index.html) · [Tablet-v1.zip](../releases/Tablet-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 27 |
+| Контуров | 170 |
+| Минимальное поле | 20 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,92741% |
+| Максимальная средняя ошибка RGB | 0,62068 из 255 |
+
+SHA-256 TGS `e8571de4ff46e4ce52a8a26ee86bb1380f41f38307295eac95f8593e40fb2d0c`
+
+[Воспроизведение](../Tablet/Tests/playback.json) · [After Effects](../Tablet/Tests/AfterEffects.json) · [Bodymovin-TG](../Tablet/Tests/Bodymovin-TG.json) · [Суммы файлов](../Tablet/Tests/SHA256SUMS)
