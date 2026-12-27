@@ -1,11 +1,11 @@
-"""Make a portable sealed release from the Seated folder and its shared source modules."""
+"""Make a portable sealed release from a pose directory and its shared source modules."""
 from datetime import datetime
 from hashlib import sha256
-from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-ROOT = Path(__file__).resolve().parents[1]
-MODEL = ROOT / "Seated"
+from check import MODELS, ROOT
+
+POSES = {pose: name for pose, name in MODELS if pose != "Standing"}
 SHARED = ROOT / "Standing/Source"
 SUMS = "Tests/SHA256SUMS"
 
@@ -22,16 +22,18 @@ def manifest(files):
                    for name, data in sorted(files.items())).encode()
 
 
-def package(version):
-    label = "Seated-" + version
+def package(version, pose="Seated"):
+    model = ROOT / pose
+    name = POSES[pose]
+    label = pose + "-" + version
     output = ROOT / "releases" / (label + ".zip")
     if output.exists():
         raise FileExistsError(f"Release already exists: {output.name}")
     timestamp = datetime.now().timetuple()[:6]
-    files = dict(inputs(MODEL, ("README.md", "index.html", "Laptop.tgs", "Seated.aep",
-                                "Design/Laptop.*", "Preview/Laptop.webp", "Source/*.py",
-                                "Tests/*.json", "Tests/*-Laptop-*.png")))
-    (MODEL / SUMS).write_bytes(manifest(files))
+    files = dict(inputs(model, ("README.md", "index.html", f"{name}.tgs", f"{pose}.aep",
+                                f"Design/{name}.*", f"Preview/{name}.webp", "Source/*.py",
+                                "Tests/*.json", f"Tests/*-{name}-*.png")))
+    (model / SUMS).write_bytes(manifest(files))
     for name, data in inputs(SHARED, ("*.py", "pack.cjs", "player.template.html", "wardrobe.json",
                                       "tlottie.nosimd.wasm", "LICENSE-tlottie", "telegram/*")):
         if name != "build.py":
@@ -49,4 +51,6 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("number", type=int, help="a new release number")
-    package(f"v{parser.parse_args().number}")
+    parser.add_argument("--pose", choices=POSES, default="Seated")
+    args = parser.parse_args()
+    package(f"v{args.number}", args.pose)

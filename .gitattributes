@@ -1,6 +1,7 @@
 # Preserve exact bytes of the verified exports, research tables and vendor files.
 Standing/** -text
 Seated/** -text
+Holiday/** -text
 DurovLab/** -text
 *.aep binary
 *.tgs binary
@@ -17,6 +18,7 @@ DurovLab/** -text
 *.csv whitespace=cr-at-eol
 Standing/** whitespace=-blank-at-eof
 Seated/index.html whitespace=-blank-at-eof
+Holiday/index.html whitespace=-blank-at-eof
 Standing/Source/telegram/** -whitespace
 DurovLab/sources/validator/** -whitespace
 DurovLab/sources/COPYING-rlottie -whitespace

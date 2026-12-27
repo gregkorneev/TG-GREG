@@ -1,4 +1,4 @@
-"""Verify both Navy poses, their archived releases and reproducible vector outputs."""
+"""Verify all poses, their archived releases and reproducible vector outputs."""
 from hashlib import sha256
 import gzip
 import json
@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "Tests/SHA256SUMS"
-MODELS = (("Standing", "Navy"), ("Seated", "Laptop"))
+MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"))
 
 
 def verify_manifest(manifest, read_bytes):
@@ -56,6 +56,35 @@ def verify_seated_rig(movie):
         raise ValueError("Simultaneous keystrokes")
 
 
+def verify_holiday_rig(movie):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    parents = {"Velvet cap": "Head", "Pom": "Velvet cap", "Chestnut quiff": "Head",
+               "Frost beard": "Smile", "Left forearm": "Jacket",
+               "Party popper": "Right mitten", "Grasp": "Right mitten"}
+    if any("moustache" in name.lower() or "mustache" in name.lower() for name in layers):
+        raise ValueError("Keep the smile visible above the short beard")
+    for child, parent in parents.items():
+        if layers[child].get("parent") != layers[parent]["ind"]:
+            raise ValueError(f"Detached {child}")
+    cap = layers["Velvet cap"]["ks"]
+    if cap["p"]["k"][1] - cap["a"]["k"][1] < 25:
+        raise ValueError("Check the low fit of the cap on the forehead")
+    for shoe in ("Oxford L", "Oxford R"):
+        if "parent" in layers[shoe] or any(p["a"] for p in layers[shoe]["ks"].values()):
+            raise ValueError(f"{shoe} should stay fixed")
+    chips = [layer for layer in movie["layers"] if layer["nm"].startswith("Confetti ")]
+    if not chips:
+        raise ValueError("Missing confetti")
+    first = min(k["t"] for layer in chips for k in layer["ks"]["o"]["k"] if k["s"][0] > 0)
+    grip = layers["Left forearm"]["ks"]["r"]["k"]
+    if not any(k["t"] < first and abs(k["s"][0]) < 6 for k in grip):
+        raise ValueError("The second mitten must grip the tube before the burst")
+    for layer in chips:
+        visibility = layer["ks"]["o"]["k"]
+        if visibility[0]["s"] != [0] or visibility[-1]["s"] != [0] or visibility[-1]["t"] >= movie["op"]:
+            raise ValueError("Confetti must disappear before the loop repeats")
+
+
 def verify_model(folder, name):
     def read(path):
         return (folder / path).read_bytes()
@@ -80,6 +109,8 @@ def verify_model(folder, name):
         raise ValueError("Check After Effects rendering")
     if folder.name == "Seated":
         verify_seated_rig(movie)
+    elif folder.name == "Holiday":
+        verify_holiday_rig(movie)
     print(f"{folder.name}: {count} checksums, {len(frames)} frames, {len(raw)} bytes.", flush=True)
 
 
@@ -89,7 +120,7 @@ def rebuild(folder, name):
         shutil.copytree(folder / "Source", dest / "Source")
         for subdir in ("Design", "Tests"):
             (dest / subdir).mkdir()
-        if folder.name == "Seated":
+        if (folder / "Source/export.py").is_file():
             shutil.copytree(ROOT / "Standing/Source", dest / "Source/Base")
             scripts = ("export.py",)
         else:

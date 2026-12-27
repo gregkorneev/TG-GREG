@@ -7,7 +7,7 @@
 | Что изменилось | Что запустить |
 | --- | --- |
 | Вики или описание | `make wiki`, просмотреть изменения и выполнить `make check-wiki` |
-| Исходники общей модели или экспортёров | Пересобрать обе позы и сравнить результаты |
+| Исходники общей модели или экспортёров | Пересобрать все три сцены и сравнить результаты |
 | Форма, движение или слои | Обновить затронутые AEP, PNG, WebP и отчёты. Проверить все кадры в tlottie, rlottie и After Effects |
 | Плеер или SVG | Из папки соответствующей позы выполнить `node ../work/qa.cjs` с Playwright и Chromium. Можно задать `CHROMIUM` и `QA_OUTPUT` |
 | Любое завершённое изменение | `make check` из корня. После коммита и слияния выполнить `make publish` по [AGENTS.md](../AGENTS.md) |
@@ -27,10 +27,11 @@ python3 -B Standing/Source/illustrator.py
 python3 -B Standing/Source/player.py
 ~~~
 
-**За ноутбуком.** [export.py](../Seated/Source/export.py) выполняет весь набор действий для векторного экспорта. В репозитории он читает общие модули из `Standing/Source`. Отдельный архив содержит их копию в `Source/Base`.
+**За ноутбуком и с хлопушкой.** Экспортёры [Seated](../Seated/Source/export.py) и [Holiday](../Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Standing/Source`. Отдельный архив содержит их копию в `Source/Base`.
 
 ~~~sh
 python3 -B Seated/Source/export.py
+python3 -B Holiday/Source/export.py
 ~~~
 
 ## Полная проверка движения
@@ -49,6 +50,9 @@ python3 -B Standing/Source/after_effects_check.py
 
 # Seated
 python3 -B Seated/Source/export.py --adobe --render --compare
+
+# Holiday
+python3 -B Holiday/Source/export.py --adobe --render --compare
 ~~~
 
 Порог размера в проекте составляет 65 536 байт. [Проверка анимации](../Standing/Source/preview.py) контролирует отсутствие пустых кадров, поля и плавность стыка. [Сверка с AE](../Standing/Source/after_effects_check.py) сохраняет результаты по каждому кадру. Для каждого кадра `make check` требует совпадение силуэтов (IoU) от 0,99 и среднюю абсолютную ошибку RGB меньше 1 на шкале 0–255.
@@ -56,6 +60,6 @@ python3 -B Seated/Source/export.py --adobe --render --compare
 ## Перед выпуском
 
 1. Сравни результаты с референсом и предыдущей версией. Если отчёт устарел, пересоздай его. Проверь, что обязательные файлы перечислены в `Tests/SHA256SUMS` каждой изменённой позы. После проверки обнови суммы только для намеренных изменений, включая изменённые исходники.
-2. Для нового ZIP сидячей позы [упаковщик](../tools/package_seated.py) принимает следующий свободный номер версии. Он также обновляет её манифест. Для Standing отдельного упаковщика в репозитории пока нет. Для новых версий расширь `verify_archive`. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
-3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Standing/Tests/) и [отчёты Seated](../Seated/Tests/) до исправления.
+2. Для ZIP версий Seated и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 2 --pose Holiday` создаёт `Holiday-v2.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. Для новых версий расширь `verify_archive`. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
+3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Standing/Tests/), [отчёты Seated](../Seated/Tests/) и [отчёты Holiday](../Holiday/Tests/) до исправления.
 4. Проверь `git diff --cached --check` и список файлов. Порядок слияния и отправки описан в [AGENTS.md](../AGENTS.md). `make publish` отправляет коммиты в GitHub. Публикация в Telegram в эту команду не входит.
