@@ -1,0 +1,20 @@
+[
+  {
+    "name": "iPadAir",
+    "bytes": 19172,
+    "sha256": "e8571de4ff46e4ce52a8a26ee86bb1380f41f38307295eac95f8593e40fb2d0c",
+    "frames": 180,
+    "rate": 60,
+    "layers": 27,
+    "paths": 170,
+    "animated_paths": 7,
+    "gradients": 76,
+    "minimum_margin": 20,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.6600544770558675,
+    "largest_cross_difference": 0.6798429489135742,
+    "seam": 0.022498130798339844,
+    "p95_delta": 1.9102516174316406
+  }
+]
