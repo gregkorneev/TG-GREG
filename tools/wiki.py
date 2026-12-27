@@ -77,7 +77,7 @@ def markdown(models):
             "",
             f"## {pose} · {data['name']}",
             "",
-            f"**[{tgs}](../{tgs})** · {data['bytes']} байт",
+            f"**[{tgs}](../{tgs})** · {data['bytes']} Б",
             "",
             " · ".join(links + archives),
             "",
@@ -86,7 +86,8 @@ def markdown(models):
             f"| Холст | {data['width']} × {data['height']} |",
             f"| Цикл | {data['frames']} кадров · {data['fps']} кадров/с · "
             f"{data['frames'] / data['fps']:g} с |",
-            f"| Слои и контуры | {data['layers']} слоёв · {data['paths']} контуров |",
+            f"| Слоёв | {data['layers']} |",
+            f"| Контуров | {data['paths']} |",
             f"| Минимальное поле | {data['min_margin_px']} пикселей |",
             f"| Минимальный IoU силуэтов в AE и tlottie | {overlap} |",
             f"| Максимальная средняя ошибка RGB | {error} из 255 |",
