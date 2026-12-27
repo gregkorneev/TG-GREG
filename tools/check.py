@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "Tests/SHA256SUMS"
-MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"))
+MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"))
 
 
 def verify_manifest(manifest, read_bytes):
@@ -23,9 +23,9 @@ def verify_manifest(manifest, read_bytes):
     return len(rows)
 
 
-def verify_archive(pose):
-    label = pose + "-v1"
-    with ZipFile(ROOT / "releases" / (label + ".zip")) as archive:
+def verify_archive(path):
+    label = path.stem
+    with ZipFile(path) as archive:
         def read(path):
             return archive.read(label + "/" + path)
 
@@ -56,6 +56,12 @@ def verify_seated_rig(movie):
         raise ValueError("Simultaneous keystrokes")
 
 
+def verify_parents(layers, parents):
+    for child, parent in parents.items():
+        if layers[child].get("parent") != layers[parent]["ind"]:
+            raise ValueError(f"Detached {child}")
+
+
 def verify_holiday_rig(movie):
     layers = {layer["nm"]: layer for layer in movie["layers"]}
     parents = {"Velvet cap": "Head", "Pom": "Velvet cap", "Chestnut quiff": "Head",
@@ -63,11 +69,9 @@ def verify_holiday_rig(movie):
                "Party popper": "Right mitten", "Grasp": "Right mitten"}
     if any("moustache" in name.lower() or "mustache" in name.lower() for name in layers):
         raise ValueError("Keep the smile visible above the short beard")
-    for child, parent in parents.items():
-        if layers[child].get("parent") != layers[parent]["ind"]:
-            raise ValueError(f"Detached {child}")
+    verify_parents(layers, parents)
     cap = layers["Velvet cap"]["ks"]
-    if cap["p"]["k"][1] - cap["a"]["k"][1] < 25:
+    if cap["p"]["k"][1] - cap["a"]["k"][1] < 33:
         raise ValueError("Check the low fit of the cap on the forehead")
     for shoe in ("Oxford L", "Oxford R"):
         if "parent" in layers[shoe] or any(p["a"] for p in layers[shoe]["ks"].values()):
@@ -83,6 +87,29 @@ def verify_holiday_rig(movie):
         visibility = layer["ks"]["o"]["k"]
         if visibility[0]["s"] != [0] or visibility[-1]["s"] != [0] or visibility[-1]["t"] >= movie["op"]:
             raise ValueError("Confetti must disappear before the loop repeats")
+
+
+def verify_like_rig(movie):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    parents = {"Raised sleeve": "Jacket", "Forearm": "Raised sleeve", "Palm": "Forearm",
+               "Cuff": "Forearm", "Thumb pad": "Palm", "Gesture accent": "Palm"}
+    for name in ("Index", "Middle", "Ring", "Little"):
+        parents[name + " finger"] = "Palm"
+    verify_parents(layers, parents)
+    order = list(layers)
+    if not order.index("Trousers") < order.index("Cuff") < order.index("Palm"):
+        raise ValueError("Check the pocket and wrist overlap")
+    if "Sleeve far" in layers:
+        raise ValueError("The new arm replaces the far sleeve")
+    # In hand space the tip moves well above the knuckles for the poster frame.
+    outline = next(group for group in layers["Palm"]["shapes"] if group["nm"] == "outline")
+    curve = outline["it"][0]["ks"]["k"]
+    heights = [min(y for x, y in key["s"][0]["v"]) for key in curve]
+    if heights[0] != heights[-1] or max(heights) - heights[0] < 30:
+        raise ValueError("Check the extension and return of the thumb")
+    angles = [key["s"][0] for key in layers["Forearm"]["ks"]["r"]["k"]]
+    if angles[0] != angles[-1] or angles[0] - min(angles) < 90:
+        raise ValueError("Check the reach from pocket to thumbs up")
 
 
 def verify_model(folder, name):
@@ -111,6 +138,8 @@ def verify_model(folder, name):
         verify_seated_rig(movie)
     elif folder.name == "Holiday":
         verify_holiday_rig(movie)
+    elif folder.name == "Like":
+        verify_like_rig(movie)
     print(f"{folder.name}: {count} checksums, {len(frames)} frames, {len(raw)} bytes.", flush=True)
 
 
@@ -141,5 +170,9 @@ if __name__ == "__main__":
         raise ValueError("Keep the Navy wardrobe")
     for pose, movie in MODELS:
         verify_model(ROOT / pose, movie)
-        verify_archive(pose)
+        releases = ROOT / "releases"
+        archives = set(releases.glob(f"{pose}-v[0-9]*.zip"))
+        archives.add(releases / f"{pose}-v1.zip")  # Every pose has a sealed first release.
+        for path in sorted(archives):
+            verify_archive(path)
         rebuild(ROOT / pose, movie)

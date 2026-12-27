@@ -2,7 +2,7 @@
   {
     "name": "Santa",
     "bytes": 30704,
-    "sha256": "17cc05df6bec2f7947c553fa7f7d1ee1cf09b3d745d56d9cd9b2f78386698595",
+    "sha256": "9f24cd66de1ab551d5b63bbbe2fdf928860e0a8065845c5eb58cf8bed8e5c957",
     "frames": 180,
     "rate": 60,
     "layers": 88,
@@ -12,9 +12,9 @@
     "minimum_margin": 11,
     "blank": 0,
     "distinct_frames": 180,
-    "cross_mean": 0.3532716327243381,
-    "largest_cross_difference": 0.3899116516113281,
-    "seam": 0.09437179565429688,
-    "p95_delta": 3.4256669998168943
+    "cross_mean": 0.3468437671661377,
+    "largest_cross_difference": 0.3847341537475586,
+    "seam": 0.09185409545898438,
+    "p95_delta": 3.5010281562805177
   }
 ]

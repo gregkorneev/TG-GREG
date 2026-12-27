@@ -7,12 +7,12 @@
 | Что изменилось | Что запустить |
 | --- | --- |
 | Вики или описание | `make wiki`, просмотреть изменения и выполнить `make check-wiki` |
-| Исходники общей модели или экспортёров | Пересобрать все три сцены и сравнить результаты |
+| Исходники общей модели или экспортёров | Пересобрать все сцены и сравнить результаты |
 | Форма, движение или слои | Обновить затронутые AEP, PNG, WebP и отчёты. Проверить все кадры в tlottie, rlottie и After Effects |
 | Плеер или SVG | Из папки соответствующей позы выполнить `node ../work/qa.cjs` с Playwright и Chromium. Можно задать `CHROMIUM` и `QA_OUTPUT` |
 | Любое завершённое изменение | `make check` из корня. После коммита и слияния выполнить `make publish` по [AGENTS.md](../AGENTS.md) |
 
-[Makefile](../Makefile) запускает проверку вики и [tools/check.py](../tools/check.py). Для неё достаточно Make, Python 3.9+ и Node.js 22. Она проверяет сохранённые отчёты, манифесты и архивы v1, заново собирает в отдельных временных папках JSON, TGS, SVG, HTML и отчёт Bodymovin-TG. Сравнение побайтовое. Для нового рендера After Effects нужны отдельные команды ниже.
+[Makefile](../Makefile) запускает проверку вики и [tools/check.py](../tools/check.py). Для неё достаточно Make, Python 3.9+ и Node.js 22. Она проверяет сохранённые отчёты, манифесты и все выпущенные архивы, заново собирает в отдельных временных папках JSON, TGS, SVG, HTML и отчёт Bodymovin-TG. Сравнение побайтовое. Для нового рендера After Effects нужны отдельные команды ниже.
 
 ## Пересборка
 
@@ -27,11 +27,12 @@ python3 -B Standing/Source/illustrator.py
 python3 -B Standing/Source/player.py
 ~~~
 
-**За ноутбуком и с хлопушкой.** Экспортёры [Seated](../Seated/Source/export.py) и [Holiday](../Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Standing/Source`. Отдельный архив содержит их копию в `Source/Base`.
+**Лайк, ноутбук и хлопушка.** Экспортёры [Like](../Like/Source/export.py), [Seated](../Seated/Source/export.py) и [Holiday](../Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Standing/Source`. Отдельный архив содержит их копию в `Source/Base`.
 
 ~~~sh
 python3 -B Seated/Source/export.py
 python3 -B Holiday/Source/export.py
+python3 -B Like/Source/export.py
 ~~~
 
 ## Полная проверка движения
@@ -51,6 +52,9 @@ python3 -B Standing/Source/after_effects_check.py
 # Seated
 python3 -B Seated/Source/export.py --adobe --render --compare
 
+# Like
+python3 -B Like/Source/export.py --adobe --render --compare
+
 # Holiday
 python3 -B Holiday/Source/export.py --adobe --render --compare
 ~~~
@@ -60,6 +64,6 @@ python3 -B Holiday/Source/export.py --adobe --render --compare
 ## Перед выпуском
 
 1. Сравни результаты с референсом и предыдущей версией. Если отчёт устарел, пересоздай его. Проверь, что обязательные файлы перечислены в `Tests/SHA256SUMS` каждой изменённой позы. После проверки обнови суммы только для намеренных изменений, включая изменённые исходники.
-2. Для ZIP версий Seated и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 2 --pose Holiday` создаёт `Holiday-v2.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. Для новых версий расширь `verify_archive`. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
-3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Standing/Tests/), [отчёты Seated](../Seated/Tests/) и [отчёты Holiday](../Holiday/Tests/) до исправления.
+2. Для ZIP версий Seated, Like и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
+3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Standing/Tests/), [отчёты Like](../Like/Tests/), [отчёты Seated](../Seated/Tests/) и [отчёты Holiday](../Holiday/Tests/) до исправления.
 4. Проверь `git diff --cached --check` и список файлов. Порядок слияния и отправки описан в [AGENTS.md](../AGENTS.md). `make publish` отправляет коммиты в GitHub. Публикация в Telegram в эту команду не входит.

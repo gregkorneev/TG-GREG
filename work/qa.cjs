@@ -1,6 +1,6 @@
 const {chromium}=require("playwright"), {pathToFileURL}=require('url'), path=require('path'), fs=require('fs'), assert=require('node:assert/strict')
 const pose=path.basename(process.cwd())
-const name=({Standing:'Navy',Seated:'Laptop',Holiday:'Santa'})[pose.split('-')[0]]
+const name=({Standing:'Navy',Seated:'Laptop',Holiday:'Santa',Like:'ThumbsUp'})[pose.split('-')[0]]
 assert.ok(name,'Run from the pose directory or its unpacked release')
 const output=process.env.QA_OUTPUT || path.resolve('../work')
 fs.mkdirSync(output,{recursive:true})
@@ -28,7 +28,9 @@ async function run(){
     assert.equal(await page.locator('#time').inputValue(),'0')
     await page.selectOption('#speed','.25')
     await page.locator('[data-tone=dark]').click()
-    await page.evaluate(()=>{const el=document.getElementById('time');el.value=90;el.dispatchEvent(new Event('input'))})
+    const frame=name==='ThumbsUp'?157:90
+    await page.evaluate(f=>{const el=document.getElementById('time');el.value=f;el.dispatchEvent(new Event('input'))},frame)
+    assert.equal(await page.locator('#time').inputValue(),String(frame))
     await page.setViewportSize({width:390,height:830})
     await page.screenshot({path:path.join(output,name+'-mobile.png')})
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))

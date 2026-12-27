@@ -5,7 +5,7 @@ from rig import line, sun, oval
 FUR = line((580, 514), (598, 565), "FFFFFF", "DBF2FF", "88ADCB")
 EDGE = "445D77"
 # Lower the brim in head space so it follows the turn and clears both eyebrows.
-BRIM_OFFSET = (0, 57)
+BRIM_OFFSET = (0, 72)
 
 
 def portrait(s):

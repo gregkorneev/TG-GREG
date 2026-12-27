@@ -50,7 +50,7 @@ SHA-256 TGS `19bcf10ea35230ff8124b418f684a66da4e6e3d948a04d2b5833fcbc1bb398f0`
 
 **[Holiday/Santa.tgs](../Holiday/Santa.tgs)** · 30704 Б
 
-[After Effects](../Holiday/Holiday.aep) · [SVG](../Holiday/Design/Santa.svg) · [JSON](../Holiday/Design/Santa.json) · [PNG](../Holiday/Design/Santa.png) · [WebP](../Holiday/Preview/Santa.webp) · [Плеер](../Holiday/index.html) · [Holiday-v1.zip](../releases/Holiday-v1.zip)
+[After Effects](../Holiday/Holiday.aep) · [SVG](../Holiday/Design/Santa.svg) · [JSON](../Holiday/Design/Santa.json) · [PNG](../Holiday/Design/Santa.png) · [WebP](../Holiday/Preview/Santa.webp) · [Плеер](../Holiday/index.html) · [Holiday-v1.zip](../releases/Holiday-v1.zip) · [Holiday-v2.zip](../releases/Holiday-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -59,9 +59,29 @@ SHA-256 TGS `19bcf10ea35230ff8124b418f684a66da4e6e3d948a04d2b5833fcbc1bb398f0`
 | Слоёв | 88 |
 | Контуров | 252 |
 | Минимальное поле | 11 пикселей |
-| Минимальный IoU силуэтов в AE и tlottie | 99,75551% |
-| Максимальная средняя ошибка RGB | 0,64085 из 255 |
+| Минимальный IoU силуэтов в AE и tlottie | 99,76003% |
+| Максимальная средняя ошибка RGB | 0,63533 из 255 |
 
-SHA-256 TGS `17cc05df6bec2f7947c553fa7f7d1ee1cf09b3d745d56d9cd9b2f78386698595`
+SHA-256 TGS `9f24cd66de1ab551d5b63bbbe2fdf928860e0a8065845c5eb58cf8bed8e5c957`
 
 [Воспроизведение](../Holiday/Tests/playback.json) · [After Effects](../Holiday/Tests/AfterEffects.json) · [Bodymovin-TG](../Holiday/Tests/Bodymovin-TG.json) · [Суммы файлов](../Holiday/Tests/SHA256SUMS)
+
+## Like · ThumbsUp
+
+**[Like/ThumbsUp.tgs](../Like/ThumbsUp.tgs)** · 29731 Б
+
+[After Effects](../Like/Like.aep) · [SVG](../Like/Design/ThumbsUp.svg) · [JSON](../Like/Design/ThumbsUp.json) · [PNG](../Like/Design/ThumbsUp.png) · [WebP](../Like/Preview/ThumbsUp.webp) · [Плеер](../Like/index.html) · [Like-v1.zip](../releases/Like-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 35 |
+| Контуров | 256 |
+| Минимальное поле | 12 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,78673% |
+| Максимальная средняя ошибка RGB | 0,52443 из 255 |
+
+SHA-256 TGS `d42a73bcd087fb5e3e9fdc9916a40b66e111740f9094d36a9191961ee86a3252`
+
+[Воспроизведение](../Like/Tests/playback.json) · [After Effects](../Like/Tests/AfterEffects.json) · [Bodymovin-TG](../Like/Tests/Bodymovin-TG.json) · [Суммы файлов](../Like/Tests/SHA256SUMS)

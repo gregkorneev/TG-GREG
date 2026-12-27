@@ -2,6 +2,7 @@
 Standing/** -text
 Seated/** -text
 Holiday/** -text
+Like/** -text
 DurovLab/** -text
 *.aep binary
 *.tgs binary
@@ -19,6 +20,7 @@ DurovLab/** -text
 Standing/** whitespace=-blank-at-eof
 Seated/index.html whitespace=-blank-at-eof
 Holiday/index.html whitespace=-blank-at-eof
+Like/index.html whitespace=-blank-at-eof
 Standing/Source/telegram/** -whitespace
 DurovLab/sources/validator/** -whitespace
 DurovLab/sources/COPYING-rlottie -whitespace
