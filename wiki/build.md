@@ -110,7 +110,7 @@ python3 -B Poses/Holiday/Source/export.py --adobe --render --compare
 
 Порог размера в проекте составляет 65 536 байт. [Проверка анимации](../Poses/Standing/Source/preview.py) контролирует отсутствие пустых кадров, поля и плавность стыка. [Сверка с AE](../Poses/Standing/Source/after_effects_check.py) сохраняет результаты по каждому кадру. Для каждого кадра `make check` требует совпадение силуэтов (IoU) от 0,99 и среднюю абсолютную ошибку RGB меньше 1 на шкале 0–255.
 
-В Flex при `--render` [check_flex.py](../Poses/Flex/Source/check_flex.py) сравнивает площади силуэтов рук в кадре 0 (`poster_arm_area_ratio`, предел 2,2 для этой позы) и измеряет зазор между кулаком и головой, перекрытия суставов, ход кисти и стык цикла. `verify_flex_rig` сверяет [отчёт](../Poses/Flex/Tests/Flex.json) с TGS. `verify_polo` проверяет две пуговицы у обоих образов в поло.
+В Flex при `--render` [check_flex.py](../Poses/Flex/Source/check_flex.py) сравнивает площади силуэтов рук для каждого кадра (`area_ratio_right_to_left`, допуск 5% для кистей и предплечий, 15% для рук целиком) и измеряет зазор между кулаком и головой, перекрытия суставов, ход кисти и стык цикла. В миниатюре 32 × 32 кулак занимает от 7 до 12 пикселей при пороге непрозрачности 50%. `verify_flex_rig` сверяет [отчёт](../Poses/Flex/Tests/Flex.json) с TGS. `verify_polo` проверяет две пуговицы у обоих образов в поло.
 
 В LaughPolo при `--render` запускается [check_polo.py](../Poses/LaughPolo/Source/check_polo.py). В [отчёте](../Poses/LaughPolo/Tests/LaughPolo.json) проверь видимость воротника и пуговиц, перекрытие контуров в локтях и запястьях. `verify_laugh_polo` сверяет движения и рисунок лица с Laugh по именам слоёв.
 
