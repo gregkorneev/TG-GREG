@@ -27,13 +27,14 @@ python3 -B Standing/Source/illustrator.py
 python3 -B Standing/Source/player.py
 ~~~
 
-**Лайк, ноутбук, iPad и хлопушка.** Экспортёры [Tablet](../Tablet/Source/export.py), [Like](../Like/Source/export.py), [Seated](../Seated/Source/export.py) и [Holiday](../Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Standing/Source`. Отдельный архив содержит их копию в `Source/Base`.
+**Джемпер, лайк, ноутбук, iPad и хлопушка.** Экспортёры [Casual](../Casual/Source/export.py), [Tablet](../Tablet/Source/export.py), [Like](../Like/Source/export.py), [Seated](../Seated/Source/export.py) и [Holiday](../Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Standing/Source`. Отдельный архив содержит их копию в `Source/Base`.
 
 ~~~sh
 python3 -B Seated/Source/export.py
 python3 -B Holiday/Source/export.py
 python3 -B Like/Source/export.py
 python3 -B Tablet/Source/export.py
+python3 -B Casual/Source/export.py
 ~~~
 
 ## Полная проверка движения
@@ -56,6 +57,9 @@ python3 -B Seated/Source/export.py --adobe --render --compare
 # Like
 python3 -B Like/Source/export.py --adobe --render --compare
 
+# Casual
+python3 -B Casual/Source/export.py --adobe --render --compare
+
 # Tablet
 python3 -B Tablet/Source/export.py --adobe --render --compare
 
@@ -68,6 +72,6 @@ python3 -B Holiday/Source/export.py --adobe --render --compare
 ## Перед выпуском
 
 1. Сравни результаты с референсом и предыдущей версией. Если отчёт устарел, пересоздай его. Проверь, что обязательные файлы перечислены в `Tests/SHA256SUMS` каждой изменённой позы. После проверки обнови суммы только для намеренных изменений, включая изменённые исходники.
-2. Для ZIP версий Seated, Like, Tablet и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
-3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Standing/Tests/), [отчёты Like](../Like/Tests/), [отчёты Seated](../Seated/Tests/), [отчёты Tablet](../Tablet/Tests/) и [отчёты Holiday](../Holiday/Tests/) до исправления.
+2. Для ZIP версий Casual, Seated, Like, Tablet и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
+3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Standing/Tests/), [отчёты Casual](../Casual/Tests/), [отчёты Like](../Like/Tests/), [отчёты Seated](../Seated/Tests/), [отчёты Tablet](../Tablet/Tests/) и [отчёты Holiday](../Holiday/Tests/) до исправления.
 4. Проверь `git diff --cached --check` и список файлов. Порядок слияния и отправки описан в [AGENTS.md](../AGENTS.md). `make publish` отправляет коммиты в GitHub. Публикация в Telegram в эту команду не входит.
