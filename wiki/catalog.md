@@ -165,3 +165,23 @@ SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 SHA-256 TGS `b99832c4ad4f73b54d788fd345caa6ed973cbae63d74fe28386d4123c8ef86cb`
 
 [Воспроизведение](../Shrug/Tests/playback.json) · [After Effects](../Shrug/Tests/AfterEffects.json) · [Bodymovin-TG](../Shrug/Tests/Bodymovin-TG.json) · [Суммы файлов](../Shrug/Tests/SHA256SUMS) · [Плечи, кисти и манжеты](../Shrug/Tests/Shrug.json)
+
+## MacBook · MacBookProSilver
+
+**[MacBook/MacBookProSilver.tgs](../MacBook/MacBookProSilver.tgs)** · 15746 Б
+
+[After Effects](../MacBook/MacBook.aep) · [SVG](../MacBook/Design/MacBookProSilver.svg) · [JSON](../MacBook/Design/MacBookProSilver.json) · [PNG](../MacBook/Design/MacBookProSilver.png) · [WebP](../MacBook/Preview/MacBookProSilver.webp) · [Плеер](../MacBook/index.html) · [MacBook-v1.zip](../releases/MacBook-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 26 |
+| Контуров | 133 |
+| Минимальное поле | 22 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,90076% |
+| Максимальная средняя ошибка RGB | 0,72928 из 255 |
+
+SHA-256 TGS `9c8e3726d26f1410405eb803274a954a40dec12f9ed466d784cb508aa24127c6`
+
+[Воспроизведение](../MacBook/Tests/playback.json) · [After Effects](../MacBook/Tests/AfterEffects.json) · [Bodymovin-TG](../MacBook/Tests/Bodymovin-TG.json) · [Суммы файлов](../MacBook/Tests/SHA256SUMS) · [Крышка, мимика и наушники](../MacBook/Tests/MacBook.json)

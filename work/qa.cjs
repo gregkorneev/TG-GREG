@@ -1,6 +1,6 @@
 const {chromium}=require("playwright"), {pathToFileURL}=require('url'), path=require('path'), fs=require('fs'), assert=require('node:assert/strict')
 const pose=path.basename(process.cwd())
-const name=({Standing:'Navy',Seated:'Laptop',Holiday:'Santa',Like:'ThumbsUp',Tablet:'iPadAir',Casual:'Burgundy',Heart:'Heart',Shrug:'Shrug'})[pose.split('-')[0]]
+const name=({Standing:'Navy',Seated:'Laptop',Holiday:'Santa',Like:'ThumbsUp',Tablet:'iPadAir',Casual:'Burgundy',Heart:'Heart',Shrug:'Shrug',MacBook:'MacBookProSilver'})[pose.split('-')[0]]
 assert.ok(name,'Run from the pose directory or its unpacked release')
 const output=process.env.QA_OUTPUT || path.resolve('../work')
 fs.mkdirSync(output,{recursive:true})
@@ -28,7 +28,7 @@ async function run(){
     assert.equal(await page.locator('#time').inputValue(),'0')
     await page.selectOption('#speed','.25')
     await page.locator('[data-tone=dark]').click()
-    const frame=({ThumbsUp:157, Heart:27, Shrug:131})[name] ?? 90
+    const frame=({ThumbsUp:157, Heart:27, Shrug:131, MacBookProSilver:99})[name] ?? 90
     await page.evaluate(f=>{const el=document.getElementById('time');el.value=f;el.dispatchEvent(new Event('input'))},frame)
     assert.equal(await page.locator('#time').inputValue(),String(frame))
     await page.setViewportSize({width:390,height:830})

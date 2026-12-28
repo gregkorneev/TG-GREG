@@ -1,0 +1,562 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>MacBookProSilver / MacBook</title>
+  <defs>
+    <linearGradient id="grad_Typing_sleeve_L_1" gradientUnits="userSpaceOnUse" x1="1.23" y1="427.87" x2="37.62" y2="414.39">
+      <stop offset="0.0" stop-color="#0C1425" />
+      <stop offset="0.25" stop-color="#1D2B43" />
+      <stop offset="0.5" stop-color="#283B58" />
+      <stop offset="0.75" stop-color="#121C2F" />
+      <stop offset="1.0" stop-color="#0C1425" />
+    </linearGradient>
+    <linearGradient id="grad_Typing_sleeve_L_2" gradientUnits="userSpaceOnUse" x1="10.66" y1="382.04" x2="37.62" y2="458.2">
+      <stop offset="0.0" stop-color="#435A7A" />
+      <stop offset="0.5" stop-color="#283B58" />
+      <stop offset="1.0" stop-color="#1D2B43" />
+    </linearGradient>
+    <radialGradient id="grad_Typing_sleeve_L_4" gradientUnits="userSpaceOnUse" cx="27.51" cy="458.2" r="16.51743926884552">
+      <stop offset="0.0" stop-color="#283B58" />
+      <stop offset="0.5" stop-color="#121C2F" />
+      <stop offset="1.0" stop-color="#0C1425" />
+    </radialGradient>
+    <linearGradient id="grad_Typing_sleeve_R_1" gradientUnits="userSpaceOnUse" x1="1.23" y1="427.87" x2="37.62" y2="414.39">
+      <stop offset="0.0" stop-color="#0C1425" />
+      <stop offset="0.25" stop-color="#1D2B43" />
+      <stop offset="0.5" stop-color="#283B58" />
+      <stop offset="0.75" stop-color="#121C2F" />
+      <stop offset="1.0" stop-color="#0C1425" />
+    </linearGradient>
+    <linearGradient id="grad_Typing_sleeve_R_2" gradientUnits="userSpaceOnUse" x1="10.66" y1="382.04" x2="37.62" y2="458.2">
+      <stop offset="0.0" stop-color="#435A7A" />
+      <stop offset="0.5" stop-color="#283B58" />
+      <stop offset="1.0" stop-color="#1D2B43" />
+    </linearGradient>
+    <radialGradient id="grad_Typing_sleeve_R_4" gradientUnits="userSpaceOnUse" cx="27.51" cy="458.2" r="16.51743926884552">
+      <stop offset="0.0" stop-color="#283B58" />
+      <stop offset="0.5" stop-color="#121C2F" />
+      <stop offset="1.0" stop-color="#0C1425" />
+    </radialGradient>
+    <linearGradient id="grad_Ear_far_1" gradientUnits="userSpaceOnUse" x1="116.48" y1="238.48" x2="151.53" y2="235.78">
+      <stop offset="0.0" stop-color="#FFB366" />
+      <stop offset="0.5" stop-color="#F99848" />
+      <stop offset="1.0" stop-color="#CE601B" />
+    </linearGradient>
+    <linearGradient id="grad_Head_0" gradientUnits="userSpaceOnUse" x1="156.92" y1="158.94" x2="253.3" y2="297.79">
+      <stop offset="0.0" stop-color="#7E3D12" />
+      <stop offset="0.5" stop-color="#B9661F" />
+      <stop offset="1.0" stop-color="#96430C" />
+    </linearGradient>
+    <linearGradient id="grad_Head_1" gradientUnits="userSpaceOnUse" x1="154.9" y1="169.73" x2="210.84" y2="298.46">
+      <stop offset="0.0" stop-color="#FFD69C" />
+      <stop offset="0.333" stop-color="#FFBD71" />
+      <stop offset="0.667" stop-color="#FA9A47" />
+      <stop offset="1.0" stop-color="#D8701D" />
+    </linearGradient>
+    <radialGradient id="grad_Head_2" gradientUnits="userSpaceOnUse" cx="230.39" cy="178.49" r="144.6903452204051">
+      <stop offset="0.0" stop-color="#FFDBB2" />
+      <stop offset="0.63" stop-color="#FFC88E" />
+      <stop offset="0.82" stop-color="#FFC187" />
+      <stop offset="1.0" stop-color="#EA8C46" />
+    </radialGradient>
+    <linearGradient id="grad_Head_3" gradientUnits="userSpaceOnUse" x1="142.09" y1="205.45" x2="161.64" y2="208.15">
+      <stop offset="0.0" stop-color="#FFF2BC" />
+      <stop offset="1.0" stop-color="#FFD39A" />
+    </linearGradient>
+    <linearGradient id="grad_Head_4" gradientUnits="userSpaceOnUse" x1="305.88" y1="235.11" x2="344.97" y2="229.71">
+      <stop offset="0.0" stop-color="#FFC78F" />
+      <stop offset="0.58" stop-color="#FFE1B0" />
+      <stop offset="1.0" stop-color="#FFBE7F" />
+    </linearGradient>
+    <linearGradient id="grad_Hair_undershave_0" gradientUnits="userSpaceOnUse" x1="290.37" y1="119.18" x2="297.11" y2="214.21">
+      <stop offset="0.0" stop-color="#180A03" />
+      <stop offset="0.4" stop-color="#381A0A" />
+      <stop offset="0.73" stop-color="#814023" />
+      <stop offset="1.0" stop-color="#D5844A" />
+    </linearGradient>
+    <linearGradient id="grad_Hair_undershave_2" gradientUnits="userSpaceOnUse" x1="340.92" y1="127.94" x2="348.34" y2="200.73">
+      <stop offset="0.0" stop-color="#180903" />
+      <stop offset="0.5" stop-color="#522410" />
+      <stop offset="1.0" stop-color="#B66937" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_0" gradientUnits="userSpaceOnUse" x1="183.21" y1="57.17" x2="289.7" y2="155.57">
+      <stop offset="0.0" stop-color="#48200B" />
+      <stop offset="0.36" stop-color="#341203" />
+      <stop offset="0.72" stop-color="#200C02" />
+      <stop offset="1.0" stop-color="#170904" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_1" gradientUnits="userSpaceOnUse" x1="253.98" y1="47.73" x2="268.81" y2="154.23">
+      <stop offset="0.0" stop-color="#5B2D18" />
+      <stop offset="0.24" stop-color="#6C3419" />
+      <stop offset="0.66" stop-color="#3F1B08" />
+      <stop offset="1.0" stop-color="#240D03" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_2" gradientUnits="userSpaceOnUse" x1="353.73" y1="106.37" x2="358.45" y2="133.33">
+      <stop offset="0.0" stop-color="#260F04" />
+      <stop offset="0.5" stop-color="#542712" />
+      <stop offset="1.0" stop-color="#281005" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_4" gradientUnits="userSpaceOnUse" x1="141.42" y1="128.61" x2="146.81" y2="152.2">
+      <stop offset="0.0" stop-color="#9F6242" />
+      <stop offset="0.5" stop-color="#542714" />
+      <stop offset="1.0" stop-color="#301205" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_6" gradientUnits="userSpaceOnUse" x1="195.34" y1="104.35" x2="189.95" y2="140.07">
+      <stop offset="0.0" stop-color="#935537" />
+      <stop offset="0.3" stop-color="#643117" />
+      <stop offset="0.72" stop-color="#3E1907" />
+      <stop offset="1.0" stop-color="#230B02" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_7" gradientUnits="userSpaceOnUse" x1="145.46" y1="121.2" x2="217.58" y2="128.61">
+      <stop offset="0.0" stop-color="#D49264" />
+      <stop offset="0.5" stop-color="#965637" />
+      <stop offset="1.0" stop-color="#62321A" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_9" gradientUnits="userSpaceOnUse" x1="229.04" y1="82.11" x2="218.26" y2="125.24">
+      <stop offset="0.0" stop-color="#955332" />
+      <stop offset="0.333" stop-color="#602C14" />
+      <stop offset="0.667" stop-color="#3C1808" />
+      <stop offset="1.0" stop-color="#210B03" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_10" gradientUnits="userSpaceOnUse" x1="181.19" y1="93.57" x2="245.22" y2="114.46">
+      <stop offset="0.0" stop-color="#D48D69" />
+      <stop offset="0.5" stop-color="#AD6B49" />
+      <stop offset="1.0" stop-color="#724125" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_11" gradientUnits="userSpaceOnUse" x1="175.79" y1="82.78" x2="183.88" y2="103.68">
+      <stop offset="0.0" stop-color="#B17247" />
+      <stop offset="0.47" stop-color="#774324" />
+      <stop offset="1.0" stop-color="#471F0B" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_12" gradientUnits="userSpaceOnUse" x1="150.18" y1="87.5" x2="210.17" y2="81.43">
+      <stop offset="0.0" stop-color="#FFC190" />
+      <stop offset="0.5" stop-color="#B97147" />
+      <stop offset="1.0" stop-color="#895036" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_13" gradientUnits="userSpaceOnUse" x1="133.33" y1="109.74" x2="174.45" y2="88.85">
+      <stop offset="0.0" stop-color="#EDA575" />
+      <stop offset="1.0" stop-color="#9C593A" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_14" gradientUnits="userSpaceOnUse" x1="243.87" y1="48.41" x2="229.71" y2="90.87">
+      <stop offset="0.0" stop-color="#804122" />
+      <stop offset="0.5" stop-color="#613014" />
+      <stop offset="1.0" stop-color="#341405" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_15" gradientUnits="userSpaceOnUse" x1="196.01" y1="57.17" x2="278.24" y2="64.58">
+      <stop offset="0.0" stop-color="#FFBD8E" />
+      <stop offset="0.5" stop-color="#AD6C4B" />
+      <stop offset="1.0" stop-color="#824221" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_17" gradientUnits="userSpaceOnUse" x1="246.56" y1="76.72" x2="276.89" y2="121.87">
+      <stop offset="0.0" stop-color="#834726" />
+      <stop offset="0.5" stop-color="#53240E" />
+      <stop offset="1.0" stop-color="#220C02" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_19" gradientUnits="userSpaceOnUse" x1="255.33" y1="78.74" x2="287.0" y2="111.09">
+      <stop offset="0.0" stop-color="#EB9F71" />
+      <stop offset="0.5" stop-color="#985735" />
+      <stop offset="1.0" stop-color="#632D14" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_20" gradientUnits="userSpaceOnUse" x1="278.24" y1="61.21" x2="309.92" y2="121.2">
+      <stop offset="0.0" stop-color="#753D20" />
+      <stop offset="0.5" stop-color="#4B210F" />
+      <stop offset="1.0" stop-color="#1F0A02" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_21" gradientUnits="userSpaceOnUse" x1="295.09" y1="49.76" x2="332.84" y2="113.11">
+      <stop offset="0.0" stop-color="#8E5031" />
+      <stop offset="0.5" stop-color="#5C2A13" />
+      <stop offset="1.0" stop-color="#2B1104" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_22" gradientUnits="userSpaceOnUse" x1="284.98" y1="49.08" x2="328.12" y2="79.41">
+      <stop offset="0.0" stop-color="#CF8655" />
+      <stop offset="1.0" stop-color="#713618" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_23" gradientUnits="userSpaceOnUse" x1="305.88" y1="66.61" x2="322.73" y2="117.83">
+      <stop offset="0.0" stop-color="#6F351A" />
+      <stop offset="0.5" stop-color="#4D1F0C" />
+      <stop offset="1.0" stop-color="#1E0902" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_24" gradientUnits="userSpaceOnUse" x1="274.2" y1="66.61" x2="317.33" y2="101.65">
+      <stop offset="0.0" stop-color="#D5885B" />
+      <stop offset="0.5" stop-color="#9A5630" />
+      <stop offset="1.0" stop-color="#673417" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_quiff_25" gradientUnits="userSpaceOnUse" x1="346.32" y1="75.37" x2="351.03" y2="111.09">
+      <stop offset="0.0" stop-color="#87482A" />
+      <stop offset="0.5" stop-color="#562713" />
+      <stop offset="1.0" stop-color="#240D04" />
+    </linearGradient>
+    <linearGradient id="grad_Ear_near_0" gradientUnits="userSpaceOnUse" x1="386.76" y1="181.86" x2="374.62" y2="247.24">
+      <stop offset="0.0" stop-color="#DE7929" />
+      <stop offset="1.0" stop-color="#AA4C08" />
+    </linearGradient>
+    <linearGradient id="grad_Ear_near_1" gradientUnits="userSpaceOnUse" x1="351.03" y1="214.89" x2="390.8" y2="218.26">
+      <stop offset="0.0" stop-color="#FCAF6D" />
+      <stop offset="0.42" stop-color="#FFB471" />
+      <stop offset="0.82" stop-color="#FFA85B" />
+      <stop offset="1.0" stop-color="#EE873D" />
+    </linearGradient>
+    <linearGradient id="grad_Ear_near_2" gradientUnits="userSpaceOnUse" x1="362.49" y1="187.93" x2="392.15" y2="215.56">
+      <stop offset="0.0" stop-color="#FFE4B1" />
+      <stop offset="0.5" stop-color="#FFD08D" />
+      <stop offset="1.0" stop-color="#F89C46" />
+    </linearGradient>
+    <linearGradient id="grad_Ear_near_3" gradientUnits="userSpaceOnUse" x1="372.6" y1="191.3" x2="371.25" y2="229.04">
+      <stop offset="0.0" stop-color="#E78940" />
+      <stop offset="1.0" stop-color="#F7A155" />
+    </linearGradient>
+    <radialGradient id="grad_Eye_L_3" gradientUnits="userSpaceOnUse" cx="170.74" cy="230.39" r="22.407806675353143">
+      <stop offset="0.0" stop-color="#050913" />
+      <stop offset="0.333" stop-color="#02040A" />
+      <stop offset="0.76" stop-color="#00040D" />
+      <stop offset="1.0" stop-color="#111729" />
+    </radialGradient>
+    <radialGradient id="grad_Eye_L_4" gradientUnits="userSpaceOnUse" cx="171.41" cy="247.35" r="11.821691926285332">
+      <stop offset="0.0" stop-color="#555965" />
+      <stop offset="0.5" stop-color="#313543" />
+      <stop offset="1.0" stop-color="#060914" />
+    </radialGradient>
+    <radialGradient id="grad_Eye_L_5" gradientUnits="userSpaceOnUse" cx="165.35" cy="227.02" r="12.785088971141336">
+      <stop offset="0.0" stop-color="#FEFFFF" />
+      <stop offset="0.5" stop-color="#9A999A" />
+      <stop offset="1.0" stop-color="#202734" />
+    </radialGradient>
+    <radialGradient id="grad_Eye_L_6" gradientUnits="userSpaceOnUse" cx="165.35" cy="225.67" r="5.791459228899061">
+      <stop offset="0.0" stop-color="#FFFFFF" />
+      <stop offset="0.5" stop-color="#E7EAEB" />
+      <stop offset="1.0" stop-color="#B7B9BD" />
+    </radialGradient>
+    <linearGradient id="grad_Brow_L_0" gradientUnits="userSpaceOnUse" x1="149.84" y1="208.15" x2="195.0" y2="206.12">
+      <stop offset="0.0" stop-color="#30160A" />
+      <stop offset="0.5" stop-color="#4D2B18" />
+      <stop offset="1.0" stop-color="#2D170E" />
+    </linearGradient>
+    <radialGradient id="grad_Eye_R_3" gradientUnits="userSpaceOnUse" cx="280.13" cy="215.9" r="22.407806675353115">
+      <stop offset="0.0" stop-color="#050913" />
+      <stop offset="0.333" stop-color="#02040A" />
+      <stop offset="0.76" stop-color="#00040D" />
+      <stop offset="1.0" stop-color="#111729" />
+    </radialGradient>
+    <radialGradient id="grad_Eye_R_4" gradientUnits="userSpaceOnUse" cx="280.8" cy="233.86" r="13.601621226897883">
+      <stop offset="0.0" stop-color="#555965" />
+      <stop offset="0.5" stop-color="#313543" />
+      <stop offset="1.0" stop-color="#060914" />
+    </radialGradient>
+    <radialGradient id="grad_Eye_R_5" gradientUnits="userSpaceOnUse" cx="274.74" cy="212.53" r="12.785088971141336">
+      <stop offset="0.0" stop-color="#FEFFFF" />
+      <stop offset="0.5" stop-color="#9A999A" />
+      <stop offset="1.0" stop-color="#202734" />
+    </radialGradient>
+    <radialGradient id="grad_Eye_R_6" gradientUnits="userSpaceOnUse" cx="274.74" cy="211.18" r="5.799594813433068">
+      <stop offset="0.0" stop-color="#FFFFFF" />
+      <stop offset="0.5" stop-color="#E7EAEB" />
+      <stop offset="1.0" stop-color="#B7B9BD" />
+    </radialGradient>
+    <linearGradient id="grad_Brow_R_0" gradientUnits="userSpaceOnUse" x1="259.24" y1="193.66" x2="304.39" y2="191.63">
+      <stop offset="0.0" stop-color="#30160A" />
+      <stop offset="0.5" stop-color="#4D2B18" />
+      <stop offset="1.0" stop-color="#2D170E" />
+    </linearGradient>
+    <linearGradient id="grad_Nose_0" gradientUnits="userSpaceOnUse" x1="212.19" y1="249.26" x2="225.67" y2="252.63">
+      <stop offset="0.0" stop-color="#EF9B5D" />
+      <stop offset="0.5" stop-color="#FFA762" />
+      <stop offset="1.0" stop-color="#F7B579" />
+    </linearGradient>
+    <linearGradient id="grad_Nose_1" gradientUnits="userSpaceOnUse" x1="217.58" y1="236.45" x2="225.0" y2="258.02">
+      <stop offset="0.0" stop-color="#FFF0CF" />
+      <stop offset="1.0" stop-color="#FFCE9D" />
+    </linearGradient>
+    <linearGradient id="grad_Smile_1" gradientUnits="userSpaceOnUse" x1="225.67" y1="262.74" x2="230.39" y2="272.85">
+      <stop offset="0.0" stop-color="#CC6C39" />
+      <stop offset="1.0" stop-color="#F6A564" />
+    </linearGradient>
+    <linearGradient id="grad_Display_reflection_L_0" gradientUnits="userSpaceOnUse" x1="174.11" y1="243.87" x2="174.11" y2="251.96">
+      <stop offset="0.0" stop-color="#9FCBFA" />
+      <stop offset="1.0" stop-color="#416EAA" />
+    </linearGradient>
+    <linearGradient id="grad_AirPods_Pro_L_2" gradientUnits="userSpaceOnUse" x1="123.51" y1="241.63" x2="137.24" y2="235.47">
+      <stop offset="0.0" stop-color="#A7B6C9" />
+      <stop offset="0.25" stop-color="#F9FEFF" />
+      <stop offset="0.5" stop-color="#FFFFFF" />
+      <stop offset="0.75" stop-color="#CFDCEA" />
+      <stop offset="1.0" stop-color="#99AABC" />
+    </linearGradient>
+    <radialGradient id="grad_AirPods_Pro_L_3" gradientUnits="userSpaceOnUse" cx="126.85" cy="234.91" r="14.412688853923138">
+      <stop offset="0.0" stop-color="#FFFFFF" />
+      <stop offset="0.333" stop-color="#F7FCFF" />
+      <stop offset="0.667" stop-color="#C4D2E1" />
+      <stop offset="1.0" stop-color="#9CAEC5" />
+    </radialGradient>
+    <linearGradient id="grad_AirPods_Pro_L_4" gradientUnits="userSpaceOnUse" x1="131.26" y1="254.12" x2="137.86" y2="250.84">
+      <stop offset="0.0" stop-color="#B3C5D7" />
+      <stop offset="0.333" stop-color="#FFFFFF" />
+      <stop offset="0.667" stop-color="#F3FDFF" />
+      <stop offset="1.0" stop-color="#B3C1D3" />
+    </linearGradient>
+    <linearGradient id="grad_Display_reflection_R_0" gradientUnits="userSpaceOnUse" x1="283.5" y1="229.38" x2="283.5" y2="237.47">
+      <stop offset="0.0" stop-color="#9FCBFA" />
+      <stop offset="1.0" stop-color="#416EAA" />
+    </linearGradient>
+    <linearGradient id="grad_AirPods_Pro_R_2" gradientUnits="userSpaceOnUse" x1="402.06" y1="204.96" x2="387.2" y2="202.57">
+      <stop offset="0.0" stop-color="#A7B6C9" />
+      <stop offset="0.25" stop-color="#F9FEFF" />
+      <stop offset="0.5" stop-color="#FFFFFF" />
+      <stop offset="0.75" stop-color="#CFDCEA" />
+      <stop offset="1.0" stop-color="#99AABC" />
+    </linearGradient>
+    <radialGradient id="grad_AirPods_Pro_R_3" gradientUnits="userSpaceOnUse" cx="397.1" cy="199.33" r="14.415998057713528">
+      <stop offset="0.0" stop-color="#FFFFFF" />
+      <stop offset="0.333" stop-color="#F7FCFF" />
+      <stop offset="0.667" stop-color="#C4D2E1" />
+      <stop offset="1.0" stop-color="#9CAEC5" />
+    </radialGradient>
+    <linearGradient id="grad_AirPods_Pro_R_4" gradientUnits="userSpaceOnUse" x1="397.81" y1="219.03" x2="390.59" y2="217.57">
+      <stop offset="0.0" stop-color="#B3C5D7" />
+      <stop offset="0.333" stop-color="#FFFFFF" />
+      <stop offset="0.667" stop-color="#F3FDFF" />
+      <stop offset="1.0" stop-color="#B3C1D3" />
+    </linearGradient>
+    <linearGradient id="grad_MacBook_base_1" gradientUnits="userSpaceOnUse" x1="256.0" y1="468.31" x2="256.0" y2="480.44">
+      <stop offset="0.0" stop-color="#737A83" />
+      <stop offset="0.333" stop-color="#EBF1F6" />
+      <stop offset="0.667" stop-color="#B0B6C0" />
+      <stop offset="1.0" stop-color="#737983" />
+    </linearGradient>
+    <linearGradient id="grad_MacBook_base_3" gradientUnits="userSpaceOnUse" x1="256.67" y1="469.66" x2="256.67" y2="475.05">
+      <stop offset="0.0" stop-color="#080B12" />
+      <stop offset="0.5" stop-color="#333740" />
+      <stop offset="1.0" stop-color="#535965" />
+    </linearGradient>
+    <linearGradient id="grad_MacBook_lid_0" gradientUnits="userSpaceOnUse" x1="239.15" y1="269.48" x2="269.48" y2="471.68">
+      <stop offset="0.0" stop-color="#6E717C" />
+      <stop offset="0.5" stop-color="#4E535F" />
+      <stop offset="1.0" stop-color="#323742" />
+    </linearGradient>
+    <linearGradient id="grad_MacBook_lid_1" gradientUnits="userSpaceOnUse" x1="85.48" y1="310.59" x2="425.85" y2="315.31">
+      <stop offset="0.0" stop-color="#C3C9D0" />
+      <stop offset="0.25" stop-color="#F5F7FB" />
+      <stop offset="0.5" stop-color="#CDD4DE" />
+      <stop offset="0.75" stop-color="#DDE0E4" />
+      <stop offset="1.0" stop-color="#A2AAB3" />
+    </linearGradient>
+    <linearGradient id="grad_MacBook_lid_2" gradientUnits="userSpaceOnUse" x1="256.0" y1="270.83" x2="256.0" y2="471.01">
+      <stop offset="0.0" stop-color="#FFFFFF" />
+      <stop offset="0.11" stop-color="#CBCFD5" />
+      <stop offset="0.7" stop-color="#A7ABB3" />
+      <stop offset="0.97" stop-color="#7A8089" />
+      <stop offset="1.0" stop-color="#555C68" />
+    </linearGradient>
+    <linearGradient id="grad_MacBook_lid_3" gradientUnits="userSpaceOnUse" x1="239.82" y1="266.78" x2="285.66" y2="472.35">
+      <stop offset="0.0" stop-color="#DADDE3" />
+      <stop offset="0.23" stop-color="#C7CBD2" />
+      <stop offset="0.58" stop-color="#B3B7BF" />
+      <stop offset="0.93" stop-color="#959AA2" />
+      <stop offset="1.0" stop-color="#7F848D" />
+    </linearGradient>
+    <radialGradient id="grad_MacBook_lid_4" gradientUnits="userSpaceOnUse" cx="128.61" cy="286.33" r="208.60255655192722">
+      <stop offset="0.0" stop-color="#F6FAFF" />
+      <stop offset="0.5" stop-color="#E3E7EF" />
+      <stop offset="1.0" stop-color="#BABEC6" />
+    </radialGradient>
+    <linearGradient id="grad_Apple_inlay_2" gradientUnits="userSpaceOnUse" x1="241.85" y1="347.66" x2="274.87" y2="394.17">
+      <stop offset="0.0" stop-color="#FFFFFF" />
+      <stop offset="0.333" stop-color="#EDF0F6" />
+      <stop offset="0.667" stop-color="#D9DFE7" />
+      <stop offset="1.0" stop-color="#CDD1D9" />
+    </linearGradient>
+    <linearGradient id="grad_Apple_inlay_5" gradientUnits="userSpaceOnUse" x1="241.85" y1="347.66" x2="274.87" y2="394.17">
+      <stop offset="0.0" stop-color="#FFFFFF" />
+      <stop offset="0.333" stop-color="#EDF0F6" />
+      <stop offset="0.667" stop-color="#D9DFE7" />
+      <stop offset="1.0" stop-color="#CDD1D9" />
+    </linearGradient>
+  </defs>
+  <g id="Typing_sleeve_L" transform="translate(256.0 -55.39) rotate(0) scale(-1.0 1.0) translate(155.14 60.78)">
+    <title>Typing sleeve L</title>
+    <path id="Typing_sleeve_L_0_silhouette" d="M-51.34 313.96 C5.95 327.44 20.1 380.69 36.28 433.94 C47.06 464.27 41.67 473.03 30.88 475.05 L-4.16 475.05 L-29.78 427.87 L-51.34 313.96 Z" fill="#070E1D" />
+    <path id="Typing_sleeve_L_1_navy_wool" d="M-27.08 330.81 C5.27 343.62 20.1 400.91 32.91 437.31 C41.67 461.57 38.97 470.33 30.21 471.01 L-6.19 471.01 L-27.08 330.81 Z" fill="url(#grad_Typing_sleeve_L_1)" />
+    <path id="Typing_sleeve_L_2_outer_seam" d="M-18.32 338.9 C12.01 354.4 24.82 408.32 35.6 445.39 C18.75 401.58 8.64 359.8 -18.32 338.9 Z" fill="url(#grad_Typing_sleeve_L_2)" />
+    <path id="Typing_sleeve_L_3_crease" d="M3.92 440 C16.73 447.42 25.49 441.35 32.23 429.22 C30.21 441.35 24.82 442.02 23.47 450.79 C16.73 447.42 12.01 453.48 4.6 459.55 L3.92 440 Z" fill="#0C1425" />
+    <path id="Typing_sleeve_L_4_cuff_light" d="M10.66 464.94 C15.38 448.76 32.23 444.05 35.6 446.07 C24.82 450.11 17.4 464.27 10.66 464.94 Z" fill="url(#grad_Typing_sleeve_L_4)" />
+    <path id="Typing_sleeve_L_5_occlusion" d="M-0.12 373.28 C21.45 423.15 16.06 465.61 31.56 471.68 L-2.82 473.03 L-0.12 373.28 Z" fill="#070E1D" opacity="0.58" />
+  </g>
+  <g id="Typing_sleeve_R" transform="translate(256.0 -55.39) rotate(0) scale(1.0 1.0) translate(155.14 60.78)">
+    <title>Typing sleeve R</title>
+    <path id="Typing_sleeve_R_0_silhouette" d="M-51.34 313.96 C5.95 327.44 20.1 380.69 36.28 433.94 C47.06 464.27 41.67 473.03 30.88 475.05 L-4.16 475.05 L-29.78 427.87 L-51.34 313.96 Z" fill="#070E1D" />
+    <path id="Typing_sleeve_R_1_navy_wool" d="M-27.08 330.81 C5.27 343.62 20.1 400.91 32.91 437.31 C41.67 461.57 38.97 470.33 30.21 471.01 L-6.19 471.01 L-27.08 330.81 Z" fill="url(#grad_Typing_sleeve_R_1)" />
+    <path id="Typing_sleeve_R_2_outer_seam" d="M-18.32 338.9 C12.01 354.4 24.82 408.32 35.6 445.39 C18.75 401.58 8.64 359.8 -18.32 338.9 Z" fill="url(#grad_Typing_sleeve_R_2)" />
+    <path id="Typing_sleeve_R_3_crease" d="M3.92 440 C16.73 447.42 25.49 441.35 32.23 429.22 C30.21 441.35 24.82 442.02 23.47 450.79 C16.73 447.42 12.01 453.48 4.6 459.55 L3.92 440 Z" fill="#0C1425" />
+    <path id="Typing_sleeve_R_4_cuff_light" d="M10.66 464.94 C15.38 448.76 32.23 444.05 35.6 446.07 C24.82 450.11 17.4 464.27 10.66 464.94 Z" fill="url(#grad_Typing_sleeve_R_4)" />
+    <path id="Typing_sleeve_R_5_occlusion" d="M-0.12 373.28 C21.45 423.15 16.06 465.61 31.56 471.68 L-2.82 473.03 L-0.12 373.28 Z" fill="#070E1D" opacity="0.58" />
+  </g>
+  <g id="Ear_far" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(152.25 235.72) rotate(0) scale(1.0 1.0) translate(-155.57 -241.17)">
+    <title>Ear far</title>
+    <path id="Ear_far_0_edge" d="M147.49 210.84 C118.5 205.45 108.39 229.71 119.18 258.02 C125.24 274.87 144.12 281.61 156.92 264.76 L162.99 215.56 L147.49 210.84 Z" fill="#8B420F" />
+    <path id="Ear_far_1_ear" d="M148.16 216.91 C123.22 210.17 114.46 231.06 124.57 256.67 C129.96 271.5 147.49 272.18 154.9 262.74 L148.16 216.91 Z" fill="url(#grad_Ear_far_1)" />
+    <path id="Ear_far_2_inner" d="M140.07 229.71 C126.59 220.28 122.55 239.82 135.35 255.33 C129.29 242.52 134.68 236.45 142.77 241.17 L140.07 229.71 Z" fill="#D77832" />
+    <path id="Ear_far_3_rim" d="M121.2 238.48 C120.53 221.63 131.98 211.52 146.14 218.26 C130.64 217.58 125.92 225.67 121.2 238.48 Z" fill="#FFDC96" />
+    <path id="Ear_far_4_shadow" d="M146.14 266.78 C137.38 262.07 135.35 243.19 142.09 226.34 C141.42 248.59 150.86 256.67 146.14 266.78 Z" fill="#D87A38" opacity="0.5" />
+  </g>
+  <g id="Head" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75)">
+    <title>Head</title>
+    <path id="Head_0_silhouette" d="M131.59 207.84 C122 135.01 164.94 104.88 245.79 94.23 C327.99 83.41 376.51 100.82 386.18 174.33 C394.28 235.8 395.98 253.93 374.44 271.05 C355.31 285.8 315.39 292.42 272.63 298.05 C196.45 308.08 157.02 313.27 144.17 277.57 C138.1 257.29 133.96 225.89 131.59 207.84 Z" fill="url(#grad_Head_0)" />
+    <path id="Head_1_warm_bevel" d="M136 205.22 C127.2 138.4 168.98 109.79 246.5 99.58 C325.35 89.2 372.8 108.79 381.24 172.94 C388.02 224.39 392.29 251.7 369.91 267.56 C352.52 280.05 312.77 288 272.01 293.37 C201.85 302.61 159.57 306.81 149.42 276.2 C142.6 255.34 138.99 227.94 136 205.22 Z" fill="url(#grad_Head_1)" />
+    <path id="Head_2_porcelain" d="M139.92 204.03 C132.18 145.22 168.76 113.21 246.27 103.01 C326.46 92.45 365.45 109.75 376.48 172.88 C385.4 219.98 388.74 245.37 365.86 262.66 C346.06 277.5 306.64 282.69 270.55 287.44 C201.06 296.59 164.71 299.34 154.42 272.82 C147.77 253.3 142.74 225.41 139.92 204.03 Z" fill="url(#grad_Head_2)" />
+    <path id="Head_3_temple_light" d="M141.38 209.95 C140.31 186.3 144.56 172.14 153.3 166.24 C140.33 201.93 158.25 245.12 157 271.8 C151.15 258.29 143.93 229.33 141.38 209.95 Z" fill="url(#grad_Head_3)" opacity="0.67" />
+    <path id="Head_4_lit_cheek" d="M335.42 274.14 C370.24 254.6 362.09 197.89 338.86 135.01 C376.39 146.38 386.66 234.77 373.14 250.82 C363.19 263.01 352.18 267.18 335.42 274.14 Z" fill="url(#grad_Head_4)" opacity="0.28" />
+    <path id="Head_5_jaw_gleam" d="M146.62 244.61 C163.49 305.62 175.43 303.36 277.15 285.89 C177.3 307.2 158.46 303.56 146.62 244.61 Z" fill="#FFE1AC" opacity="0.74" />
+    <path id="Head_6_cast_shadow" d="M138.85 206.21 C138.04 184.56 149.96 166.68 167.56 160.96 C198.57 158.92 214.04 147.36 236.41 141.7 C270.12 118.91 311.44 122.98 335.82 117.05 L352.75 137.26 C325.56 121.8 287.72 139.02 259.11 148.91 C232.54 163.96 207.18 172.74 176.99 170.6 C154.09 172.25 145.6 190.36 138.85 206.21 Z" fill="#D57736" opacity="0.42" />
+  </g>
+  <g id="Hair_undershave" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75)">
+    <title>Hair undershave</title>
+    <path id="Hair_undershave_0_temples" d="M132.68 221.3 C126.5 184.72 120.63 155.58 134.66 127.9 C193.46 68.49 325.26 36.87 365.34 93.45 C383.26 110.81 388.49 155.67 388.31 180.16 C370.23 177.11 376.14 185.84 374.35 192.88 C374.21 196.98 367.04 199.28 363.75 194.95 C358.75 172.5 353.39 157.57 342.62 148.11 C336.24 130.59 326.36 127.82 308.31 130.19 C249.3 131.16 212.53 172.03 166.58 163.81 C151.6 173.94 156.01 197.15 156.24 219.55 C156.45 226.32 148.43 227.38 146.48 222.88 L132.68 221.3 Z" fill="url(#grad_Hair_undershave_0)" />
+    <path id="Hair_undershave_1_temple_left" d="M132.99 218.54 C128.42 183.79 117.51 152.59 150.57 145.52 L169.16 162.79 C147.76 175.8 153.25 196.83 154.06 218.48 C152.27 225.52 148.17 225.38 142.12 220.73 L132.99 218.54 Z" fill="#381B0E" />
+    <path id="Hair_undershave_2_fade" d="M310.79 112.87 C335.41 119.15 343.69 94.26 364.95 111.18 C382.43 125.19 377 151.06 383.11 176.77 C373.14 173.32 373.75 178 371.64 187.8 C354.46 155.39 340.74 128.64 310.79 112.87 Z" fill="url(#grad_Hair_undershave_2)" />
+    <path id="Hair_undershave_3_lines" d="M319.57 112.4 C349.39 96.23 362.88 100.57 377.95 142.78 C367.24 128.55 362.26 121.73 349.48 122.73 L356.15 132.05 C347.25 126.43 343.91 126.87 340.65 127.97 L346.16 138.81 C336.15 129.93 327.96 129.65 319.57 112.4 Z" fill="#2A1004" />
+  </g>
+  <g id="Chestnut_quiff" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75)">
+    <title>Chestnut quiff</title>
+    <path id="Chestnut_quiff_0_cut_edge" d="M125.34 143.59 C118.5 138.56 119.18 123.77 132.8 108.86 C122.86 109.11 129.48 91.87 160.13 79.01 C142.74 77.6 167.58 57.09 210.66 56.89 C187.46 51.86 214.8 39.54 263.41 45.01 C255.38 33.84 294.42 44.6 301.83 46.33 C295.09 35.87 337.86 47.83 344.77 64.54 C344.31 55.74 354.44 63.25 357.66 74.95 C367.73 75.51 377.86 94.48 375.1 107.75 C381.08 114.27 383.39 127.93 384.06 139.42 C373.71 131.24 353.52 123.17 342.92 133.82 L338.32 130.77 C334.17 134.5 325.88 130.5 320.03 128.84 C315.99 131.32 306.55 130.83 301.83 129.24 C293.07 133.5 282.96 132.3 275.55 131.24 C268.13 136.25 260.04 137.17 247.1 139.31 C227.22 153.3 193.26 157.25 161.79 150.53 C142.74 153.76 136.11 148.09 125.34 143.59 Z" fill="url(#grad_Chestnut_quiff_0)" />
+    <path id="Chestnut_quiff_1_body" d="M127 132.88 C128.65 119.47 140.25 109.85 149.36 103.5 L133.62 105.53 C145.22 89.17 168.41 80.04 183.32 77.97 L162.61 73.05 C176.7 64.21 198.23 59.73 237.99 62.09 L211.48 52.88 C231.36 44.96 265.44 47.14 285.66 56.28 L270.83 45.4 C295.77 48.72 304.53 54.56 318.01 59.31 L309.25 47.39 C330.03 52.63 341.08 62.91 351.21 78.51 L347.07 65.38 C356.28 73.5 355.82 86.27 359.04 84.49 C370.49 91.23 375.56 103.74 369.57 106.66 C355.82 114.58 348.91 116.07 337.4 127.33 C329.11 131.42 324.07 122.98 318.68 124.72 C260.72 123.05 250.41 142.82 189.12 147.64 C160.96 143.75 133.62 149.34 127 132.88 Z" fill="url(#grad_Chestnut_quiff_1)" />
+    <path id="Chestnut_quiff_2_temple_wave" d="M336.48 131.3 C355.82 120.64 374.17 91.51 381.08 131.12 C372.79 117.69 357.66 128.2 348.45 128.85 C357.66 129.55 363.19 142.77 363.19 151.54 C355.36 140.16 349.37 133.63 344.31 133.25 L349.37 143.74 L336.48 131.3 Z" fill="url(#grad_Chestnut_quiff_2)" />
+    <path id="Chestnut_quiff_3_left_shadow" d="M128.65 141.71 C163.44 137.12 194.92 151.93 227.22 137.79 C183.32 139.98 160.13 124.84 132.8 126.38 C184.98 112.42 219.77 135.46 257.04 127.6 C234.68 127.33 221.42 111.26 188.29 107.16 C228.05 100.76 252.07 130.08 296.44 120.87 C273.52 141.24 264.76 130.68 241.3 139.06 C216.45 152.84 182.49 153.43 159.3 147.73 C140.25 146.92 131.97 144.55 128.65 141.71 Z" fill="#180903" />
+    <path id="Chestnut_quiff_4_lower_sweep" d="M127.83 137.63 C136.11 125.18 160.96 122.86 191.6 132.24 L176.7 124.2 C205.69 137.56 228.05 135.81 243.79 134.45 C213.14 145.96 166.76 131.19 142.74 137.59 L141.91 140.92 C136.94 140.04 131.97 140.5 127.83 137.63 Z" fill="url(#grad_Chestnut_quiff_4)" />
+    <path id="Chestnut_quiff_5_low_sheen" d="M129.48 135.01 C135.28 127.84 148.53 127.05 165.1 129.1 C155.99 128.71 146.05 130.99 144.39 134.29 L151.02 135.24 C143.56 136.95 135.28 133.23 129.48 135.01 Z" fill="#B17451" opacity="0.76" />
+    <path id="Chestnut_quiff_6_middle_sweep" d="M146.88 124.96 C155.16 112.5 170.07 109.76 194.09 112.8 L176.7 104.65 C217.28 94.91 240.47 127.57 288.35 127.86 C260.04 139.87 213.14 128.44 189.95 123.41 C166.76 118.39 157.64 119.35 146.88 124.96 Z" fill="url(#grad_Chestnut_quiff_6)" />
+    <path id="Chestnut_quiff_7_middle_gleam" d="M152.67 118.46 C166.76 110.3 188.29 113.23 199.89 115.74 L184.98 106.35 C205.69 105.2 221.42 116.65 232.19 121.15 C218.94 115.2 208.17 113.4 202.37 114.5 L213.14 121.7 C188.29 115.25 176.7 116.11 152.67 118.46 Z" fill="url(#grad_Chestnut_quiff_7)" />
+    <path id="Chestnut_quiff_8_deep_division" d="M173.38 99.79 C226.39 89.9 253.73 117.35 286.33 123.04 C254.55 129.51 222.25 96.47 173.38 99.79 Z" fill="#291005" />
+    <path id="Chestnut_quiff_9_fringe" d="M189.95 94.43 C205.69 82.96 231.36 88.09 243.79 89.97 L228.05 79.19 C260.72 77.9 273.52 119 311.94 123.7 C266.11 136.14 233.85 84.83 189.95 94.43 Z" fill="url(#grad_Chestnut_quiff_9)" />
+    <path id="Chestnut_quiff_10_fringe_sheen" d="M193.26 91.87 C200.72 86.12 226.39 86.53 243.79 91.31 L230.53 79.97 C243.79 80.53 259.37 91.98 269.48 106.66 C262.74 98.22 251.24 88.93 244.62 88.65 L256.21 99.25 C233.85 92.92 215.62 88.78 193.26 91.87 Z" fill="url(#grad_Chestnut_quiff_10)" />
+    <path id="Chestnut_quiff_11_outer_curl" d="M127 130.86 C128.65 121.49 140.25 109.85 158.47 102.53 L135.28 103.57 C146.88 89.24 170.9 79.47 192.43 79.71 L161.79 73.69 C189.12 56.65 235.5 61.31 247.93 70.6 C226.39 69.01 217.28 71.32 213.14 74.52 C238.82 73.58 260.72 82.61 266.78 91.02 C235.5 76.14 213.14 80.58 189.95 86.34 C164.27 94.69 157.64 99.13 155.99 103.1 C186.63 92.94 209 95.23 221.42 101.83 C167.58 93.48 141.91 118.68 127 130.86 Z" fill="url(#grad_Chestnut_quiff_11)" />
+    <path id="Chestnut_quiff_12_top_bevel" d="M161.79 72.34 C181.67 61.73 208.17 60.83 225.56 64.26 C213.14 63.73 193.26 66.26 188.29 68.75 L209.83 73.7 C195.75 71.76 178.35 68.33 161.79 72.34 Z" fill="url(#grad_Chestnut_quiff_12)" />
+    <path id="Chestnut_quiff_13_left_bevel" d="M134.45 102.19 C145.22 89.17 163.44 83.2 181.67 81.95 C164.27 86.6 158.47 90.4 154.33 94.27 L164.27 92.67 C152.67 96.9 144.39 96.55 134.45 102.19 Z" fill="url(#grad_Chestnut_quiff_13)" />
+    <path id="Chestnut_quiff_14_crown" d="M213.14 52.27 C239.65 43.29 270.15 50.75 287.68 59.75 L274.2 46.25 C315.99 55.16 335.09 85.37 338.32 113.25 C327.26 94.21 293.74 72.2 273.52 67.78 L277.57 76.08 C264.09 63.92 230.53 51.66 213.14 52.27 Z" fill="url(#grad_Chestnut_quiff_14)" />
+    <path id="Chestnut_quiff_15_crest_light" d="M213.14 51.6 C236.33 45.17 264.76 48.45 283.63 58.87 C266.78 52.6 250.41 51.16 239.65 51.37 L258.7 60.27 C237.16 53.29 231.36 52.37 213.14 51.6 Z" fill="url(#grad_Chestnut_quiff_15)" />
+    <path id="Chestnut_quiff_16_crown_light" d="M269.48 45.33 C282.29 44.64 295.77 50.74 310.59 62.29 C298.46 55.6 288.35 52.37 282.96 53.44 L290.37 60.57 C280.26 54.65 276.89 49.08 269.48 45.33 Z" fill="#B9794F" />
+    <path id="Chestnut_quiff_17_part_ridge" d="M252.07 76.16 C268.81 78.32 282.96 89.16 293.07 99.13 L280.26 75.54 C304.53 83.54 311.94 110.22 330.03 125.42 C293.07 132.15 289.03 97.57 252.07 76.16 Z" fill="url(#grad_Chestnut_quiff_17)" />
+    <path id="Chestnut_quiff_18_part_shine" d="M253.73 76.91 C270.15 78.39 284.31 89.91 289.03 96.22 C276.89 87.5 272.85 86.62 264.76 84.85 L270.15 90.52 L253.73 76.91 Z" fill="#B87950" opacity="0.85" />
+    <path id="Chestnut_quiff_19_ridge_rim" d="M280.26 75.54 C295.77 77.7 309.92 99.33 314.64 109.01 C301.83 92.17 293.74 88.38 290.37 85.5 L296.44 97.28 L280.26 75.54 Z" fill="url(#grad_Chestnut_quiff_19)" />
+    <path id="Chestnut_quiff_20_central_part" d="M286.33 63.73 C321.38 69.59 330.03 95.09 337.86 127.37 C315.31 121.18 314.64 80.03 286.33 63.73 Z" fill="url(#grad_Chestnut_quiff_20)" />
+    <path id="Chestnut_quiff_21_lift" d="M307.9 47.32 C328.65 51.18 343.38 62.41 350.29 87.2 L346.15 68.68 C359.04 83.82 354.9 105.75 338.32 125.38 C343.84 102.88 336.94 65.29 307.9 47.32 Z" fill="url(#grad_Chestnut_quiff_21)" />
+    <path id="Chestnut_quiff_22_high_edge" d="M308.57 46.69 C327.72 49.76 334.63 57.7 342 69.72 C331.41 61.5 322.05 52.78 318.01 53.24 L325.88 59.73 L308.57 46.69 Z" fill="url(#grad_Chestnut_quiff_22)" />
+    <path id="Chestnut_quiff_23_curl" d="M319.36 68.81 C337.86 78.84 342 96 340.62 121.51 C334.17 114.95 334.63 85.33 319.36 68.81 Z" fill="url(#grad_Chestnut_quiff_23)" />
+    <path id="Chestnut_quiff_24_curl_glint" d="M291.05 64.65 C311.27 67.72 324.75 82.57 330.49 98.5 C319.36 84.99 311.27 79.85 307.22 76.95 L310.59 85.21 C302.51 76.7 297.11 69.68 291.05 64.65 Z" fill="url(#grad_Chestnut_quiff_24)" opacity="0.94" />
+    <path id="Chestnut_quiff_25_side_sweep" d="M339.24 128.14 C349.83 104.69 349.37 96.56 342.46 78.51 C348.45 81.67 350.29 85.85 353.52 92.84 L355.82 79.53 C369.11 86.4 371.87 96.72 369.57 105.31 C358.12 100.6 351.21 118.95 339.24 128.14 Z" fill="url(#grad_Chestnut_quiff_25)" />
+    <path id="Chestnut_quiff_26_strand" d="M342.46 78.51 C347.07 80.89 351.67 87.3 353.06 96.84 C349.37 88.48 347.07 86.95 345.23 86.14 L345.69 90.89 L342.46 78.51 Z" fill="#B46B44" opacity="0.8" />
+    <path id="Chestnut_quiff_27_side_glint" d="M356.28 78.89 C362.73 83.43 369.57 91.16 369.57 100.59 C364.11 91.62 361.81 91.44 359.5 88.57 L361.35 97.48 L356.28 78.89 Z" fill="#92542F" opacity="0.85" />
+    <path id="Chestnut_quiff_28_part_shadow" d="M319.36 121.39 C331.87 129.61 338.78 120.02 352.13 89.36 C350.29 104.72 339.7 120.77 360.43 106.17 C350.75 116.89 342 125.66 339.7 132.22 L334.17 127.76 C329.57 131.45 324.75 127.73 319.36 121.39 Z" fill="#1B0902" />
+  </g>
+  <g id="Ear_near" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(385.87 202.92) rotate(-2) scale(0.8 0.94) translate(-369.91 -213.54)">
+    <title>Ear near</title>
+    <path id="Ear_near_0_edge" d="M356.43 198.71 C358.45 174.45 384.73 175.12 392.82 192.64 C402.26 210.17 390.13 249.93 369.23 246.56 C363.84 247.24 361.14 243.87 360.47 241.17 L368.56 225 L356.43 198.71 Z" fill="url(#grad_Ear_near_0)" />
+    <path id="Ear_near_1_peach" d="M351.03 213.54 C357.77 215.56 357.77 208.82 357.77 203.43 C357.77 179.84 381.36 179.16 388.1 194.67 C396.87 215.56 382.04 247.24 364.51 241.85 C361.82 248.59 355.75 252.63 351.03 255.33 C356.43 243.87 351.03 231.06 351.03 213.54 Z" fill="url(#grad_Ear_near_1)" />
+    <path id="Ear_near_2_lit_rim" d="M359.12 202.08 C360.47 179.84 384.06 177.82 388.78 199.38 C382.04 185.23 367.88 183.88 359.12 202.08 Z" fill="url(#grad_Ear_near_2)" />
+    <path id="Ear_near_3_inner_shell" d="M367.21 229.04 C365.19 219.6 363.84 204.78 368.56 196.69 C371.93 190.62 378.67 189.27 380.69 196.69 C375.97 193.99 372.6 199.38 371.25 204.1 C378.67 211.52 367.21 215.56 367.21 229.04 Z" fill="url(#grad_Ear_near_3)" />
+    <path id="Ear_near_4_lower_rim" d="M388.78 203.43 C393.5 214.89 384.73 233.08 375.3 237.13 C385.41 229.04 388.78 216.23 388.78 203.43 Z" fill="#FFD193" opacity="0.76" />
+  </g>
+  <g id="Eye_L" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(204.36 239.05) rotate(-3) scale(1.14 1.08) translate(-174.11 -236.45) translate(172.76 238.47) rotate(0) scale(1.0 0.97) translate(-174.11 -236.45)">
+    <title>Eye L</title>
+    <path id="Eye_L_0_under_eye" d="M174.31 217.31 C184.4 217.31 192.58 226.79 192.58 238.48 C192.58 250.16 184.4 259.64 174.31 259.64 C164.22 259.64 156.05 250.16 156.05 238.48 C156.05 226.79 164.22 217.31 174.31 217.31 Z" fill="#FFE4BA" />
+    <path id="Eye_L_1_lash_rim" d="M173.74 214.41 C183.62 214.41 191.63 223.86 191.63 235.51 C191.63 247.16 183.62 256.61 173.74 256.61 C163.86 256.61 155.84 247.16 155.84 235.51 C155.84 223.86 163.86 214.41 173.74 214.41 Z" fill="#E79148" />
+    <path id="Eye_L_2_ink" d="M174.11 216.37 C183.53 216.37 191.16 225.36 191.16 236.45 C191.16 247.55 183.53 256.54 174.11 256.54 C164.69 256.54 157.06 247.55 157.06 236.45 C157.06 225.36 164.69 216.37 174.11 216.37 Z" fill="#08070B" />
+    <path id="Eye_L_3_globe" d="M174.51 218.73 C182.74 218.73 189.41 226.78 189.41 236.72 C189.41 246.66 182.74 254.72 174.51 254.72 C166.29 254.72 159.62 246.66 159.62 236.72 C159.62 226.78 166.29 218.73 174.51 218.73 Z" fill="url(#grad_Eye_L_3)" />
+    <path id="Eye_L_4_reflected_sky" d="M172.76 241.65 C178.35 241.65 182.88 244.02 182.88 246.96 C182.88 249.89 178.35 252.27 172.76 252.27 C167.18 252.27 162.65 249.89 162.65 246.96 C162.65 244.02 167.18 241.65 172.76 241.65 Z" fill="url(#grad_Eye_L_4)" />
+    <path id="Eye_L_5_soft_light" d="M168.64 221.43 C173.05 221.43 176.63 225.41 176.63 230.31 C176.63 235.21 173.05 239.19 168.64 239.19 C164.22 239.19 160.65 235.21 160.65 230.31 C160.65 225.41 164.22 221.43 168.64 221.43 Z" fill="url(#grad_Eye_L_5)" />
+    <path id="Eye_L_6_specular" d="M166.25 222.96 C168.49 222.96 170.31 224.74 170.31 226.94 C170.31 229.14 168.49 230.93 166.25 230.93 C164.01 230.93 162.19 229.14 162.19 226.94 C162.19 224.74 164.01 222.96 166.25 222.96 Z" fill="url(#grad_Eye_L_6)" opacity="0.83" />
+  </g>
+  <g id="Brow_L" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(204.36 239.05) rotate(-3) scale(1.14 1.08) translate(-174.11 -236.45) translate(174.11 200.73) rotate(1) scale(0.94 1.0) translate(-174.11 -203.43)">
+    <title>Brow L</title>
+    <path id="Brow_L_0_walnut" d="M147.49 212.86 C151.53 198.04 163.66 201.41 188.6 202.75 C194.67 202.75 192.64 211.52 187.93 212.19 C175.12 211.52 160.29 206.8 150.86 213.54 C148.16 214.89 146.81 214.21 147.49 212.86 Z" fill="url(#grad_Brow_L_0)" />
+  </g>
+  <g id="Eye_R" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(323.3 223.39) rotate(-1) scale(0.97 0.99) translate(-283.5 -221.96) translate(282.15 223.98) rotate(0) scale(1.0 0.97) translate(-283.5 -221.96)">
+    <title>Eye R</title>
+    <path id="Eye_R_0_under_eye" d="M283.7 201 C295.58 201 305.2 211.29 305.2 223.99 C305.2 236.68 295.58 246.97 283.7 246.97 C271.83 246.97 262.2 236.68 262.2 223.99 C262.2 211.29 271.83 201 283.7 201 Z" fill="#FFE4BA" />
+    <path id="Eye_R_1_lash_rim" d="M283.13 198.1 C294.8 198.1 304.26 208.36 304.26 221.02 C304.26 233.68 294.8 243.94 283.13 243.94 C271.46 243.94 262 233.68 262 221.02 C262 208.36 271.46 198.1 283.13 198.1 Z" fill="#E79148" />
+    <path id="Eye_R_2_ink" d="M283.5 200.06 C294.7 200.06 303.79 209.87 303.79 221.96 C303.79 234.06 294.7 243.87 283.5 243.87 C272.29 243.87 263.21 234.06 263.21 221.96 C263.21 209.87 272.29 200.06 283.5 200.06 Z" fill="#08070B" />
+    <path id="Eye_R_3_globe" d="M283.9 202.42 C293.92 202.42 302.03 211.29 302.03 222.23 C302.03 233.18 293.92 242.05 283.9 242.05 C273.89 242.05 265.77 233.18 265.77 222.23 C265.77 211.29 273.89 202.42 283.9 202.42 Z" fill="url(#grad_Eye_R_3)" />
+    <path id="Eye_R_4_reflected_sky" d="M282.15 227.63 C288.83 227.63 294.24 230.23 294.24 233.43 C294.24 236.63 288.83 239.23 282.15 239.23 C275.48 239.23 270.06 236.63 270.06 233.43 C270.06 230.23 275.48 227.63 282.15 227.63 Z" fill="url(#grad_Eye_R_4)" />
+    <path id="Eye_R_5_soft_light" d="M276.96 205.56 C282.23 205.56 286.51 209.9 286.51 215.26 C286.51 220.61 282.23 224.95 276.96 224.95 C271.69 224.95 267.41 220.61 267.41 215.26 C267.41 209.9 271.69 205.56 276.96 205.56 Z" fill="url(#grad_Eye_R_5)" />
+    <path id="Eye_R_6_specular" d="M274.11 207.23 C276.79 207.23 278.96 209.18 278.96 211.58 C278.96 213.98 276.79 215.93 274.11 215.93 C271.43 215.93 269.25 213.98 269.25 211.58 C269.25 209.18 271.43 207.23 274.11 207.23 Z" fill="url(#grad_Eye_R_6)" opacity="0.83" />
+  </g>
+  <g id="Brow_R" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(323.3 223.39) rotate(-1) scale(0.97 0.99) translate(-283.5 -221.96) translate(283.5 186.24) rotate(-1) scale(1.0 1.0) translate(-283.5 -188.94)">
+    <title>Brow R</title>
+    <path id="Brow_R_0_walnut" d="M247.91 196.01 C248.59 193.32 249.93 192.64 253.3 191.97 C280.26 181.19 296.44 175.12 306.55 187.25 C308.57 189.27 307.22 190.62 303.85 189.27 C289.03 185.23 274.87 194.67 256 200.73 C252.63 202.08 247.91 199.38 247.91 196.01 Z" fill="url(#grad_Brow_R_0)" />
+  </g>
+  <g id="Nose" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(265.94 247.26) rotate(-3) scale(1.0 1.0) translate(-218.93 -248.59)">
+    <title>Nose</title>
+    <path id="Nose_0_warmth" d="M218.93 236.45 C215.56 245.22 213.54 249.93 212.19 255.33 C210.84 259.37 219.6 261.39 224.32 260.04 C227.02 259.37 228.37 256 227.02 255.33 L220.28 236.45 L218.93 236.45 Z" fill="url(#grad_Nose_0)" />
+    <path id="Nose_1_lit_facet" d="M218.93 235.11 C221.63 243.19 225.67 249.93 227.69 255.33 C224.32 256.67 218.93 256 214.21 253.98 L218.93 235.11 Z" fill="url(#grad_Nose_1)" />
+    <path id="Nose_2_edge" d="M218.93 235.78 L220.28 241.17 L216.91 253.98 L215.56 253.98 L218.93 235.78 Z" fill="#FFF4D0" />
+    <path id="Nose_3_bounce" d="M212.86 258.7 C214.89 262.74 222.3 264.09 225 260.04 C221.63 261.39 216.23 261.39 212.86 258.7 Z" fill="#FFD4AA" />
+  </g>
+  <g id="Smile" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(269.07 280.03) rotate(0) scale(0.8 0.48) translate(-231.06 -266.78)">
+    <title>Smile</title>
+    <path id="Smile_0_lower_lip" d="M214.89 266.11 C225 281.61 245.22 274.87 248.59 260.04 C241.85 268.13 222.3 271.5 214.89 266.11 Z" fill="#FFD6A9" />
+    <path id="Smile_1_smile" d="M215.56 264.76 C225 270.15 239.15 266.11 246.56 259.37 C249.26 257.35 249.93 259.37 247.91 262.74 C241.17 270.15 227.02 274.87 216.23 268.81 C213.54 266.78 212.86 264.09 215.56 264.76 Z" fill="url(#grad_Smile_1)" />
+    <path id="Smile_2_glow" d="M222.97 273.52 C229.71 274.87 238.48 271.5 243.19 267.46 C237.8 274.2 229.04 276.89 222.97 273.52 Z" fill="#FFE3BF" />
+  </g>
+  <g id="Display_reflection_L" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(204.36 239.05) rotate(-3) scale(1.14 1.08) translate(-174.11 -236.45) translate(172.76 238.47) rotate(0) scale(1.0 0.97) translate(-174.11 -236.45)">
+    <title>Display reflection L</title>
+    <path id="Display_reflection_L_0_window" d="M164.67 245.22 C168.72 243.19 177.48 243.19 181.52 245.22 L180.85 247.91 C176.13 246.56 170.74 246.56 166.02 248.59 L164.67 245.22 Z" fill="url(#grad_Display_reflection_L_0)" opacity="0.28" />
+  </g>
+  <g id="AirPods_Pro_L" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75)">
+    <title>AirPods Pro L</title>
+    <path id="AirPods_Pro_L_0_occlusion" d="M132.87 230.74 C138.22 230.04 143.17 234.14 143.92 239.9 C144.68 245.67 140.96 250.91 135.62 251.62 C130.27 252.32 125.32 248.22 124.56 242.45 C123.8 236.69 127.52 231.45 132.87 230.74 Z" fill="#753713" opacity="0.33" />
+    <path id="AirPods_Pro_L_1_shell_edge" d="M128.93 229.33 C135.13 226.58 138.78 232.86 138.06 241.64 C137.7 246.03 136.37 246.69 137.73 249.89 L142.73 259.37 C144.8 264.4 137.28 267.81 134.35 263.37 L124.2 246.85 C120.37 239.14 121.8 232.2 128.93 229.33 Z" fill="#875D3D" />
+    <path id="AirPods_Pro_L_2_ceramic" d="M129.12 230.75 C133.48 228.25 137.92 233.46 136.67 241.82 C135.85 246.28 134.53 246.93 136.94 250.96 L141.35 259.55 C143.23 263.16 137.49 265.85 135.61 262.24 L125.46 245.71 C122.22 238.9 123.37 233.44 129.12 230.75 Z" fill="url(#grad_AirPods_Pro_L_2)" />
+    <path id="AirPods_Pro_L_3_dome" d="M130.96 230.51 C139.51 231.31 138.28 246.92 132.75 247.65 C129.52 248.08 126.25 244.64 124.98 238.54 C124.02 234.8 126.81 231.06 130.96 230.51 Z" fill="url(#grad_AirPods_Pro_L_3)" />
+    <path id="AirPods_Pro_L_4_stem" d="M125.08 242.87 C127.36 245.95 130.07 245.11 133.76 244.62 L141.41 260.02 C142.59 261.8 137.3 264.43 135.54 261.76 L125.08 242.87 Z" fill="url(#grad_AirPods_Pro_L_4)" />
+    <path id="AirPods_Pro_L_5_vent" d="M125.65 236.52 C125.34 234.15 127.46 232.42 129.77 232.12 C131.61 231.87 132.32 233.71 131.06 234.84 L128.21 238.11 C126.95 239.24 125.9 238.42 125.65 236.52 Z" fill="#132031" />
+    <path id="AirPods_Pro_L_6_mesh" d="M126.05 235.98 C127.12 233.43 128.91 232.71 130.35 233 L127.9 235.74 L126.05 235.98 Z" fill="#445469" />
+    <path id="AirPods_Pro_L_7_sensor" d="M134.48 239.46 C135.12 239.37 135.74 240.05 135.86 240.97 C135.98 241.88 135.56 242.7 134.92 242.78 C134.29 242.86 133.67 242.19 133.55 241.27 C133.43 240.35 133.85 239.54 134.48 239.46 Z" fill="#27374C" />
+    <path id="AirPods_Pro_L_8_contact" d="M134.9 260.4 C137.33 261.05 139.44 259.32 140.64 257.71 L141.35 259.55 C140.22 261.63 138.04 262.88 136.07 262.18 L134.9 260.4 Z" fill="#8391A3" />
+    <path id="AirPods_Pro_L_9_rim" d="M124.12 239.13 C123.71 232.43 127.21 230.52 131.95 230.86 C127.21 230.52 125.19 236.58 124.12 239.13 Z" fill="#FFFFFF" />
+  </g>
+  <g id="Display_reflection_R" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75) translate(323.3 223.39) rotate(-1) scale(0.97 0.99) translate(-283.5 -221.96) translate(282.15 223.98) rotate(0) scale(1.0 0.97) translate(-283.5 -221.96)">
+    <title>Display reflection R</title>
+    <path id="Display_reflection_R_0_window" d="M274.06 230.72 C278.11 228.7 286.87 228.7 290.91 230.72 L290.24 233.42 C285.52 232.07 280.13 232.07 275.41 234.09 L274.06 230.72 Z" fill="url(#grad_Display_reflection_R_0)" opacity="0.28" />
+  </g>
+  <g id="AirPods_Pro_R" transform="translate(256.0 177.14) rotate(7.1) scale(1.0 1.0) translate(-256.0 -171.75)">
+    <title>AirPods Pro R</title>
+    <path id="AirPods_Pro_R_0_occlusion" d="M390.2 196.86 C384.86 197.57 381.14 202.81 381.9 208.58 C382.66 214.34 387.61 218.44 392.95 217.74 C398.3 217.03 402.02 211.79 401.26 206.03 C400.5 200.26 395.55 196.16 390.2 196.86 Z" fill="#753713" opacity="0.33" />
+    <path id="AirPods_Pro_R_1_shell_edge" d="M393.64 194.48 C386.94 193.43 385.05 200.44 388.02 208.73 C389.5 212.88 390.95 213.18 390.46 216.62 L388.08 227.07 C387.39 232.47 395.54 233.81 397.22 228.76 L402.75 210.17 C404.45 201.74 401.27 195.41 393.64 194.48 Z" fill="#875D3D" />
+    <path id="AirPods_Pro_R_2_ceramic" d="M393.83 195.9 C388.97 194.61 386.03 200.79 389.4 208.55 C391.34 212.64 392.79 212.93 391.51 217.45 L389.47 226.89 C388.58 230.86 394.83 231.97 395.71 227.99 L401.24 209.41 C402.61 201.99 400.07 197.01 393.83 195.9 Z" fill="url(#grad_AirPods_Pro_R_2)" />
+    <path id="AirPods_Pro_R_3_dome" d="M391.99 196.15 C383.94 199.14 389.16 213.89 394.7 213.16 C397.92 212.74 400.19 208.58 399.84 202.35 C399.8 198.5 396.14 195.6 391.99 196.15 Z" fill="url(#grad_AirPods_Pro_R_3)" />
+    <path id="AirPods_Pro_R_4_stem" d="M400.86 206.56 C399.46 210.12 396.63 210.01 392.94 210.5 L389.53 227.36 C388.86 229.38 394.64 230.55 395.65 227.52 L400.86 206.56 Z" fill="url(#grad_AirPods_Pro_R_4)" />
+    <path id="AirPods_Pro_R_5_vent" d="M398.67 200.57 C398.36 198.2 395.86 197.08 393.56 197.39 C391.71 197.63 391.5 199.59 393.01 200.35 L396.61 202.78 C398.12 203.54 398.92 202.47 398.67 200.57 Z" fill="#132031" />
+    <path id="AirPods_Pro_R_6_mesh" d="M398.14 200.16 C396.45 197.97 394.54 197.74 393.22 198.4 L396.3 200.4 L398.14 200.16 Z" fill="#445469" />
+    <path id="AirPods_Pro_R_7_sensor" d="M390.9 205.7 C390.26 205.78 389.84 206.6 389.97 207.51 C390.09 208.43 390.7 209.11 391.34 209.02 C391.97 208.94 392.39 208.13 392.27 207.21 C392.15 206.29 391.54 205.62 390.9 205.7 Z" fill="#27374C" />
+    <path id="AirPods_Pro_R_8_contact" d="M395.92 226.04 C393.74 227.29 391.25 226.17 389.68 224.93 L389.47 226.89 C391.1 228.6 393.53 229.25 395.25 228.05 L395.92 226.04 Z" fill="#8391A3" />
+    <path id="AirPods_Pro_R_9_rim" d="M400.82 202.7 C399.49 196.12 395.61 195.19 391.13 196.74 C395.61 195.19 399.13 200.51 400.82 202.7 Z" fill="#FFFFFF" />
+  </g>
+  <g id="MacBook_base" transform="translate(258.02 349.69) rotate(0) scale(1.0 1.0) translate(-258.02 -340.92)">
+    <title>MacBook base</title>
+    <path id="MacBook_base_0_edge" d="M90.87 464.94 L421.13 464.94 L421.13 472.35 C421.13 478.42 415.74 481.12 408.32 481.12 L103.68 481.12 C96.26 481.12 90.87 478.42 90.87 472.35 L90.87 464.94 Z" fill="#363B45" />
+    <path id="MacBook_base_1_cut_aluminium" d="M92.22 466.29 L419.78 466.29 L419.78 473.03 C419.78 476.4 415.74 479.09 408.32 479.09 L103.68 479.09 C96.26 479.09 92.22 476.4 92.22 473.03 L92.22 466.29 Z" fill="url(#grad_MacBook_base_1)" />
+    <path id="MacBook_base_2_exhaust" d="M109.74 465.61 L402.26 465.61 L400.91 473.7 C400.24 475.05 398.21 475.72 396.87 475.72 L115.13 475.72 C113.79 475.72 111.76 475.05 111.09 473.7 L109.74 465.61 Z" fill="#272B32" />
+    <path id="MacBook_base_3_hinge" d="M116.48 469.66 L395.52 469.66 L394.17 474.38 L117.83 474.38 L116.48 469.66 Z" fill="url(#grad_MacBook_base_3)" />
+    <path id="MacBook_base_4_lower_polish" d="M100.98 477.07 L411.69 477.07 L394.17 478.42 L116.48 478.42 L100.98 477.07 Z" fill="#E6EAF1" opacity="0.73" />
+  </g>
+  <g id="MacBook_lid" transform="translate(258.02 349.69) rotate(0) scale(1.0 1.0) translate(-258.02 -340.92)">
+    <title>MacBook lid</title>
+    <path id="MacBook_lid_0_outline" d="M86.15 282.29 C86.15 275.24 91.91 269.48 98.96 269.48 L413.04 269.48 C420.09 269.48 425.85 275.24 425.85 282.29 L418.43 458.87 C418.43 465.92 412.67 471.68 405.63 471.68 L106.37 471.68 C99.33 471.68 93.57 465.92 93.57 458.87 L86.15 282.29 Z" fill="url(#grad_MacBook_lid_0)" />
+    <path id="MacBook_lid_1_rim" d="M87.77 282.29 C87.77 276.13 92.8 271.1 98.96 271.1 L413.04 271.1 C419.2 271.1 424.23 276.13 424.23 282.29 L416.82 458.87 C416.82 465.03 411.78 470.06 405.63 470.06 L106.37 470.06 C100.22 470.06 95.18 465.03 95.18 458.87 L87.77 282.29 Z" fill="url(#grad_MacBook_lid_1)" />
+    <path id="MacBook_lid_2_rolled_edge" d="M88.51 282.29 C88.51 276.54 93.21 271.84 98.96 271.84 L413.04 271.84 C418.79 271.84 423.49 276.54 423.49 282.29 L416.08 458.87 C416.08 464.62 411.37 469.32 405.63 469.32 L106.37 469.32 C100.63 469.32 95.92 464.62 95.92 458.87 L88.51 282.29 Z" fill="url(#grad_MacBook_lid_2)" />
+    <path id="MacBook_lid_3_silver" d="M90.47 282.29 C90.47 277.62 94.29 273.79 98.96 273.79 L413.04 273.79 C417.71 273.79 421.53 277.62 421.53 282.29 L414.12 458.87 C414.12 463.54 410.3 467.37 405.63 467.37 L106.37 467.37 C101.7 467.37 97.88 463.54 97.88 458.87 L90.47 282.29 Z" fill="url(#grad_MacBook_lid_3)" />
+    <path id="MacBook_lid_4_softbox" d="M91.07 282.29 C91.07 277.95 94.62 274.4 98.96 274.4 L413.04 274.4 C417.38 274.4 420.93 277.95 420.93 282.29 L413.51 458.87 C413.51 463.21 409.97 466.76 405.63 466.76 L106.37 466.76 C102.03 466.76 98.49 463.21 98.49 458.87 L91.07 282.29 Z" fill="url(#grad_MacBook_lid_4)" opacity="0.12" />
+    <path id="MacBook_lid_5_top_light" d="M89.52 285.66 C87.5 274.87 94.91 271.5 103 271.5 L411.69 271.5 C420.46 271.5 423.83 276.22 423.15 287 C421.8 278.92 419.11 274.2 411.02 274.2 L102.33 274.2 C94.91 274.2 90.87 277.57 89.52 285.66 Z" fill="#FFFFFF" opacity="0.82" />
+    <path id="MacBook_lid_6_left_catch" d="M88.85 285.66 L91.54 290.37 L96.94 449.44 L94.24 419.78 L88.85 285.66 Z" fill="#F7FAFC" opacity="0.68" />
+    <path id="MacBook_lid_7_right_catch" d="M422.48 291.72 L416.41 454.16 L415.74 443.37 L419.78 308.57 L422.48 291.72 Z" fill="#F7FAFC" opacity="0.4" />
+    <path id="MacBook_lid_8_underside" d="M97.61 454.16 C98.96 462.92 101.65 466.29 108.39 466.29 L403.61 466.29 C410.35 466.29 413.04 462.92 414.39 454.16 C414.39 464.94 411.02 468.98 403.61 468.98 L108.39 468.98 C99.63 468.98 97.61 464.94 97.61 454.16 Z" fill="#5F6571" opacity="0.65" />
+    <path id="MacBook_lid_9_rim_reflection" d="M99.63 272.85 L167.03 272.18 L208.15 274.2 L131.31 274.87 L99.63 272.85 Z" fill="#FFFFFF" opacity="0.0" />
+  </g>
+  <g id="Apple_inlay" transform="translate(258.02 349.69) rotate(0) scale(1.0 1.0) translate(-258.02 -340.92)">
+    <title>Apple inlay</title>
+    <path id="Apple_inlay_0_fruit_recess" d="M256 360.13 C249.26 360.13 245.89 354.07 237.13 359.46 C227.69 365.52 231.06 381.7 238.48 390.46 C245.22 399.9 248.59 393.83 256 393.83 C264.09 393.83 266.11 399.23 272.85 392.49 C276.22 389.12 278.92 383.72 280.26 380.35 C270.83 376.98 269.48 365.52 277.57 361.48 C272.85 355.42 265.44 355.42 256 360.13 Z" fill="#686F7C" opacity="0.66" />
+    <path id="Apple_inlay_1_fruit_bevel" d="M256 362.05 C249.26 362.05 245.89 355.99 237.13 361.38 C227.69 367.45 231.06 383.62 238.48 392.38 C245.22 401.82 248.59 395.75 256 395.75 C264.09 395.75 266.11 401.15 272.85 394.41 C276.22 391.04 278.92 385.64 280.26 382.27 C270.83 378.9 269.48 367.45 277.57 363.4 C272.85 357.34 265.44 357.34 256 362.05 Z" fill="#F9FAFF" opacity="0.78" />
+    <path id="Apple_inlay_2_fruit" d="M256 361.14 C249.26 361.14 245.89 355.08 237.13 360.47 C227.69 366.54 231.06 382.71 238.48 391.47 C245.22 400.91 248.59 394.84 256 394.84 C264.09 394.84 266.11 400.24 272.85 393.5 C276.22 390.13 278.92 384.73 280.26 381.36 C270.83 377.99 269.48 366.54 277.57 362.49 C272.85 356.43 265.44 356.43 256 361.14 Z" fill="url(#grad_Apple_inlay_2)" />
+    <path id="Apple_inlay_3_leaf_recess" d="M256 356.09 C254.65 350.02 262.07 343.28 268.81 342.61 C268.81 350.7 262.07 356.09 256 356.09 Z" fill="#686F7C" opacity="0.66" />
+    <path id="Apple_inlay_4_leaf_bevel" d="M256 358.01 C254.65 351.94 262.07 345.2 268.81 344.53 C268.81 352.62 262.07 358.01 256 358.01 Z" fill="#F9FAFF" opacity="0.78" />
+    <path id="Apple_inlay_5_leaf" d="M256 357.1 C254.65 351.03 262.07 344.29 268.81 343.62 C268.81 351.71 262.07 357.1 256 357.1 Z" fill="url(#grad_Apple_inlay_5)" />
+    <path id="Apple_inlay_6_polish" d="M235.78 372.6 C233.76 364.51 239.82 356.43 249.26 361.14 C240.5 358.45 237.13 369.23 235.78 372.6 Z" fill="#FFFFFF" opacity="0.71" />
+  </g>
+</svg>

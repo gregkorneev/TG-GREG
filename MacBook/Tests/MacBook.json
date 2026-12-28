@@ -1,0 +1,46 @@
+{
+  "sha256": "9c8e3726d26f1410405eb803274a954a40dec12f9ed466d784cb508aa24127c6",
+  "frames": 180,
+  "rigid_shell": true,
+  "min_eye_or_pod_gap_px": 8,
+  "min_chin_overlap_px": 13,
+  "min_pod_in_ear": 0.9977,
+  "poster": {
+    "20": {
+      "eye_pixels": [
+        3,
+        3
+      ],
+      "inlay_pixels": 4
+    },
+    "32": {
+      "eye_pixels": [
+        8,
+        7
+      ],
+      "inlay_pixels": 10
+    },
+    "64": {
+      "eye_pixels": [
+        26,
+        26
+      ],
+      "inlay_pixels": 30
+    },
+    "100": {
+      "eye_pixels": [
+        60,
+        61
+      ],
+      "inlay_pixels": 68
+    }
+  },
+  "smile_pixels": {
+    "0": 0,
+    "66": 0,
+    "99": 264,
+    "114": 253,
+    "145": 0,
+    "179": 0
+  }
+}
