@@ -3,10 +3,9 @@ from datetime import datetime
 from hashlib import sha256
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from check import EXTRA_SOURCES, MODELS, ROOT
+from check import EXTRA_SOURCES, MODELS, POSES_DIR, ROOT, SHARED
 
 POSES = {pose: name for pose, name in MODELS if pose != "Standing"}
-SHARED = ROOT / "Standing/Source"
 SUMS = "Tests/SHA256SUMS"
 
 
@@ -23,7 +22,7 @@ def manifest(files):
 
 
 def package(version, pose="Seated"):
-    model = ROOT / pose
+    model = POSES_DIR / pose
     name = POSES[pose]
     label = pose + "-" + version
     output = ROOT / "releases" / (label + ".zip")

@@ -10,7 +10,7 @@
 | Библиотека скинов | `make library`, `node work/qa-library.cjs` и `make check` |
 | Исходники общей модели или экспортёров | Пересобрать все сцены и сравнить результаты |
 | Форма, движение или слои | Обновить затронутые AEP, PNG, WebP и отчёты. Проверить все кадры в tlottie, rlottie и After Effects |
-| Плеер или SVG | Из папки соответствующей позы выполнить `node ../work/qa.cjs` с Playwright и Chromium. Можно задать `CHROMIUM` и `QA_OUTPUT` |
+| Плеер или SVG | Из папки соответствующей позы выполнить `node ../../work/qa.cjs` с Playwright и Chromium. Можно задать `CHROMIUM` и `QA_OUTPUT` |
 | Любое завершённое изменение | `make check` из корня. После коммита и слияния выполнить `make publish` по [AGENTS.md](../AGENTS.md) |
 
 [Makefile](../Makefile) запускает проверку вики и [tools/check.py](../tools/check.py). Для неё достаточно Make, Python 3.9+ и Node.js 22. Она проверяет сохранённые отчёты, манифесты и все архивы в `releases/`, заново собирает в отдельных временных папках JSON, TGS, SVG, HTML и отчёт Bodymovin-TG. Сравнение побайтовое. Для нового рендера After Effects нужны отдельные команды ниже.
@@ -19,11 +19,11 @@
 
 Готовая страница [index.html](../index.html) открывается с диска. В неё встроены TGS, первые кадры, значки и tlottie WASM. Ссылки на AEP, SVG, PNG, JSON, WebP и ZIP ведут в соседние папки. Сервер не требуется.
 
-- Источник списка — `MODELS` в [tools/check.py](../tools/check.py). Добавляй новые пары каталога и композиции в конец списка, чтобы сохранить номера. При открытии выбран последний добавленный скин. В карточке представлены текущая анимация и ссылки на её ZIP из `releases/`, начиная с последнего выпуска. Для Shrug хранится один архив. `make check` сверяет его TGS с [текущей анимацией](../Shrug/Shrug.tgs).
+- Проекты находятся в [Poses](../Poses/). В реестре указывай имя подпапки без префикса `Poses/`. Источник списка — `MODELS` в [tools/check.py](../tools/check.py). Добавляй новые пары каталога и композиции в конец списка, чтобы сохранить номера. При открытии выбран последний добавленный скин. В карточке представлены текущая анимация и ссылки на её ZIP из `releases/`, начиная с последнего выпуска. Для Shrug хранится один архив. `make check` сверяет его TGS с [текущей анимацией](../Poses/Shrug/Shrug.tgs).
 - В `POSE_STACKS` в [tools/library.py](../tools/library.py) перечисляй только позы с несколькими костюмами. Ключ задаёт название позы, значение — имена папок из `MODELS` в порядке показа. Для «Стоя» это `("Standing", "Casual")`. Первый вариант служит обложкой, пока пользователь не выбрал другой. Подписи переключателей берутся из `h1` плееров сцен. Каждый скин может входить только в одну стопку.
 - Новые действия получают собственные карточки автоматически. Положение стопки определяется её самым новым скином. Поиск и фильтр применяются к каждому костюму отдельно. Номер, ссылки и скачиваемый TGS соответствуют выбранному образу. [Каталог файлов](catalog.md) сохраняет отдельные записи всех экспортов.
 - [Генератор](../tools/library.py) берёт заголовок, действие и описание из `h1`, `h2` и `p.sub` плеера сцены, обложку из контрольного PNG кадра 0, категории из названий слоёв и метрики из отчётов. Архивы он получает из [генератора каталога](../tools/wiki.py). Коллекция DurovLab в данные не входит.
-- Редактируй [шаблон](../library/template.html), [стили](../library/style.css) и [плеер](../library/player.js). Базовая сетка использует [стили DurovLab](../DurovLab/report/style.css). Лицензии [tlottie](../Standing/Source/LICENSE-tlottie) и [Lucide](../library/icons/LICENSE) встроены в страницу.
+- Редактируй [шаблон](../library/template.html), [стили](../library/style.css) и [плеер](../library/player.js). Базовая сетка использует [стили DurovLab](../DurovLab/report/style.css). Лицензии [tlottie](../Poses/Standing/Source/LICENSE-tlottie) и [Lucide](../library/icons/LICENSE) встроены в страницу.
 - `make library` и `make wiki` пересобирают корневой HTML и [каталог](catalog.md) вместе. Сохраняй их в том же коммите, что и изменённые экспорты. `make check-wiki` сверяет результаты без перезаписи, эта проверка входит в `make publish`.
 - Для [теста библиотеки](../work/qa-library.cjs) нужны Node.js, Playwright и Chromium. Выполни `node work/qa-library.cjs` в корне проекта. При необходимости задай `NODE_PATH`, `CHROMIUM` и `QA_OUTPUT`. Тест загружает HTML из памяти без сети, проверяет воспроизведение, поиск, фильтры, мобильную вёрстку и сравнивает скачанные TGS с оригиналами. См. [отчёт о проверке интерфейса](../design-qa.md).
 
@@ -31,26 +31,26 @@
 
 Команды выполняются от корня клона и перезаписывают результаты. Перед запуском проверь `git status -sb` и сохрани ручные изменения. Для проверки без перезаписи используй `make check`.
 
-**Стоя.** [build.py](../Standing/Source/build.py) создаёт JSON и промежуточный gzip. Финальный TGS формирует [pack.cjs](../Standing/Source/pack.cjs) через Bodymovin-TG. Плеер собирается последним, потому что в него встраивается готовый TGS.
+**Стоя.** [build.py](../Poses/Standing/Source/build.py) создаёт JSON и промежуточный gzip. Финальный TGS формирует [pack.cjs](../Poses/Standing/Source/pack.cjs) через Bodymovin-TG. Плеер собирается последним, потому что в него встраивается готовый TGS.
 
 ~~~sh
-python3 -B Standing/Source/build.py
-node Standing/Source/pack.cjs
-python3 -B Standing/Source/illustrator.py
-python3 -B Standing/Source/player.py
+python3 -B Poses/Standing/Source/build.py
+node Poses/Standing/Source/pack.cjs
+python3 -B Poses/Standing/Source/illustrator.py
+python3 -B Poses/Standing/Source/player.py
 ~~~
 
-**Остальные сцены.** Экспортёры [MacBook](../MacBook/Source/export.py), [Shrug](../Shrug/Source/export.py), [Heart](../Heart/Source/export.py), [Casual](../Casual/Source/export.py), [Tablet](../Tablet/Source/export.py), [Like](../Like/Source/export.py), [Seated](../Seated/Source/export.py) и [Holiday](../Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Standing/Source`. Отдельный архив содержит их копию в `Source/Base`. Для MacBook туда же включён [reader.py](../Tablet/Source/reader.py) из Tablet. Дополнительные модули для архива и временной пересборки перечислены в `EXTRA_SOURCES` в [tools/check.py](../tools/check.py).
+**Остальные сцены.** Экспортёры [MacBook](../Poses/MacBook/Source/export.py), [Shrug](../Poses/Shrug/Source/export.py), [Heart](../Poses/Heart/Source/export.py), [Casual](../Poses/Casual/Source/export.py), [Tablet](../Poses/Tablet/Source/export.py), [Like](../Poses/Like/Source/export.py), [Seated](../Poses/Seated/Source/export.py) и [Holiday](../Poses/Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Poses/Standing/Source`. Отдельный архив содержит их копию в `Source/Base`. Для MacBook туда же включён [reader.py](../Poses/Tablet/Source/reader.py) из Tablet. Дополнительные модули для архива и временной пересборки перечислены в `EXTRA_SOURCES` в [tools/check.py](../tools/check.py).
 
 ~~~sh
-python3 -B Seated/Source/export.py
-python3 -B Holiday/Source/export.py
-python3 -B Like/Source/export.py
-python3 -B Tablet/Source/export.py
-python3 -B Casual/Source/export.py
-python3 -B Heart/Source/export.py
-python3 -B Shrug/Source/export.py
-python3 -B MacBook/Source/export.py
+python3 -B Poses/Seated/Source/export.py
+python3 -B Poses/Holiday/Source/export.py
+python3 -B Poses/Like/Source/export.py
+python3 -B Poses/Tablet/Source/export.py
+python3 -B Poses/Casual/Source/export.py
+python3 -B Poses/Heart/Source/export.py
+python3 -B Poses/Shrug/Source/export.py
+python3 -B Poses/MacBook/Source/export.py
 ~~~
 
 ## Полная проверка движения
@@ -63,46 +63,46 @@ python3 -B MacBook/Source/export.py
 export PYTHONPATH="$PWD/DurovLab/tools${PYTHONPATH:+:$PYTHONPATH}"
 
 # Standing
-python3 -B Standing/Source/adobe.py
-python3 -B Standing/Source/preview.py
-python3 -B Standing/Source/after_effects_check.py
+python3 -B Poses/Standing/Source/adobe.py
+python3 -B Poses/Standing/Source/preview.py
+python3 -B Poses/Standing/Source/after_effects_check.py
 
 # Seated
-python3 -B Seated/Source/export.py --adobe --render --compare
+python3 -B Poses/Seated/Source/export.py --adobe --render --compare
 
 # Like
-python3 -B Like/Source/export.py --adobe --render --compare
+python3 -B Poses/Like/Source/export.py --adobe --render --compare
 
 # MacBook
-python3 -B MacBook/Source/export.py --adobe --render --compare
+python3 -B Poses/MacBook/Source/export.py --adobe --render --compare
 
 # Shrug
-python3 -B Shrug/Source/export.py --adobe --render --compare
+python3 -B Poses/Shrug/Source/export.py --adobe --render --compare
 
 # Heart
-python3 -B Heart/Source/export.py --adobe --render --compare
+python3 -B Poses/Heart/Source/export.py --adobe --render --compare
 
 # Casual
-python3 -B Casual/Source/export.py --adobe --render --compare
+python3 -B Poses/Casual/Source/export.py --adobe --render --compare
 
 # Tablet
-python3 -B Tablet/Source/export.py --adobe --render --compare
+python3 -B Poses/Tablet/Source/export.py --adobe --render --compare
 
 # Holiday
-python3 -B Holiday/Source/export.py --adobe --render --compare
+python3 -B Poses/Holiday/Source/export.py --adobe --render --compare
 ~~~
 
-Порог размера в проекте составляет 65 536 байт. [Проверка анимации](../Standing/Source/preview.py) контролирует отсутствие пустых кадров, поля и плавность стыка. [Сверка с AE](../Standing/Source/after_effects_check.py) сохраняет результаты по каждому кадру. Для каждого кадра `make check` требует совпадение силуэтов (IoU) от 0,99 и среднюю абсолютную ошибку RGB меньше 1 на шкале 0–255.
+Порог размера в проекте составляет 65 536 байт. [Проверка анимации](../Poses/Standing/Source/preview.py) контролирует отсутствие пустых кадров, поля и плавность стыка. [Сверка с AE](../Poses/Standing/Source/after_effects_check.py) сохраняет результаты по каждому кадру. Для каждого кадра `make check` требует совпадение силуэтов (IoU) от 0,99 и среднюю абсолютную ошибку RGB меньше 1 на шкале 0–255.
 
-Для MacBook опция `--render` запускает [framing.py](../MacBook/Source/framing.py). В [отчёте](../MacBook/Tests/MacBook.json) проверяй зазор от кромки экрана до глаз и наушников, видимость улыбки и неподвижность корпуса.
+Для MacBook опция `--render` запускает [framing.py](../Poses/MacBook/Source/framing.py). В [отчёте](../Poses/MacBook/Tests/MacBook.json) проверяй зазор от кромки экрана до глаз и наушников, видимость улыбки и неподвижность корпуса.
 
-Для Shrug при `--render` выполняется [clearance.py](../Shrug/Source/clearance.py). [Отчёт по рукам](../Shrug/Tests/Shrug.json) включает проверку зазора в четыре пикселя между кистями и лицом на всех кадрах. Для проверки силуэтов слои рендерятся раздельно с сохранением иерархии. В Shrug v2 проверяются также перекрытие рукава на сгибе, смещение кисти к корпусу и шаг между соседними кадрами, включая стык 179 → 0. Половину пути по высоте плечо должно проходить раньше кисти как минимум на три кадра в обе стороны.
+Для Shrug при `--render` выполняется [clearance.py](../Poses/Shrug/Source/clearance.py). [Отчёт по рукам](../Poses/Shrug/Tests/Shrug.json) включает проверку зазора в четыре пикселя между кистями и лицом на всех кадрах. Для проверки силуэтов слои рендерятся раздельно с сохранением иерархии. В Shrug v2 проверяются также перекрытие рукава на сгибе, смещение кисти к корпусу и шаг между соседними кадрами, включая стык 179 → 0. Половину пути по высоте плечо должно проходить раньше кисти как минимум на три кадра в обе стороны.
 
-Для Heart при `--render` дополнительно запускается [contact.py](../Heart/Source/contact.py). Он проверяет готовый TGS по слоям и измеряет видимость сердца в четырёх размерах. При правках руки или платка сверь [отчёт](../Heart/Tests/Heart.json) и [контрольные кадры](../Heart/Tests/). Для отдельного запуска используй `python3 -B Heart/Source/contact.py` в том же окружении.
+Для Heart при `--render` дополнительно запускается [contact.py](../Poses/Heart/Source/contact.py). Он проверяет готовый TGS по слоям и измеряет видимость сердца в четырёх размерах. При правках руки или платка сверь [отчёт](../Poses/Heart/Tests/Heart.json) и [контрольные кадры](../Poses/Heart/Tests/). Для отдельного запуска используй `python3 -B Poses/Heart/Source/contact.py` в том же окружении.
 
 ## Перед выпуском
 
 1. Сравни результаты с референсом и предыдущей версией. Если отчёт устарел, пересоздай его. Проверь, что обязательные файлы перечислены в `Tests/SHA256SUMS` каждой изменённой позы. После проверки обнови суммы только для намеренных изменений, включая изменённые исходники.
 2. Для ZIP версий MacBook, Shrug, Heart, Casual, Seated, Like, Tablet и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
-3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Standing/Tests/), [отчёты MacBook](../MacBook/Tests/), [отчёты Shrug](../Shrug/Tests/), [отчёты Heart](../Heart/Tests/), [отчёты Casual](../Casual/Tests/), [отчёты Like](../Like/Tests/), [отчёты Seated](../Seated/Tests/), [отчёты Tablet](../Tablet/Tests/) и [отчёты Holiday](../Holiday/Tests/) до исправления.
+3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Poses/Standing/Tests/), [отчёты MacBook](../Poses/MacBook/Tests/), [отчёты Shrug](../Poses/Shrug/Tests/), [отчёты Heart](../Poses/Heart/Tests/), [отчёты Casual](../Poses/Casual/Tests/), [отчёты Like](../Poses/Like/Tests/), [отчёты Seated](../Poses/Seated/Tests/), [отчёты Tablet](../Poses/Tablet/Tests/) и [отчёты Holiday](../Poses/Holiday/Tests/) до исправления.
 4. Проверь `git diff --cached --check` и список файлов. Порядок слияния и отправки описан в [AGENTS.md](../AGENTS.md). `make publish` отправляет коммиты в GitHub. Публикация в Telegram в эту команду не входит.

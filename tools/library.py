@@ -6,7 +6,7 @@ from html import unescape
 from pathlib import Path
 import re
 
-from check import ROOT
+from check import POSES_DIR, ROOT, SHARED
 
 SOURCE = ROOT / "library"
 OUTPUT = ROOT / "index.html"
@@ -61,7 +61,7 @@ def categories(layers):
 
 
 def entry(number, pose, item):
-    folder = ROOT / pose
+    folder = POSES_DIR / pose
     files = item["files"]
     name = item["name"]
     archives = sorted(item["archives"], key=lambda path: int(Path(path).stem.rsplit("-v", 1)[1]),
@@ -98,23 +98,23 @@ def entry(number, pose, item):
 
 def render(models):
     skins = [entry(i, pose, data) for i, (pose, data) in enumerate(models.items(), 1)]
-    core = ROOT / "Standing/Source"
     icons = SOURCE / "icons"
     skins.reverse()
     bundle = {
         "skins": skins,
         "poses": group_poses(skins),
-        "wasm": encoded((core / "tlottie.nosimd.wasm").read_bytes()),
+        "wasm": encoded((SHARED / "tlottie.nosimd.wasm").read_bytes()),
     }
     # All preview assets are local even when Safari disallows fetch on file://.
     template = (SOURCE / "template.html").read_text(encoding="utf-8")
     values = {
+        "tlottie_license": (SHARED / "LICENSE-tlottie").relative_to(ROOT).as_posix(),
         "base": (ROOT / "DurovLab/report/style.css").read_text(encoding="utf-8"),
         "css": (SOURCE / "style.css").read_text(encoding="utf-8"),
         "js": (SOURCE / "player.js").read_text(encoding="utf-8"),
         "catalog": json.dumps(bundle, ensure_ascii=False, indent=1).replace("<", "\\u003c"),
         "licenses": "\n".join(p.read_text(encoding="utf-8") for p in
-                              (core / "LICENSE-tlottie", icons / "LICENSE")),
+                              (SHARED / "LICENSE-tlottie", icons / "LICENSE")),
     }
     for icon in sorted(icons.glob("*.svg")):
         values[icon.stem] = "data:image/svg+xml;base64," + encoded(icon.read_bytes())

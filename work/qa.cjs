@@ -2,7 +2,7 @@ const {chromium}=require("playwright"), {pathToFileURL}=require('url'), path=req
 const pose=path.basename(process.cwd())
 const name=({Standing:'Navy',Seated:'Laptop',Holiday:'Santa',Like:'ThumbsUp',Tablet:'iPadAir',Casual:'Burgundy',Heart:'Heart',Shrug:'Shrug',MacBook:'MacBookProSilver'})[pose.split('-')[0]]
 assert.ok(name,'Run from the pose directory or its unpacked release')
-const output=process.env.QA_OUTPUT || path.resolve('../work')
+const output=process.env.QA_OUTPUT || __dirname
 fs.mkdirSync(output,{recursive:true})
 async function run(){
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM})
