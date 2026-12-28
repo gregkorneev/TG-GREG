@@ -15,12 +15,16 @@ SHARED = POSES_DIR / "Standing/Source"
 MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
           ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
-          ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"))
+          ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
+          ("LaughPolo", "LaughPolo"))
 
 # These pose-specific helpers are included alongside Standing in standalone builds.
+LAUGH_SOURCES = (POSES_DIR / "Casual/Source/knit.py", POSES_DIR / "Tablet/Source/reader.py")
 EXTRA_SOURCES = {
     "MacBook": (POSES_DIR / "Tablet/Source/reader.py",),
-    "Laugh": (POSES_DIR / "Casual/Source/knit.py", POSES_DIR / "Tablet/Source/reader.py"),
+    "Laugh": LAUGH_SOURCES,
+    "LaughPolo": (*LAUGH_SOURCES, *(POSES_DIR / "Laugh/Source" / name
+                                    for name in ("sweater.py", "joy.py", "check_laugh.py"))),
     "Tree": (POSES_DIR / "Heart/Source/motion.py",
              *(POSES_DIR / "Holiday/Source" / name
                for name in ("winter.py", "cap.py", "popper.py", "confetti.py"))),
@@ -142,6 +146,42 @@ def verify_laugh_rig(movie, report, digest):
         if (min(row["wrist_min_px"], row["eye_min_px"]) < 1
                 or row["breath_eye_px"] < 1000 or row["poster_lid_32px"] < 2):
             raise ValueError(f"Check the Laugh cuff and eyelid on side {side}")
+
+
+def verify_laugh_polo(movie, report, digest):
+    # The polo has fewer layers. Compare by name and parent, not numeric IDs.
+    original = json.loads((POSES_DIR / "Laugh/Design/Laugh.json").read_bytes())
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the LaughPolo coverage report with --render")
+    if (report["neck_min_px"] < 1 or report["hand_face_max_px"] or
+            report["collar_min_px"] < 500 or report["visible_buttons_min_px"] < 40):
+        raise ValueError("Check the collar, buttons and arms in LaughPolo")
+    if {"White crew neck", "Pullover", "Zipper pull"} & layers.keys():
+        raise ValueError("Unexpected sweater layer in the polo outfit")
+    verify_parents(layers, {"Polo collar": "Polo", "Polo buttons": "Polo"})
+    if sum(g["nm"] == "rim" for g in layers["Polo buttons"]["shapes"]) != 2:
+        raise ValueError("Keep only the two lower placket buttons")
+    for side in ("L", "R"):
+        arm = report["arms"][side]
+        if min(arm["elbow_min_px"], arm["wrist_min_px"]) < 1:
+            raise ValueError(f"Check the exposed arm on side {side}")
+
+    names = {layer["ind"]: layer["nm"] for layer in original["layers"]}
+    for layer in original["layers"]:
+        name = layer["nm"]
+        if name in ("Zipper pull", "White crew neck", "Polo collar"):
+            continue
+        other = layers["Polo" if name == "Pullover" else name]
+        parent = names.get(layer.get("parent"))
+        if parent == "Pullover":
+            parent = "Polo"
+        expected = layers[parent]["ind"] if parent else None
+        if other.get("parent") != expected or other["ks"] != layer["ks"]:
+            raise ValueError(f"LaughPolo motion differs from Laugh in {name}")
+        if name != "Pullover" and not name.startswith(("Shoulder ", "Forearm ", "Hand ")):
+            if other.get("shapes") != layer.get("shapes"):
+                raise ValueError(f"LaughPolo portrait differs from Laugh in {name}")
 
 
 def verify_tree_rig(movie, report, digest):
@@ -371,6 +411,8 @@ def verify_model(folder, name):
         verify_seated_rig(movie)
     elif folder.name == "Holiday":
         verify_holiday_rig(movie)
+    elif folder.name == "LaughPolo":
+        verify_laugh_polo(movie, json.loads(read("Tests/LaughPolo.json")), playback["sha256"])
     elif folder.name == "Laugh":
         verify_laugh_rig(movie, json.loads(read("Tests/Laugh.json")), playback["sha256"])
     elif folder.name == "Tree":

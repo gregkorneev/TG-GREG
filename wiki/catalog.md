@@ -225,3 +225,23 @@ SHA-256 TGS `1ac5e1a568da2d911f120072244109415d1c63123739396d21914da682461623`
 SHA-256 TGS `d726a96af104da58014c9887b989e17c196ba5d245311fa6ea8ed5ed24328640`
 
 [Воспроизведение](../Poses/Laugh/Tests/playback.json) · [After Effects](../Poses/Laugh/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Laugh/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Laugh/Tests/SHA256SUMS) · [Прищур, улыбка и руки](../Poses/Laugh/Tests/Laugh.json)
+
+## LaughPolo
+
+**[Poses/LaughPolo/LaughPolo.tgs](../Poses/LaughPolo/LaughPolo.tgs)** · 18532 Б
+
+[After Effects](../Poses/LaughPolo/LaughPolo.aep) · [SVG](../Poses/LaughPolo/Design/LaughPolo.svg) · [JSON](../Poses/LaughPolo/Design/LaughPolo.json) · [PNG](../Poses/LaughPolo/Design/LaughPolo.png) · [WebP](../Poses/LaughPolo/Preview/LaughPolo.webp) · [Плеер](../Poses/LaughPolo/index.html) · [LaughPolo-v1.zip](../releases/LaughPolo-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 28 |
+| Контуров | 165 |
+| Минимальное поле | 20 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,88800% |
+| Максимальная средняя ошибка RGB | 0,64006 из 255 |
+
+SHA-256 TGS `53660fa8998cdc025d0e956a0ec712778ed4dbe0fc7c773aad00cbc3df84663b`
+
+[Воспроизведение](../Poses/LaughPolo/Tests/playback.json) · [After Effects](../Poses/LaughPolo/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/LaughPolo/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/LaughPolo/Tests/SHA256SUMS) · [Воротник, пуговицы и руки](../Poses/LaughPolo/Tests/LaughPolo.json)

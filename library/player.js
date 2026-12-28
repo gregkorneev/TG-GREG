@@ -297,7 +297,8 @@ function filterCatalog() {
     row.tile.hidden = !found.length
     if (!found.length) continue
     // Search opens the matching outfit without disturbing the player or quick strip.
-    displayCard(row, row.tile, found.includes(row.selected) ? row.selected : found[0])
+    const exact = found.find(skin => normal(skin.name) === words.join(' '))
+    displayCard(row, row.tile, exact || (found.includes(row.selected) ? row.selected : found[0]))
     matches += found.length
     count++
   }

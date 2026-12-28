@@ -1,0 +1,20 @@
+[
+  {
+    "name": "LaughPolo",
+    "bytes": 18532,
+    "sha256": "53660fa8998cdc025d0e956a0ec712778ed4dbe0fc7c773aad00cbc3df84663b",
+    "frames": 180,
+    "rate": 60,
+    "layers": 28,
+    "paths": 165,
+    "animated_paths": 7,
+    "gradients": 69,
+    "minimum_margin": 20,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.5701418611738417,
+    "largest_cross_difference": 0.5846242904663086,
+    "seam": 0.48152923583984375,
+    "p95_delta": 4.586910438537598
+  }
+]

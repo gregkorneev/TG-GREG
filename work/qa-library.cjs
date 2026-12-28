@@ -37,8 +37,10 @@ async function check() {
     const poseOf = id => data.poses.find(pose => pose.variants.includes(id))
     assert.deepEqual(data.poses.flatMap(pose => pose.variants).sort(),data.skins.map(skin => skin.id).sort())
     assert.ok(poseOf('Standing').variants.includes('Casual'))
-    assert.deepEqual(poseOf('Laugh').variants, ['Laugh'])
-    assert.ok(data.skins.find(skin => skin.id === 'Laugh').categories.includes('Крупный план'))
+    assert.deepEqual(poseOf('Laugh').variants, ['LaughPolo', 'Laugh'])
+    for (const id of poseOf('Laugh').variants) {
+      assert.ok(data.skins.find(skin => skin.id === id).categories.includes('Крупный план'))
+    }
     assert.equal(await at('#picks [data-pose="Standing"] .stack').innerText(),
       String(poseOf('Standing').variants.length))
     assert.equal(await at('#tiles button').count(), total)
@@ -154,6 +156,14 @@ async function check() {
     assert.equal(await tile.getAttribute('data-skin'),'Casual')
     await search.fill('')
     assert.equal(await tile.getAttribute('data-skin'),'Standing')
+    await at('#picks [data-pose="LaughPolo"]').click()
+    await ready()
+    await frame(106)
+    for (const id of ['LaughPolo', 'Laugh', 'LaughPolo']) {
+      await wear(id)
+      await assertFrame(106)
+      assert.equal(await at('#download').getAttribute('download'),id + '.tgs')
+    }
     await at('#tiles button').last().click()
     await ready()
     assert.equal(await at('#title').innerText(),data.poses.at(-1).title)
