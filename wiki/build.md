@@ -26,7 +26,7 @@
 - [Генератор](../tools/library.py) берёт заголовок, действие и описание из `h1`, `h2` и `p.sub` плеера сцены, обложку из контрольного PNG кадра 0, категории из названий слоёв и метрики из отчётов. Архивы он получает из [генератора каталога](../tools/wiki.py). Коллекция DurovLab в данные не входит.
 - Редактируй [шаблон](../library/template.html), [стили](../library/style.css) и [плеер](../library/player.js). Базовая сетка использует [стили DurovLab](../DurovLab/report/style.css). Лицензии [tlottie](../Poses/Standing/Source/LICENSE-tlottie) и [Lucide](../library/icons/LICENSE) встроены в страницу.
 - `make library` и `make wiki` пересобирают корневой HTML и [каталог](catalog.md) вместе. Сохраняй их в том же коммите, что и изменённые экспорты. `make check-wiki` сверяет результаты без перезаписи, эта проверка входит в `make publish`.
-- Для [теста библиотеки](../work/qa-library.cjs) нужны Node.js, Playwright и Chromium. Выполни `node work/qa-library.cjs` в корне проекта. При необходимости задай `NODE_PATH`, `CHROMIUM` и `QA_OUTPUT`. Тест загружает HTML из памяти без сети, проверяет воспроизведение, поиск, фильтры, мобильную вёрстку и сравнивает скачанные TGS с оригиналами. См. [отчёт о проверке интерфейса](../design-qa.md).
+- Для [теста библиотеки](../work/qa-library.cjs) нужны Node.js, Playwright и Chromium. Выполни `node work/qa-library.cjs` в корне проекта. При необходимости задай `NODE_PATH`, `CHROMIUM` и `QA_OUTPUT`. Тест загружает HTML из памяти без сети, проверяет воспроизведение, поиск, фильтры, мобильную вёрстку и сравнивает скачанные TGS с оригиналами. См. [отчёт о проверке интерфейса](design-qa.md).
 
 ## Готовые анимации
 
@@ -67,9 +67,11 @@ python3 -B Poses/ShrugPolo/Source/export.py
 python3 -B Poses/MacBook/Source/export.py
 ~~~
 
-### Совместная сцена «Украшаем ёлку»
+### Сердце руками
 
 [Экспортёр HeartHands](../Poses/HeartHands/Source/export.py) использует `reader.py` из Tablet и `motion.py` из Heart. Выполни `python3 -B Poses/HeartHands/Source/export.py` для векторов. Добавь `--adobe --render --compare` в окружении из следующего раздела для полной проверки. [Проверка жеста](../Poses/HeartHands/Source/check_gesture.py) сверяет полный рост в кадрах 0 и 179 и поясной план в кадрах 74 и 107. Она измеряет подъём кистей при фиксированном масштабе, перекрытие у плеч, рукавов и запястий, зазор до лица, касание пальцев сверху и снизу, два пика пульса и видимость сердца от 32 до 512 пикселей. [Отчёт](../Poses/HeartHands/Tests/HeartHands.json) привязан к SHA-256 TGS.
+
+### Совместная сцена «Украшаем ёлку»
 
 [Экспортёр Together](../Poses/Together/Source/export.py) использует слои из `Tree/Design/Tree.json`, `KseniaWave/Design/Ksenia-wave.json` и интерполяцию из `Heart/Source/motion.py` внутри `Poses`. При изменении этих файлов проверь также Together. В архиве выпуска все три файла находятся в `Source/Base`.
 
