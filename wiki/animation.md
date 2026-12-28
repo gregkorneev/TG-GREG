@@ -9,7 +9,8 @@
 | Задача | Исходник и точка входа | Что проверить |
 | --- | --- | --- |
 | Пропорции, кривые, градиенты, родительские слои | [rig.py](../Poses/Standing/Source/rig.py) · `pt`, `bez`, `Scene.layer`, `Scene.paint`, `Scene.movie` | Все сцены, силуэт, порядок перекрытия |
-| Лицо, волосы, взгляд и улыбка | [portrait.py](../Poses/Standing/Source/portrait.py) · `face`, `hair`, `eyes`, `features` | Профиль, поворот, моргание и подмигивание во всех сценах |
+| Ксения · Приветствие | [build.py](../Poses/KseniaWave/Source/build.py) · `wave`, `resting_arm`, `dress`, `head`, `hair`, `expression` | Поясной портрет в алом платье, раскрытая ладонь, сгиб кисти, подмигивание и искра в кадре 56. Запястья и шея свободны |
+| GREG · Лицо, волосы, взгляд и улыбка | [portrait.py](../Poses/Standing/Source/portrait.py) · `face`, `hair`, `eyes`, `features` | Профиль, поворот, моргание и подмигивание во всех сценах |
 | Палитра Navy и детали одежды | [wardrobe.json](../Poses/Standing/Source/wardrobe.json), [tailoring.py](../Poses/Standing/Source/tailoring.py) | Пиджак, лацканы, галстук, красный платок |
 | Работа за MacBook Pro Silver | [focus.py](../Poses/MacBook/Source/focus.py) · `HEAD`, `LOOK`, `BLINKS`, [sleeves.py](../Poses/MacBook/Source/sleeves.py) · `STROKES`, [silver.py](../Poses/MacBook/Source/silver.py) · `notebook` | Взгляд над кромкой, посадка AirPods Pro, остановка набора и улыбка на кадре 99. Корпус и знак неподвижны |
 | Пожимание плечами | [motion.py](../Poses/Shrug/Source/motion.py) · `TIMING`, `solve`, [gesture.py](../Poses/Shrug/Source/gesture.py) · `shoulder`, `forearm`, [hands.py](../Poses/Shrug/Source/hands.py) · `hand`, [expression.py](../Poses/Shrug/Source/expression.py) · `portrait` | В кадре 0 открыты ладони, на 90 плечи расслаблены, на 131 и 136 кисти проходят верхние точки. Между кистями и ушами есть просвет |

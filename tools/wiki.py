@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
-from check import MODELS, POSES_DIR, ROOT
+from check import COMPOSITIONS, MODELS, POSES_DIR, ROOT, character
 import library
 
 WIKI = ROOT / "wiki"
@@ -24,13 +24,14 @@ def describe(pose, name):
     playback, = json.loads((folder / "Tests/playback.json").read_bytes())
     frames = json.loads((folder / "Tests/AfterEffects.json").read_bytes())[name]
     digest = sha256(raw).hexdigest()
-    if movie["nm"] != name or playback["sha256"] != digest:
+    if movie["nm"] != COMPOSITIONS.get(name, name) or playback["sha256"] != digest:
         raise ValueError(f"{pose}: сверьте TGS и Tests/playback.json")
     if [f["frame"] for f in frames] != list(range(movie["ip"], movie["op"])):
         raise ValueError(f"{pose}: неполный отчёт Tests/AfterEffects.json")
 
     return {
         "name": name,
+        "character": character(pose),
         "files": {
             "tgs": f"{prefix}/{name}.tgs",
             "aep": f"{prefix}/{pose}.aep",
@@ -80,7 +81,7 @@ def markdown(models):
             "",
             f"## {pose}" if pose == data["name"] else f"## {pose} · {data['name']}",
             "",
-            f"**[{tgs}](../{tgs})** · {data['bytes']} Б",
+            f"{data['character']} · **[{tgs}](../{tgs})** · {data['bytes']} Б",
             "",
             " · ".join(links + archives),
             "",

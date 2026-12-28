@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Ksenia-wave",
+    "bytes": 13243,
+    "sha256": "8e5634c9263fe00d8fde29337f1bfaabe2de72dea4051b562f64f84e7d99592e",
+    "frames": 180,
+    "rate": 60,
+    "layers": 18,
+    "paths": 201,
+    "animated_paths": 1,
+    "gradients": 45,
+    "minimum_margin": 10,
+    "blank": 0,
+    "distinct_frames": 143,
+    "cross_mean": 0.4080827236175537,
+    "largest_cross_difference": 0.4090423583984375,
+    "seam": 0.0,
+    "p95_delta": 1.1064544677734374
+  }
+]

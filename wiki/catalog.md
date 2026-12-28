@@ -8,7 +8,7 @@
 
 ## Standing · Navy
 
-**[Poses/Standing/Navy.tgs](../Poses/Standing/Navy.tgs)** · 23359 Б
+GREG · **[Poses/Standing/Navy.tgs](../Poses/Standing/Navy.tgs)** · 23359 Б
 
 [After Effects](../Poses/Standing/Standing.aep) · [SVG](../Poses/Standing/Design/Navy.svg) · [JSON](../Poses/Standing/Design/Navy.json) · [PNG](../Poses/Standing/Design/Navy.png) · [WebP](../Poses/Standing/Preview/Navy.webp) · [Плеер](../Poses/Standing/index.html) · [Standing-v1.zip](../releases/Standing-v1.zip)
 
@@ -28,7 +28,7 @@ SHA-256 TGS `0c7c58bb13c0494904bbf3e69e883eacd999e234a9a0b2197fc645f6d40a1903`
 
 ## Seated · Laptop
 
-**[Poses/Seated/Laptop.tgs](../Poses/Seated/Laptop.tgs)** · 34321 Б
+GREG · **[Poses/Seated/Laptop.tgs](../Poses/Seated/Laptop.tgs)** · 34321 Б
 
 [After Effects](../Poses/Seated/Seated.aep) · [SVG](../Poses/Seated/Design/Laptop.svg) · [JSON](../Poses/Seated/Design/Laptop.json) · [PNG](../Poses/Seated/Design/Laptop.png) · [WebP](../Poses/Seated/Preview/Laptop.webp) · [Плеер](../Poses/Seated/index.html) · [Seated-v1.zip](../releases/Seated-v1.zip)
 
@@ -48,7 +48,7 @@ SHA-256 TGS `19bcf10ea35230ff8124b418f684a66da4e6e3d948a04d2b5833fcbc1bb398f0`
 
 ## Holiday · Santa
 
-**[Poses/Holiday/Santa.tgs](../Poses/Holiday/Santa.tgs)** · 30704 Б
+GREG · **[Poses/Holiday/Santa.tgs](../Poses/Holiday/Santa.tgs)** · 30704 Б
 
 [After Effects](../Poses/Holiday/Holiday.aep) · [SVG](../Poses/Holiday/Design/Santa.svg) · [JSON](../Poses/Holiday/Design/Santa.json) · [PNG](../Poses/Holiday/Design/Santa.png) · [WebP](../Poses/Holiday/Preview/Santa.webp) · [Плеер](../Poses/Holiday/index.html) · [Holiday-v1.zip](../releases/Holiday-v1.zip) · [Holiday-v2.zip](../releases/Holiday-v2.zip)
 
@@ -68,7 +68,7 @@ SHA-256 TGS `9f24cd66de1ab551d5b63bbbe2fdf928860e0a8065845c5eb58cf8bed8e5c957`
 
 ## Like · ThumbsUp
 
-**[Poses/Like/ThumbsUp.tgs](../Poses/Like/ThumbsUp.tgs)** · 29731 Б
+GREG · **[Poses/Like/ThumbsUp.tgs](../Poses/Like/ThumbsUp.tgs)** · 29731 Б
 
 [After Effects](../Poses/Like/Like.aep) · [SVG](../Poses/Like/Design/ThumbsUp.svg) · [JSON](../Poses/Like/Design/ThumbsUp.json) · [PNG](../Poses/Like/Design/ThumbsUp.png) · [WebP](../Poses/Like/Preview/ThumbsUp.webp) · [Плеер](../Poses/Like/index.html) · [Like-v1.zip](../releases/Like-v1.zip)
 
@@ -88,7 +88,7 @@ SHA-256 TGS `d42a73bcd087fb5e3e9fdc9916a40b66e111740f9094d36a9191961ee86a3252`
 
 ## Tablet · iPadAir
 
-**[Poses/Tablet/iPadAir.tgs](../Poses/Tablet/iPadAir.tgs)** · 19172 Б
+GREG · **[Poses/Tablet/iPadAir.tgs](../Poses/Tablet/iPadAir.tgs)** · 19172 Б
 
 [After Effects](../Poses/Tablet/Tablet.aep) · [SVG](../Poses/Tablet/Design/iPadAir.svg) · [JSON](../Poses/Tablet/Design/iPadAir.json) · [PNG](../Poses/Tablet/Design/iPadAir.png) · [WebP](../Poses/Tablet/Preview/iPadAir.webp) · [Плеер](../Poses/Tablet/index.html) · [Tablet-v1.zip](../releases/Tablet-v1.zip)
 
@@ -108,7 +108,7 @@ SHA-256 TGS `e8571de4ff46e4ce52a8a26ee86bb1380f41f38307295eac95f8593e40fb2d0c`
 
 ## Casual · Burgundy
 
-**[Poses/Casual/Burgundy.tgs](../Poses/Casual/Burgundy.tgs)** · 24953 Б
+GREG · **[Poses/Casual/Burgundy.tgs](../Poses/Casual/Burgundy.tgs)** · 24953 Б
 
 [After Effects](../Poses/Casual/Casual.aep) · [SVG](../Poses/Casual/Design/Burgundy.svg) · [JSON](../Poses/Casual/Design/Burgundy.json) · [PNG](../Poses/Casual/Design/Burgundy.png) · [WebP](../Poses/Casual/Preview/Burgundy.webp) · [Плеер](../Poses/Casual/index.html) · [Casual-v1.zip](../releases/Casual-v1.zip)
 
@@ -128,7 +128,7 @@ SHA-256 TGS `7793fd426aeca7b4eab0b025069498d9987d85af3c3035683a9ad367dd25f3e9`
 
 ## Heart
 
-**[Poses/Heart/Heart.tgs](../Poses/Heart/Heart.tgs)** · 40668 Б
+GREG · **[Poses/Heart/Heart.tgs](../Poses/Heart/Heart.tgs)** · 40668 Б
 
 [After Effects](../Poses/Heart/Heart.aep) · [SVG](../Poses/Heart/Design/Heart.svg) · [JSON](../Poses/Heart/Design/Heart.json) · [PNG](../Poses/Heart/Design/Heart.png) · [WebP](../Poses/Heart/Preview/Heart.webp) · [Плеер](../Poses/Heart/index.html) · [Heart-v1.zip](../releases/Heart-v1.zip)
 
@@ -148,7 +148,7 @@ SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 
 ## Shrug
 
-**[Poses/Shrug/Shrug.tgs](../Poses/Shrug/Shrug.tgs)** · 45418 Б
+GREG · **[Poses/Shrug/Shrug.tgs](../Poses/Shrug/Shrug.tgs)** · 45418 Б
 
 [After Effects](../Poses/Shrug/Shrug.aep) · [SVG](../Poses/Shrug/Design/Shrug.svg) · [JSON](../Poses/Shrug/Design/Shrug.json) · [PNG](../Poses/Shrug/Design/Shrug.png) · [WebP](../Poses/Shrug/Preview/Shrug.webp) · [Плеер](../Poses/Shrug/index.html) · [Shrug-v2.zip](../releases/Shrug-v2.zip)
 
@@ -168,7 +168,7 @@ SHA-256 TGS `26192fe1e513690fce16f33d37130243cd9256b747c0aff74eb0efd9e63eb9f2`
 
 ## MacBook · MacBookProSilver
 
-**[Poses/MacBook/MacBookProSilver.tgs](../Poses/MacBook/MacBookProSilver.tgs)** · 15746 Б
+GREG · **[Poses/MacBook/MacBookProSilver.tgs](../Poses/MacBook/MacBookProSilver.tgs)** · 15746 Б
 
 [After Effects](../Poses/MacBook/MacBook.aep) · [SVG](../Poses/MacBook/Design/MacBookProSilver.svg) · [JSON](../Poses/MacBook/Design/MacBookProSilver.json) · [PNG](../Poses/MacBook/Design/MacBookProSilver.png) · [WebP](../Poses/MacBook/Preview/MacBookProSilver.webp) · [Плеер](../Poses/MacBook/index.html) · [MacBook-v1.zip](../releases/MacBook-v1.zip)
 
@@ -188,7 +188,7 @@ SHA-256 TGS `9c8e3726d26f1410405eb803274a954a40dec12f9ed466d784cb508aa24127c6`
 
 ## Tree
 
-**[Poses/Tree/Tree.tgs](../Poses/Tree/Tree.tgs)** · 43838 Б
+GREG · **[Poses/Tree/Tree.tgs](../Poses/Tree/Tree.tgs)** · 43838 Б
 
 [After Effects](../Poses/Tree/Tree.aep) · [SVG](../Poses/Tree/Design/Tree.svg) · [JSON](../Poses/Tree/Design/Tree.json) · [PNG](../Poses/Tree/Design/Tree.png) · [WebP](../Poses/Tree/Preview/Tree.webp) · [Плеер](../Poses/Tree/index.html) · [Tree-v1.zip](../releases/Tree-v1.zip)
 
@@ -208,7 +208,7 @@ SHA-256 TGS `1ac5e1a568da2d911f120072244109415d1c63123739396d21914da682461623`
 
 ## Laugh
 
-**[Poses/Laugh/Laugh.tgs](../Poses/Laugh/Laugh.tgs)** · 20696 Б
+GREG · **[Poses/Laugh/Laugh.tgs](../Poses/Laugh/Laugh.tgs)** · 20696 Б
 
 [After Effects](../Poses/Laugh/Laugh.aep) · [SVG](../Poses/Laugh/Design/Laugh.svg) · [JSON](../Poses/Laugh/Design/Laugh.json) · [PNG](../Poses/Laugh/Design/Laugh.png) · [WebP](../Poses/Laugh/Preview/Laugh.webp) · [Плеер](../Poses/Laugh/index.html) · [Laugh-v1.zip](../releases/Laugh-v1.zip) · [Laugh-v2.zip](../releases/Laugh-v2.zip)
 
@@ -228,7 +228,7 @@ SHA-256 TGS `d726a96af104da58014c9887b989e17c196ba5d245311fa6ea8ed5ed24328640`
 
 ## LaughPolo
 
-**[Poses/LaughPolo/LaughPolo.tgs](../Poses/LaughPolo/LaughPolo.tgs)** · 18532 Б
+GREG · **[Poses/LaughPolo/LaughPolo.tgs](../Poses/LaughPolo/LaughPolo.tgs)** · 18532 Б
 
 [After Effects](../Poses/LaughPolo/LaughPolo.aep) · [SVG](../Poses/LaughPolo/Design/LaughPolo.svg) · [JSON](../Poses/LaughPolo/Design/LaughPolo.json) · [PNG](../Poses/LaughPolo/Design/LaughPolo.png) · [WebP](../Poses/LaughPolo/Preview/LaughPolo.webp) · [Плеер](../Poses/LaughPolo/index.html) · [LaughPolo-v1.zip](../releases/LaughPolo-v1.zip)
 
@@ -248,7 +248,7 @@ SHA-256 TGS `53660fa8998cdc025d0e956a0ec712778ed4dbe0fc7c773aad00cbc3df84663b`
 
 ## Flex
 
-**[Poses/Flex/Flex.tgs](../Poses/Flex/Flex.tgs)** · 21288 Б
+GREG · **[Poses/Flex/Flex.tgs](../Poses/Flex/Flex.tgs)** · 21288 Б
 
 [After Effects](../Poses/Flex/Flex.aep) · [SVG](../Poses/Flex/Design/Flex.svg) · [JSON](../Poses/Flex/Design/Flex.json) · [PNG](../Poses/Flex/Design/Flex.png) · [WebP](../Poses/Flex/Preview/Flex.webp) · [Плеер](../Poses/Flex/index.html) · [Flex-v1.zip](../releases/Flex-v1.zip) · [Flex-v2.zip](../releases/Flex-v2.zip) · [Flex-v3.zip](../releases/Flex-v3.zip)
 
@@ -265,3 +265,23 @@ SHA-256 TGS `53660fa8998cdc025d0e956a0ec712778ed4dbe0fc7c773aad00cbc3df84663b`
 SHA-256 TGS `5a2b6a87548440e0432e76862aa5b429b8f2619acbeb5388c2e9120ee1478632`
 
 [Воспроизведение](../Poses/Flex/Tests/playback.json) · [After Effects](../Poses/Flex/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Flex/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Flex/Tests/SHA256SUMS) · [Кулак и бицепс](../Poses/Flex/Tests/Flex.json)
+
+## KseniaWave · Ksenia-wave
+
+Ксения · **[Poses/KseniaWave/Ksenia-wave.tgs](../Poses/KseniaWave/Ksenia-wave.tgs)** · 13243 Б
+
+[After Effects](../Poses/KseniaWave/KseniaWave.aep) · [SVG](../Poses/KseniaWave/Design/Ksenia-wave.svg) · [JSON](../Poses/KseniaWave/Design/Ksenia-wave.json) · [PNG](../Poses/KseniaWave/Design/Ksenia-wave.png) · [WebP](../Poses/KseniaWave/Preview/Ksenia-wave.webp) · [Плеер](../Poses/KseniaWave/index.html) · [KseniaWave-v1.zip](../releases/KseniaWave-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 18 |
+| Контуров | 201 |
+| Минимальное поле | 10 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,85273% |
+| Максимальная средняя ошибка RGB | 0,52520 из 255 |
+
+SHA-256 TGS `8e5634c9263fe00d8fde29337f1bfaabe2de72dea4051b562f64f84e7d99592e`
+
+[Воспроизведение](../Poses/KseniaWave/Tests/playback.json) · [After Effects](../Poses/KseniaWave/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/KseniaWave/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/KseniaWave/Tests/SHA256SUMS)

@@ -38,6 +38,13 @@ async function check() {
     assert.deepEqual(data.poses.flatMap(pose => pose.variants).sort(),data.skins.map(skin => skin.id).sort())
     assert.ok(poseOf('Standing').variants.includes('Casual'))
     assert.deepEqual(poseOf('Flex').variants, ['Flex'])
+    for (const id of ['Flex', 'KseniaWave']) {
+      assert.ok(data.skins.find(skin => skin.id === id).categories.includes('Жесты'), id)
+    }
+    for (const pose of data.poses) {
+      const characters = pose.variants.map(id => data.skins.find(skin => skin.id === id).character)
+      assert.equal(new Set(characters).size, 1, pose.title)
+    }
     assert.deepEqual(poseOf('Laugh').variants, ['LaughPolo', 'Laugh'])
     for (const id of poseOf('Laugh').variants) {
       assert.ok(data.skins.find(skin => skin.id === id).categories.includes('Крупный план'))
@@ -118,6 +125,44 @@ async function check() {
       await search.fill(skin.name.toUpperCase())
       assert.ok(await at('#tiles [data-skin="'+skin.id+'"]').isVisible())
     }
+    const selectCharacter = async name => {
+      const button = at('#characters [data-character="' + name + '"]')
+      await button.click()
+      await ready()
+      assert.equal(await button.getAttribute('aria-pressed'), 'true')
+    }
+    const wave = data.skins.find(skin => skin.id === 'KseniaWave')
+    assert.equal(wave.character, 'Ксения')
+    assert.deepEqual(poseOf(wave.id).variants, [wave.id])
+    const posesFor = name => new Set(data.skins.filter(skin => skin.character === name)
+      .map(skin => poseOf(skin.id))).size
+    await search.fill('ксения')
+    assert.equal(await count(), posesFor('Ксения'))
+    assert.ok(await at('#tiles [data-skin="KseniaWave"]').isVisible())
+    await search.fill('')
+    await selectCharacter('GREG')
+    assert.equal(await count(), posesFor('GREG'))
+    assert.equal(await at('#picks button:visible').count(), posesFor('GREG'))
+    assert.ok((await at('#label').textContent()).includes('GREG'))
+    await selectCharacter('Ксения')
+    assert.equal(await count(), posesFor('Ксения'))
+    assert.equal(await at('#picks button:visible').count(), posesFor('Ксения'))
+    await at('#picks [data-skin="KseniaWave"]').click()
+    await ready()
+    assert.equal(await at('#download').getAttribute('download'), wave.name + '.tgs')
+    assert.equal(await at('#outfits').isVisible(), false)
+    await frame(56)
+    await shot('ksenia')
+    await page.setViewportSize({width:320, height:844})
+    await selectCharacter('GREG')
+    await selectCharacter('Ксения')
+    assert.equal(await at('#download').getAttribute('download'), wave.name + '.tgs')
+    await shot('ksenia-mobile')
+    await page.setViewportSize({width:1512, height:859})
+    await at('#filter').selectOption('В костюме')
+    assert.equal(await count(), 0)
+    await at('#clear').click()
+    assert.equal(await count(), total)
     await search.fill('no-such-greg-123456')
     assert.equal(await count(),0)
     await at('#clear').click()
