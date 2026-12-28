@@ -1,0 +1,20 @@
+[
+  {
+    "name": "MacBookProSilver",
+    "bytes": 15746,
+    "sha256": "9c8e3726d26f1410405eb803274a954a40dec12f9ed466d784cb508aa24127c6",
+    "frames": 180,
+    "rate": 60,
+    "layers": 26,
+    "paths": 133,
+    "animated_paths": 1,
+    "gradients": 69,
+    "minimum_margin": 22,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.8704522397783068,
+    "largest_cross_difference": 0.8825893402099609,
+    "seam": 0.06403350830078125,
+    "p95_delta": 1.5625154495239257
+  }
+]

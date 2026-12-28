@@ -12,7 +12,11 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
-          ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"))
+          ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
+          ("MacBook", "MacBookProSilver"))
+
+# These pose-specific helpers are included alongside Standing in standalone builds.
+EXTRA_SOURCES = {"MacBook": (ROOT / "Tablet/Source/reader.py",)}
 
 
 def verify_manifest(manifest, read_bytes):
@@ -235,6 +239,34 @@ def verify_shrug_rig(movie, report, digest):
         raise ValueError("Keep the slight delay between the two hands")
 
 
+def verify_macbook_rig(movie, report, digest):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    verify_parents(layers, {"Apple inlay": "MacBook lid"})
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the MacBook framing report with --render")
+    for name in ("MacBook lid", "MacBook base", "Apple inlay"):
+        if any(track["a"] for track in layers[name]["ks"].values()):
+            raise ValueError(f"Keep {name} fixed during typing")
+    if list(layers)[:3] != ["Apple inlay", "MacBook lid", "MacBook base"]:
+        raise ValueError("Keep the silver enclosure in front of the portrait")
+    for side in (" L", " R"):
+        verify_parents(layers, {
+            "AirPods Pro" + side: "Head", "Display reflection" + side: "Eye" + side,
+            "Typing sleeve" + side: "Orbit sleeve" + side,
+        })
+    strokes = [layers["Typing sleeve " + side]["ks"]["r"] for side in ("L", "R")]
+    if strokes[0] == strokes[1] or not all(track["a"] for track in strokes):
+        raise ValueError("Keep both hands on independent typing rhythms")
+    small = report["poster"]["32"]
+    smile = report["smile_pixels"]
+    if (not report["rigid_shell"] or report["min_eye_or_pod_gap_px"] < 4
+            or report["min_chin_overlap_px"] < 5 or report["min_pod_in_ear"] < .95
+            or min(small["eye_pixels"]) < 5 or small["inlay_pixels"] < 6
+            or any(smile[str(t)] for t in (0, 66, 145, 179))
+            or min(smile[str(t)] for t in (99, 114)) < 130):
+        raise ValueError("Check the screen height, smile, earphones and small poster")
+
+
 def verify_model(folder, name):
     def read(path):
         return (folder / path).read_bytes()
@@ -271,6 +303,8 @@ def verify_model(folder, name):
         verify_heart_rig(movie, json.loads(read("Tests/Heart.json")), playback["sha256"])
     elif folder.name == "Shrug":
         verify_shrug_rig(movie, json.loads(read("Tests/Shrug.json")), playback["sha256"])
+    elif folder.name == "MacBook":
+        verify_macbook_rig(movie, json.loads(read("Tests/MacBook.json")), playback["sha256"])
     print(f"{folder.name}: {count} checksums, {len(frames)} frames, {len(raw)} bytes.", flush=True)
 
 
@@ -282,6 +316,8 @@ def rebuild(folder, name):
             (dest / subdir).mkdir()
         if (folder / "Source/export.py").is_file():
             shutil.copytree(ROOT / "Standing/Source", dest / "Source/Base")
+            for source in EXTRA_SOURCES.get(folder.name, ()):
+                shutil.copyfile(source, dest / "Source/Base" / source.name)
             scripts = ("export.py",)
         else:
             scripts = ("build.py", "pack.cjs", "illustrator.py", "player.py")

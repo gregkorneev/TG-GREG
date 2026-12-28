@@ -3,7 +3,7 @@ from datetime import datetime
 from hashlib import sha256
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from check import MODELS, ROOT
+from check import EXTRA_SOURCES, MODELS, ROOT
 
 POSES = {pose: name for pose, name in MODELS if pose != "Standing"}
 SHARED = ROOT / "Standing/Source"
@@ -38,6 +38,8 @@ def package(version, pose="Seated"):
                                       "tlottie.nosimd.wasm", "LICENSE-tlottie", "telegram/*")):
         if name != "build.py":
             files["Source/Base/" + name] = data
+    for source in EXTRA_SOURCES.get(pose, ()):
+        files["Source/Base/" + source.name] = source.read_bytes()
     files[SUMS] = manifest(files)
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
         for name, data in sorted(files.items()):
