@@ -1,0 +1,20 @@
+[
+  {
+    "name": "HeartHands",
+    "bytes": 33421,
+    "sha256": "e0c1e14c31be01f3169dbe6194df81474bd107a2746ea1e9e0b9cd56540804f9",
+    "frames": 180,
+    "rate": 60,
+    "layers": 33,
+    "paths": 192,
+    "animated_paths": 16,
+    "gradients": 69,
+    "minimum_margin": 11,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.3683556927575005,
+    "largest_cross_difference": 0.3771991729736328,
+    "seam": 0.06691932678222656,
+    "p95_delta": 0.913100528717041
+  }
+]
