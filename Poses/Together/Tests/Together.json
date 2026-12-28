@@ -1,0 +1,18 @@
+{
+  "sha256": "b6483444829819f4058576e524b80b94f55b5ce21c366a5ac9280619e671c873",
+  "frames": 180,
+  "grip_min_px": [
+    45,
+    209
+  ],
+  "released_max_px": 0,
+  "seated_min_px": 51,
+  "wrist_elbow_min_px": 156,
+  "eye_overlap_max_px": 0,
+  "light_on": [
+    62,
+    71,
+    80
+  ],
+  "poster_star_32px": 9
+}

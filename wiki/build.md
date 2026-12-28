@@ -67,6 +67,12 @@ python3 -B Poses/Shrug/Source/export.py
 python3 -B Poses/MacBook/Source/export.py
 ~~~
 
+### Совместная сцена «Украшаем ёлку»
+
+[Экспортёр Together](../Poses/Together/Source/export.py) использует слои из `Tree/Design/Tree.json`, `KseniaWave/Design/Ksenia-wave.json` и интерполяцию из `Heart/Source/motion.py` внутри `Poses`. При изменении этих файлов проверь также Together. В архиве выпуска все три файла находятся в `Source/Base`.
+
+Для векторной сборки выполни `python3 -B Poses/Together/Source/export.py`. Для полной проверки в окружении из следующего раздела добавь `--adobe --render --compare`. [Отчёт](../Poses/Together/Tests/Together.json) фиксирует контакт каждой руки со звездой, просвет после отпускания, стыки рук, видимость глаз и включение огней. В [проверке](../tools/check.py) за эту сцену отвечает `verify_together`.
+
 ## Полная проверка движения
 
 На Mac для полной проверки использовались Python 3.12, py-aep 0.21.0, NumPy, Pillow и After Effects. [render.py](../DurovLab/tools/render.py) загружает локальные библиотеки tlottie и rlottie. В свежем клоне библиотек нет. Их сборка описана в [методике DurovLab](../DurovLab/REPRODUCE.md). Настрой переменные `AERENDER` и `TEMPLATE`, если отличаются путь к aerender и имя шаблона TIFF с альфа-каналом.

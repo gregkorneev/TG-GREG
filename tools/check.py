@@ -17,7 +17,7 @@ MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Li
           ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
           ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
           ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"),
-          ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"))
+          ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"), ("Together", "Together"))
 
 # These scenes were supplied as finished exports without an After Effects project.
 IMPORTS = {"Ryzhaya", "Hug"}
@@ -28,6 +28,7 @@ CHARACTERS = {
     "KseniaWave": ("Ксения",),
     "Ryzhaya": ("Такса",),
     "Hug": ("Ксения", "Такса"),
+    "Together": ("GREG", "Ксения"),
 }
 
 
@@ -42,6 +43,8 @@ def character(pose):
 # These pose-specific helpers are included alongside Standing in standalone builds.
 LAUGH_SOURCES = (POSES_DIR / "Casual/Source/knit.py", POSES_DIR / "Tablet/Source/reader.py")
 EXTRA_SOURCES = {
+    "Together": (POSES_DIR / "Heart/Source/motion.py", POSES_DIR / "Tree/Design/Tree.json",
+                 POSES_DIR / "KseniaWave/Design/Ksenia-wave.json"),
     "MacBook": (POSES_DIR / "Tablet/Source/reader.py",),
     "Laugh": LAUGH_SOURCES,
     "LaughPolo": (*LAUGH_SOURCES, *(POSES_DIR / "Laugh/Source" / name
@@ -243,6 +246,25 @@ def verify_laugh_polo(movie, report, digest):
         if name != "Pullover" and not name.startswith(("Shoulder ", "Forearm ", "Hand ")):
             if other.get("shapes") != layer.get("shapes"):
                 raise ValueError(f"LaughPolo portrait differs from Laugh in {name}")
+
+
+def verify_together(movie, report, digest):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    verify_parents(layers, {"Velvet cap": "Head", "Pom": "Velvet cap", "Holly": "Ksenia Head",
+                            "Star socket": "Gold star", "Starshine": "Gold star", "Crown": "Fir",
+                            "Back boot": "Orbit heel", "Front boot": "Orbit legs"})
+    if "Frost beard" in layers or not {"Oxford L", "Oxford R", "Scarlet skirt"} <= layers.keys():
+        raise ValueError("Keep both full figures and the clean-shaven portrait in Together")
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the Together contact report with --render")
+    if (len(report["grip_min_px"]) != 2 or min(report["grip_min_px"]) < 20
+            or report["seated_min_px"] < 10 or report["wrist_elbow_min_px"] < 40
+            or report["released_max_px"] or report["eye_overlap_max_px"]
+            or report["poster_star_32px"] < 5):
+        raise ValueError("Check hand contact, star placement and eye visibility in Together")
+    crown, middle, lower = report["light_on"]
+    if not 54 < crown < middle < lower < 102:
+        raise ValueError("Check the three rows of lights in Together")
 
 
 def verify_tree_rig(movie, report, digest):
@@ -543,6 +565,8 @@ def verify_model(folder, name):
         verify_laugh_polo(movie, json.loads(read("Tests/LaughPolo.json")), playback["sha256"])
     elif folder.name == "Laugh":
         verify_laugh_rig(movie, json.loads(read("Tests/Laugh.json")), playback["sha256"])
+    elif folder.name == "Together":
+        verify_together(movie, json.loads(read("Tests/Together.json")), playback["sha256"])
     elif folder.name == "Tree":
         verify_tree_rig(movie, json.loads(read("Tests/Tree.json")), playback["sha256"])
     elif folder.name == "Like":

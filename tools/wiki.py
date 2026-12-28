@@ -140,6 +140,8 @@ def markdown(models):
             lines[-1] += f" · [Воротник, пуговицы и руки](../{tests}/LaughPolo.json)"
         if pose == "Laugh":
             lines[-1] += f" · [Прищур, улыбка и руки](../{tests}/Laugh.json)"
+        if pose == "Together":
+            lines[-1] += f" · [Обе руки, звезда и огни](../{tests}/Together.json)"
         if pose == "Tree":
             lines[-1] += f" · [Звезда и гирлянда](../{tests}/Tree.json)"
         if pose == "Heart":

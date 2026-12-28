@@ -85,7 +85,7 @@ def entry(number, pose, item):
     if pose in IMPORTS:
         title, description = IMPORT_TITLES[pose]
         action = "собака Новый год"
-        tags = ["Вдвоём"] if len(characters(pose)) > 1 else []
+        tags = []
         passed = item["min_margin_px"] > 0 and item["bytes"] == len(raw) <= 65536
     else:
         layers = json.loads(gzip.decompress(raw))["layers"]
@@ -99,6 +99,8 @@ def entry(number, pose, item):
         action = player_text(page, r"<h2\b[^>]*>(.*?)</h2>")
         description = player_text(page, r'<p class="sub">(.*?)</p>', name)
         tags = categories({layer["nm"] for layer in layers})
+    if len(characters(pose)) > 1:
+        tags.append("Вдвоём")
     poster = folder / "Tests" / f"TGS-{name}-000.png"
     return {
         "id": pose,
