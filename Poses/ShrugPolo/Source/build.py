@@ -1,4 +1,4 @@
-"""A short-sleeved polo on the GREG Shrug v3 rig."""
+"""GREG shrugging in a short-sleeved navy polo."""
 import json
 
 from base import CORE, NAME, ROOT

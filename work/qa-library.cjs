@@ -53,7 +53,8 @@ async function check() {
       const characters = pose.variants.map(id => data.skins.find(skin => skin.id === id).character)
       assert.equal(new Set(characters).size, 1, pose.title)
     }
-    assert.deepEqual(poseOf('Shrug').variants, ['ShrugPolo', 'Shrug'])
+    assert.ok(!data.skins.some(skin => skin.id === 'Shrug'))
+    assert.deepEqual(poseOf('ShrugPolo').variants, ['ShrugPolo'])
     assert.deepEqual(poseOf('Laugh').variants, ['LaughPolo', 'Laugh'])
     for (const id of poseOf('Laugh').variants) {
       assert.ok(data.skins.find(skin => skin.id === id).categories.includes('Крупный план'))
@@ -246,11 +247,9 @@ async function check() {
     await at('#picks [data-pose="ShrugPolo"]').click()
     await ready()
     await frame(131)
-    for (const id of ['Shrug', 'ShrugPolo']) {
-      await wear(id)
-      await assertFrame(131)
-      assert.equal(await at('#download').getAttribute('download'), id + '.tgs')
-    }
+    await assertFrame(131)
+    assert.equal(await at('#outfits').isVisible(), false)
+    assert.equal(await at('#download').getAttribute('download'), 'ShrugPolo.tgs')
     await at('#picks [data-pose="LaughPolo"]').click()
     await ready()
     await frame(106)

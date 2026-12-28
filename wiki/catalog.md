@@ -146,26 +146,6 @@ SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 
 [Воспроизведение](../Poses/Heart/Tests/playback.json) · [After Effects](../Poses/Heart/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Heart/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Heart/Tests/SHA256SUMS) · [Жест и читаемость сердца](../Poses/Heart/Tests/Heart.json)
 
-## Shrug
-
-GREG · **[Poses/Shrug/Shrug.tgs](../Poses/Shrug/Shrug.tgs)** · 45552 Б
-
-[After Effects](../Poses/Shrug/Shrug.aep) · [SVG](../Poses/Shrug/Design/Shrug.svg) · [JSON](../Poses/Shrug/Design/Shrug.json) · [PNG](../Poses/Shrug/Design/Shrug.png) · [WebP](../Poses/Shrug/Preview/Shrug.webp) · [Плеер](../Poses/Shrug/index.html) · [Shrug-v3.zip](../releases/Shrug-v3.zip)
-
-| Параметр | Значение |
-| --- | --- |
-| Холст | 512 × 512 |
-| Цикл | 180 кадров · 60 кадров/с · 3 с |
-| Слоёв | 37 |
-| Контуров | 215 |
-| Минимальное поле | 19 пикселей |
-| Минимальный IoU силуэтов в AE и tlottie | 99,86606% |
-| Максимальная средняя ошибка RGB | 0,68464 из 255 |
-
-SHA-256 TGS `52d74acb892423c7f8f676686b9244c65e76eb553c6d8e5922749946452b4c64`
-
-[Воспроизведение](../Poses/Shrug/Tests/playback.json) · [After Effects](../Poses/Shrug/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Shrug/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Shrug/Tests/SHA256SUMS) · [Пиджак, плечи и кисти](../Poses/Shrug/Tests/Shrug.json)
-
 ## MacBook · MacBookProSilver
 
 GREG · **[Poses/MacBook/MacBookProSilver.tgs](../Poses/MacBook/MacBookProSilver.tgs)** · 15746 Б

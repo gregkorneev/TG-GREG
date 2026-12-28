@@ -8,7 +8,7 @@ CORE = ROOT / "Source/Base"
 if not CORE.exists():
     CORE = ROOT.parent / "Standing/Source"
     sys.path[1:1] = [str(ROOT.parent / name / "Source")
-                     for name in ("Shrug", "LaughPolo", "Laugh", "Casual")]
+                     for name in ("LaughPolo", "Laugh", "Casual")]
 sys.path.insert(1, str(CORE))
 
 import rig
