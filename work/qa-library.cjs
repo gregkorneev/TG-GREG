@@ -38,6 +38,14 @@ async function check() {
     assert.deepEqual(data.poses.flatMap(pose => pose.variants).sort(),data.skins.map(skin => skin.id).sort())
     assert.ok(poseOf('Standing').variants.includes('Casual'))
     assert.deepEqual(poseOf('Flex').variants, ['Flex'])
+    assert.deepEqual(poseOf('Hug').variants, ['Hug'])
+    assert.equal(new Set(data.skins.map(skin => skin.name)).size, data.skins.length)
+    const imported = new Set(['Hug', 'Ryzhaya'])
+    for (const id of imported) {
+      const skin = data.skins.find(skin => skin.id === id)
+      assert.ok(skin.characters.includes('Такса'))
+      assert.ok(skin.passed)
+    }
     for (const id of ['Flex', 'KseniaWave']) {
       assert.ok(data.skins.find(skin => skin.id === id).categories.includes('Жесты'), id)
     }
@@ -96,7 +104,13 @@ async function check() {
       }))
       const paths = await at('#links a').evaluateAll(links => links.map(a => a.getAttribute('href')))
       const {player, ...assets} = skin.files
-      assert.equal(player, 'Poses/' + skin.id + '/index.html')
+      if (imported.has(skin.id)) {
+        assert.equal(player, undefined)
+        const extra = skin.id === 'Ryzhaya' ? ['art', 'square', 'webm'] : []
+        assert.deepEqual(Object.keys(assets).sort(), ['tgs', 'png', 'json', 'webp', ...extra].sort())
+      } else {
+        assert.equal(player, 'Poses/' + skin.id + '/index.html')
+      }
       assert.ok(Object.values(skin.files).every(file => file.startsWith('Poses/' + skin.id + '/')))
       assert.deepEqual(paths.sort(), [...Object.values(assets), ...skin.archives].sort())
       assert.ok(paths.every(name => fs.existsSync(path.join(root,name))))
@@ -134,7 +148,7 @@ async function check() {
     const wave = data.skins.find(skin => skin.id === 'KseniaWave')
     assert.equal(wave.character, 'Ксения')
     assert.deepEqual(poseOf(wave.id).variants, [wave.id])
-    const posesFor = name => new Set(data.skins.filter(skin => skin.character === name)
+    const posesFor = name => new Set(data.skins.filter(skin => skin.characters.includes(name))
       .map(skin => poseOf(skin.id))).size
     await search.fill('ксения')
     assert.equal(await count(), posesFor('Ксения'))
@@ -153,9 +167,29 @@ async function check() {
     assert.equal(await at('#outfits').isVisible(), false)
     await frame(56)
     await shot('ksenia')
+    await selectCharacter('Такса')
+    assert.equal(await at('#characters [aria-pressed=true]').innerText(), 'Такса')
+    assert.equal(await count(), 2)
+    assert.equal(await at('#picks button:visible').count(), 2)
+    await search.fill('такса')
+    assert.equal(await count(), 2)
+    await search.fill('Ксения')
+    assert.equal(await count(), 1)
+    assert.equal(await at('#tiles button:visible').getAttribute('data-skin'), 'Hug')
+    await search.fill('')
+    await at('#picks [data-pose="Hug"]').click()
+    await ready()
+    assert.equal(await at('#outfits').isVisible(), false)
+    await frame(52)
+    await shot('dog')
+    await selectCharacter('Ксения')
+    await assertFrame(52)
+    assert.equal(await at('#download').getAttribute('download'), 'Hug.tgs')
     await page.setViewportSize({width:320, height:844})
     await selectCharacter('GREG')
     await selectCharacter('Ксения')
+    await at('#picks [data-skin="KseniaWave"]').click()
+    await ready()
     assert.equal(await at('#download').getAttribute('download'), wave.name + '.tgs')
     await shot('ksenia-mobile')
     await page.setViewportSize({width:1512, height:859})

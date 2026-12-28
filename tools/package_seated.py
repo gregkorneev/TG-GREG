@@ -3,9 +3,9 @@ from datetime import datetime
 from hashlib import sha256
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from check import EXTRA_SOURCES, MODELS, POSES_DIR, ROOT, SHARED
+from check import EXTRA_SOURCES, IMPORTS, MODELS, POSES_DIR, ROOT, SHARED
 
-POSES = {pose: name for pose, name in MODELS if pose != "Standing"}
+POSES = {pose: name for pose, name in MODELS if pose != "Standing" and pose not in IMPORTS}
 SUMS = "Tests/SHA256SUMS"
 
 

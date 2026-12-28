@@ -285,3 +285,41 @@ SHA-256 TGS `c4ceac00633ed592f7eee90da9c07a2dad9372718c2f33bd3ba2b5c3e10533ca`
 SHA-256 TGS `8e5634c9263fe00d8fde29337f1bfaabe2de72dea4051b562f64f84e7d99592e`
 
 [Воспроизведение](../Poses/KseniaWave/Tests/playback.json) · [After Effects](../Poses/KseniaWave/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/KseniaWave/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/KseniaWave/Tests/SHA256SUMS)
+
+## Ryzhaya
+
+Такса · **[Poses/Ryzhaya/Ryzhaya.tgs](../Poses/Ryzhaya/Ryzhaya.tgs)** · 5625 Б
+
+[JSON](../Poses/Ryzhaya/Design/Ryzhaya.json) · [PNG](../Poses/Ryzhaya/Tests/TGS-Ryzhaya-000.png) · [WebP](../Poses/Ryzhaya/Preview/Ryzhaya.webp) · [WebM](../Poses/Ryzhaya/Preview/Ryzhaya.webm) · [PNG 1254](../Poses/Ryzhaya/Design/NewYear-Dog.png) · [PNG 512](../Poses/Ryzhaya/Design/NewYear-Dog-512.png)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 144 кадров · 60 кадров/с · 2.4 с |
+| Слоёв | 31 |
+| Контуров | 63 |
+| Минимальное поле | 14 пикселей |
+| Проверка импорта | tlottie и rlottie |
+
+SHA-256 TGS `070035dcdbcfb7a5a9c7ce667c363df0fa21c882cfdc6431ff9d86773f18c651`
+
+[Воспроизведение](../Poses/Ryzhaya/Tests/playback.json) · [Суммы файлов](../Poses/Ryzhaya/Tests/SHA256SUMS)
+
+## Hug
+
+Ксения и Такса · **[Poses/Hug/Hug.tgs](../Poses/Hug/Hug.tgs)** · 22344 Б
+
+[JSON](../Poses/Hug/Design/Hug.json) · [PNG](../Poses/Hug/Tests/TGS-Hug-000.png) · [WebP](../Poses/Hug/Preview/Hug.webp)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 70 |
+| Контуров | 487 |
+| Минимальное поле | 17 пикселей |
+| Проверка импорта | tlottie и rlottie |
+
+SHA-256 TGS `4279ec4d02da37941770d74866c8cdd1131901ad7ed0813e26bccd41066b217f`
+
+[Воспроизведение](../Poses/Hug/Tests/playback.json) · [Суммы файлов](../Poses/Hug/Tests/SHA256SUMS)
