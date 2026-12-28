@@ -348,7 +348,7 @@ SHA-256 TGS `3aff271f4d190968c2e28d401d670190842cbd13ac3852885d5cfda125f1554c`
 
 GREG · **[Poses/HeartHands/HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs)** · 58328 Б
 
-[After Effects](../Poses/HeartHands/HeartHands.aep) · [SVG](../Poses/HeartHands/Design/HeartHands.svg) · [JSON](../Poses/HeartHands/Design/HeartHands.json) · [PNG](../Poses/HeartHands/Design/HeartHands.png) · [WebP](../Poses/HeartHands/Preview/HeartHands.webp) · [Плеер](../Poses/HeartHands/index.html) · [HeartHands-v1.zip](../releases/HeartHands-v1.zip) · [HeartHands-v2.zip](../releases/HeartHands-v2.zip)
+[After Effects](../Poses/HeartHands/HeartHands.aep) · [SVG](../Poses/HeartHands/Design/HeartHands.svg) · [JSON](../Poses/HeartHands/Design/HeartHands.json) · [PNG](../Poses/HeartHands/Design/HeartHands.png) · [WebP](../Poses/HeartHands/Preview/HeartHands.webp) · [Плеер](../Poses/HeartHands/index.html) · [HeartHands-v2.zip](../releases/HeartHands-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |

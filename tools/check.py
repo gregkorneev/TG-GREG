@@ -93,8 +93,10 @@ def verify_releases(pose, name):
             packed = archive.read(f"{current.stem}/{name}.tgs")
             if packed != (POSES_DIR / pose / f"{name}.tgs").read_bytes():
                 raise ValueError("ShrugPolo archive differs from the current animation")
-    elif (releases / f"{pose}-v1.zip") not in archives:
-        raise ValueError(f"Missing first release for {pose}")
+    else:
+        first = 2 if pose == "HeartHands" else 1
+        if (releases / f"{pose}-v{first}.zip") not in archives:
+            raise ValueError(f"Missing required release for {pose} v{first}")
     for path in archives:
         verify_archive(path)
 
