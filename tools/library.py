@@ -19,12 +19,14 @@ OUTFIT_TITLES = {"Laugh": "Бордовый джемпер"}
 
 def group_poses(skins):
     """Keep each pose at its newest variant's position without renumbering exports."""
-    available = {skin["id"] for skin in skins}
+    available = {skin["id"]: skin["character"] for skin in skins}
     groups = {}
     for title, variants in POSE_STACKS.items():
         for scene in variants:
             if scene not in available or scene in groups:
                 raise ValueError(f"Неизвестный или повторный скин в стопке «{title}» — {scene}")
+            if available[scene] != available[variants[0]]:
+                raise ValueError(f"Разные персонажи в стопке «{title}»")
             groups[scene] = (title, variants)
 
     poses = []
@@ -56,8 +58,8 @@ def categories(layers):
         "В полный рост": {"Oxford L"} <= layers and "Knee in front" not in layers,
         "В костюме": {"Tie", "Jacket"} <= layers,
         "За работой": bool({"MacBook lid", "iPad Air"} & layers),
-        "Жесты": "Fist" in layers or "Palm" in layers or {"Palm L", "Palm R"} <= layers,
-        "Крупный план": "AirPods Pro L" in layers or {"Shoulder L", "Shoulder R"} <= layers,
+        "Жесты": bool({"Fist", "Palm", "Wave"} & layers) or {"Palm L", "Palm R"} <= layers,
+        "Крупный план": bool({"AirPods Pro L", "Scarlet dress"} & layers) or {"Shoulder L", "Shoulder R"} <= layers,
     }
     return [title for title, matches in rules.items() if matches]
 
@@ -82,6 +84,7 @@ def entry(number, pose, item):
     poster = folder / "Tests" / f"TGS-{name}-000.png"
     return {
         "id": pose,
+        "character": item["character"],
         "number": number,
         "name": name,
         "title": OUTFIT_TITLES.get(pose) or player_text(page, r"<h1\b[^>]*>(.*?)</h1>", name),

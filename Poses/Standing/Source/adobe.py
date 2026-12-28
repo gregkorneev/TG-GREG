@@ -70,7 +70,7 @@ def make_comp(project,doc):
     print(comp.name,len(comp.layers),flush=True)
 
 
-def build_ae(name='Navy', stem='Standing'):
+def build_ae(name='Navy', stem='Standing', *, composition=None):
     project=ae.new(platform='macos').project
     shot=json.loads((OUT/'Design'/(name+'.json')).read_bytes())
     make_comp(project,shot)
@@ -78,7 +78,7 @@ def build_ae(name='Navy', stem='Standing'):
     project.save(output)
     parsed=ae.parse(output).project
     c,=parsed.compositions
-    assert c.name==shot['nm']==name
+    assert c.name==shot['nm']==(composition or name)
     names={l['ind']:l['nm'] for l in shot['layers']}
     assert len(shot['layers'])==len(c.layers)
     assert (c.width,c.height,c.frame_rate,c.work_area_duration_frame)==(512,512,60,180)

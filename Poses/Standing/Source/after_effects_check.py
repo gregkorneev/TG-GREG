@@ -24,11 +24,11 @@ def read_tiff(f):
     return a[:,:,:3].astype('int16')+((255-a[:,:,3:4]) if matte==0 else 0),a[:,:,3]
 
 
-def compare(name, project='Standing.aep'):
+def compare(name, project='Standing.aep', *, composition=None):
     rows=[]
     with tempfile.TemporaryDirectory() as tmp:
         target=Path(tmp)/(name+'_[####].tif')
-        args=[CLI,'-project',str(OUT/project),'-comp',name,'-s','0','-e',str(END-1),
+        args=[CLI,'-project',str(OUT/project),'-comp',composition or name,'-s','0','-e',str(END-1),
               '-OMtemplate',TEMPLATE,'-output',str(target),'-mfr','OFF','40','-close','DO_NOT_SAVE_CHANGES','-sound','OFF']
         run=subprocess.run(args,capture_output=True,timeout=180)
         if run.returncode:

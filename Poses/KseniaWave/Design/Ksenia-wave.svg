@@ -1,0 +1,481 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Ksenia-wave / KseniaWave</title>
+  <defs>
+    <radialGradient id="grad_Upper_arm_1" gradientUnits="userSpaceOnUse" cx="170.11" cy="394.24" r="76.30575993986298">
+      <stop offset="0.0" stop-color="#FFCB8E" />
+      <stop offset="0.5" stop-color="#FFA766" />
+      <stop offset="1.0" stop-color="#EF7935" />
+    </radialGradient>
+    <linearGradient id="grad_Forearm_1" gradientUnits="userSpaceOnUse" x1="126.76" y1="405.69" x2="173.38" y2="385.65">
+      <stop offset="0.0" stop-color="#F68139" />
+      <stop offset="0.5" stop-color="#FFA564" />
+      <stop offset="1.0" stop-color="#FFBB7B" />
+    </linearGradient>
+    <radialGradient id="grad_Wave_1" gradientUnits="userSpaceOnUse" cx="122.67" cy="323.49" r="44.440365660061794">
+      <stop offset="0.0" stop-color="#FFC186" />
+      <stop offset="0.5" stop-color="#FFAE70" />
+      <stop offset="1.0" stop-color="#F78940" />
+    </radialGradient>
+    <linearGradient id="grad_Right_arm_3" gradientUnits="userSpaceOnUse" x1="372.16" y1="413.47" x2="406.51" y2="448.23">
+      <stop offset="0.0" stop-color="#FFC084" />
+      <stop offset="0.5" stop-color="#FFA767" />
+      <stop offset="1.0" stop-color="#EA722C" />
+    </linearGradient>
+    <radialGradient id="grad_Puff_sleeves_1" gradientUnits="userSpaceOnUse" cx="217.55" cy="327.17" r="32.69385875053599">
+      <stop offset="0.0" stop-color="#CF0016" />
+      <stop offset="0.5" stop-color="#9E000E" />
+      <stop offset="1.0" stop-color="#5A0006" />
+    </radialGradient>
+    <radialGradient id="grad_Puff_sleeves_5" gradientUnits="userSpaceOnUse" cx="378.7" cy="324.71" r="41.741826744885074">
+      <stop offset="0.0" stop-color="#C50013" />
+      <stop offset="0.5" stop-color="#9B000F" />
+      <stop offset="1.0" stop-color="#560006" />
+    </radialGradient>
+    <linearGradient id="grad_Neck_1" gradientUnits="userSpaceOnUse" x1="299.35" y1="274.81" x2="300.58" y2="351.71">
+      <stop offset="0.0" stop-color="#DD6528" />
+      <stop offset="0.5" stop-color="#FFAC69" />
+      <stop offset="1.0" stop-color="#FFD194" />
+    </linearGradient>
+    <linearGradient id="grad_Scarlet_dress_1" gradientUnits="userSpaceOnUse" x1="229.41" y1="365.2" x2="360.7" y2="394.24">
+      <stop offset="0.0" stop-color="#BA0011" />
+      <stop offset="0.5" stop-color="#92000C" />
+      <stop offset="1.0" stop-color="#620009" />
+    </linearGradient>
+    <linearGradient id="grad_Scarlet_dress_5" gradientUnits="userSpaceOnUse" x1="214.28" y1="474.81" x2="363.98" y2="480.54">
+      <stop offset="0.0" stop-color="#BA0013" />
+      <stop offset="0.5" stop-color="#A4000D" />
+      <stop offset="1.0" stop-color="#6D0008" />
+    </linearGradient>
+    <linearGradient id="grad_Frogging_4" gradientUnits="userSpaceOnUse" x1="256.41" y1="359.07" x2="256.41" y2="373.79">
+      <stop offset="0.0" stop-color="#FFE68A" />
+      <stop offset="0.5" stop-color="#BD6312" />
+      <stop offset="1.0" stop-color="#773302" />
+    </linearGradient>
+    <radialGradient id="grad_Frogging_5" gradientUnits="userSpaceOnUse" cx="254.36" cy="363.57" r="8.178000978234225">
+      <stop offset="0.0" stop-color="#FFF9BC" />
+      <stop offset="0.5" stop-color="#F5B747" />
+      <stop offset="1.0" stop-color="#8B3705" />
+    </radialGradient>
+    <linearGradient id="grad_Frogging_8" gradientUnits="userSpaceOnUse" x1="318.58" y1="359.07" x2="318.58" y2="373.79">
+      <stop offset="0.0" stop-color="#FFE68A" />
+      <stop offset="0.5" stop-color="#BD6312" />
+      <stop offset="1.0" stop-color="#773302" />
+    </linearGradient>
+    <radialGradient id="grad_Frogging_9" gradientUnits="userSpaceOnUse" cx="316.53" cy="363.57" r="8.17800097823426">
+      <stop offset="0.0" stop-color="#FFF9BC" />
+      <stop offset="0.5" stop-color="#F5B747" />
+      <stop offset="1.0" stop-color="#8B3705" />
+    </radialGradient>
+    <linearGradient id="grad_Frogging_15" gradientUnits="userSpaceOnUse" x1="258.86" y1="386.47" x2="258.86" y2="401.19">
+      <stop offset="0.0" stop-color="#FFE68A" />
+      <stop offset="0.5" stop-color="#BD6312" />
+      <stop offset="1.0" stop-color="#773302" />
+    </linearGradient>
+    <radialGradient id="grad_Frogging_16" gradientUnits="userSpaceOnUse" cx="256.82" cy="390.97" r="8.178000978234214">
+      <stop offset="0.0" stop-color="#FFF9BC" />
+      <stop offset="0.5" stop-color="#F5B747" />
+      <stop offset="1.0" stop-color="#8B3705" />
+    </radialGradient>
+    <linearGradient id="grad_Frogging_19" gradientUnits="userSpaceOnUse" x1="315.71" y1="386.47" x2="315.71" y2="401.19">
+      <stop offset="0.0" stop-color="#FFE68A" />
+      <stop offset="0.5" stop-color="#BD6312" />
+      <stop offset="1.0" stop-color="#773302" />
+    </linearGradient>
+    <radialGradient id="grad_Frogging_20" gradientUnits="userSpaceOnUse" cx="313.67" cy="390.97" r="8.17800097823418">
+      <stop offset="0.0" stop-color="#FFF9BC" />
+      <stop offset="0.5" stop-color="#F5B747" />
+      <stop offset="1.0" stop-color="#8B3705" />
+    </radialGradient>
+    <linearGradient id="grad_Frogging_26" gradientUnits="userSpaceOnUse" x1="260.5" y1="413.06" x2="260.5" y2="427.78">
+      <stop offset="0.0" stop-color="#FFE68A" />
+      <stop offset="0.5" stop-color="#BD6312" />
+      <stop offset="1.0" stop-color="#773302" />
+    </linearGradient>
+    <radialGradient id="grad_Frogging_27" gradientUnits="userSpaceOnUse" cx="258.45" cy="417.55" r="8.18600024431959">
+      <stop offset="0.0" stop-color="#FFF9BC" />
+      <stop offset="0.5" stop-color="#F5B747" />
+      <stop offset="1.0" stop-color="#8B3705" />
+    </radialGradient>
+    <linearGradient id="grad_Frogging_30" gradientUnits="userSpaceOnUse" x1="312.85" y1="413.06" x2="312.85" y2="427.78">
+      <stop offset="0.0" stop-color="#FFE68A" />
+      <stop offset="0.5" stop-color="#BD6312" />
+      <stop offset="1.0" stop-color="#773302" />
+    </linearGradient>
+    <radialGradient id="grad_Frogging_31" gradientUnits="userSpaceOnUse" cx="310.81" cy="417.55" r="8.180006112467149">
+      <stop offset="0.0" stop-color="#FFF9BC" />
+      <stop offset="0.5" stop-color="#F5B747" />
+      <stop offset="1.0" stop-color="#8B3705" />
+    </radialGradient>
+    <linearGradient id="grad_Frogging_37" gradientUnits="userSpaceOnUse" x1="262.13" y1="439.64" x2="262.13" y2="454.37">
+      <stop offset="0.0" stop-color="#FFE68A" />
+      <stop offset="0.5" stop-color="#BD6312" />
+      <stop offset="1.0" stop-color="#773302" />
+    </linearGradient>
+    <radialGradient id="grad_Frogging_38" gradientUnits="userSpaceOnUse" cx="260.09" cy="444.14" r="8.17800097823426">
+      <stop offset="0.0" stop-color="#FFF9BC" />
+      <stop offset="0.5" stop-color="#F5B747" />
+      <stop offset="1.0" stop-color="#8B3705" />
+    </radialGradient>
+    <linearGradient id="grad_Frogging_41" gradientUnits="userSpaceOnUse" x1="310.4" y1="439.64" x2="310.4" y2="454.37">
+      <stop offset="0.0" stop-color="#FFE68A" />
+      <stop offset="0.5" stop-color="#BD6312" />
+      <stop offset="1.0" stop-color="#773302" />
+    </linearGradient>
+    <radialGradient id="grad_Frogging_42" gradientUnits="userSpaceOnUse" cx="308.35" cy="444.14" r="8.178000978234225">
+      <stop offset="0.0" stop-color="#FFF9BC" />
+      <stop offset="0.5" stop-color="#F5B747" />
+      <stop offset="1.0" stop-color="#8B3705" />
+    </radialGradient>
+    <radialGradient id="grad_Head_1" gradientUnits="userSpaceOnUse" cx="170.93" cy="258.05" r="58.025906283314534">
+      <stop offset="0.0" stop-color="#7C2C11" />
+      <stop offset="0.5" stop-color="#411103" />
+      <stop offset="1.0" stop-color="#210700" />
+    </radialGradient>
+    <radialGradient id="grad_Head_8" gradientUnits="userSpaceOnUse" cx="317.76" cy="168.06" r="142.74529939721307">
+      <stop offset="0.0" stop-color="#FFC184" />
+      <stop offset="0.5" stop-color="#FFB072" />
+      <stop offset="1.0" stop-color="#FB8B47" />
+    </radialGradient>
+    <radialGradient id="grad_Head_9" gradientUnits="userSpaceOnUse" cx="307.94" cy="169.7" r="141.4737717741349">
+      <stop offset="0.0" stop-color="#FFBD82" />
+      <stop offset="0.5" stop-color="#FFB274" />
+      <stop offset="1.0" stop-color="#FF9F5F" />
+    </radialGradient>
+    <radialGradient id="grad_Ear_1" gradientUnits="userSpaceOnUse" cx="199.97" cy="234.32" r="35.40777598212008">
+      <stop offset="0.0" stop-color="#FF904B" />
+      <stop offset="0.5" stop-color="#FFAE6A" />
+      <stop offset="1.0" stop-color="#F57830" />
+    </radialGradient>
+    <linearGradient id="grad_Chestnut_hair_1" gradientUnits="userSpaceOnUse" x1="157.02" y1="156.2" x2="359.89" y2="76.45">
+      <stop offset="0.0" stop-color="#421204" />
+      <stop offset="0.5" stop-color="#803013" />
+      <stop offset="1.0" stop-color="#3C1002" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_hair_8" gradientUnits="userSpaceOnUse" x1="157.84" y1="189.33" x2="326.35" y2="33.1">
+      <stop offset="0.0" stop-color="#662209" />
+      <stop offset="0.5" stop-color="#A63B16" />
+      <stop offset="1.0" stop-color="#531503" />
+    </linearGradient>
+    <linearGradient id="grad_Chestnut_hair_13" gradientUnits="userSpaceOnUse" x1="163.98" y1="208.15" x2="321.85" y2="34.73">
+      <stop offset="0.0" stop-color="#722206" />
+      <stop offset="0.5" stop-color="#962E09" />
+      <stop offset="1.0" stop-color="#3C0C00" />
+    </linearGradient>
+    <radialGradient id="grad_Gold_flower_1" gradientUnits="userSpaceOnUse" cx="214.69" cy="251.91" r="6.080962094932041">
+      <stop offset="0.0" stop-color="#FFF6BD" />
+      <stop offset="0.5" stop-color="#EFA636" />
+      <stop offset="1.0" stop-color="#944202" />
+    </radialGradient>
+    <radialGradient id="grad_Gold_flower_4" gradientUnits="userSpaceOnUse" cx="211.01" cy="257.58" r="6.08096209493202">
+      <stop offset="0.0" stop-color="#FFF6BD" />
+      <stop offset="0.5" stop-color="#EFA636" />
+      <stop offset="1.0" stop-color="#944202" />
+    </radialGradient>
+    <radialGradient id="grad_Gold_flower_7" gradientUnits="userSpaceOnUse" cx="203.65" cy="257.58" r="6.08096209493202">
+      <stop offset="0.0" stop-color="#FFF6BD" />
+      <stop offset="0.5" stop-color="#EFA636" />
+      <stop offset="1.0" stop-color="#944202" />
+    </radialGradient>
+    <radialGradient id="grad_Gold_flower_10" gradientUnits="userSpaceOnUse" cx="199.97" cy="251.91" r="6.080962094932041">
+      <stop offset="0.0" stop-color="#FFF6BD" />
+      <stop offset="0.5" stop-color="#EFA636" />
+      <stop offset="1.0" stop-color="#944202" />
+    </radialGradient>
+    <radialGradient id="grad_Gold_flower_13" gradientUnits="userSpaceOnUse" cx="203.65" cy="246.24" r="6.08096209493202">
+      <stop offset="0.0" stop-color="#FFF6BD" />
+      <stop offset="0.5" stop-color="#EFA636" />
+      <stop offset="1.0" stop-color="#944202" />
+    </radialGradient>
+    <radialGradient id="grad_Gold_flower_16" gradientUnits="userSpaceOnUse" cx="211.01" cy="246.24" r="6.08096209493202">
+      <stop offset="0.0" stop-color="#FFF6BD" />
+      <stop offset="0.5" stop-color="#EFA636" />
+      <stop offset="1.0" stop-color="#944202" />
+    </radialGradient>
+    <radialGradient id="grad_Gold_flower_19" gradientUnits="userSpaceOnUse" cx="207.33" cy="251.91" r="6.080962094932023">
+      <stop offset="0.0" stop-color="#FFF6BD" />
+      <stop offset="0.5" stop-color="#EFA636" />
+      <stop offset="1.0" stop-color="#944202" />
+    </radialGradient>
+    <radialGradient id="grad_Iris_L_2" gradientUnits="userSpaceOnUse" cx="278.5" cy="227.78" r="32.32015160855531">
+      <stop offset="0.0" stop-color="#101018" />
+      <stop offset="0.5" stop-color="#050409" />
+      <stop offset="1.0" stop-color="#010103" />
+    </radialGradient>
+    <radialGradient id="grad_Iris_L_3" gradientUnits="userSpaceOnUse" cx="271.95" cy="201.19" r="16.292185243238563">
+      <stop offset="0.0" stop-color="#FFFEF7" />
+      <stop offset="0.5" stop-color="#BCB7B5" />
+      <stop offset="1.0" stop-color="#565359" />
+    </radialGradient>
+    <radialGradient id="grad_Iris_L_4" gradientUnits="userSpaceOnUse" cx="278.5" cy="226.55" r="12.504367237089594">
+      <stop offset="0.0" stop-color="#303034" />
+      <stop offset="0.5" stop-color="#16191D" />
+      <stop offset="1.0" stop-color="#0C0C10" />
+    </radialGradient>
+    <radialGradient id="grad_Iris_R_2" gradientUnits="userSpaceOnUse" cx="379.11" cy="215.51" r="32.32040377223032">
+      <stop offset="0.0" stop-color="#101018" />
+      <stop offset="0.5" stop-color="#050409" />
+      <stop offset="1.0" stop-color="#010103" />
+    </radialGradient>
+    <radialGradient id="grad_Iris_R_3" gradientUnits="userSpaceOnUse" cx="372.56" cy="188.92" r="16.29695677112755">
+      <stop offset="0.0" stop-color="#FFFEF7" />
+      <stop offset="0.5" stop-color="#BCB7B5" />
+      <stop offset="1.0" stop-color="#565359" />
+    </radialGradient>
+    <radialGradient id="grad_Iris_R_4" gradientUnits="userSpaceOnUse" cx="379.11" cy="214.28" r="12.514171966214928">
+      <stop offset="0.0" stop-color="#303034" />
+      <stop offset="0.5" stop-color="#16191D" />
+      <stop offset="1.0" stop-color="#0C0C10" />
+    </radialGradient>
+  </defs>
+  <g id="Upper_arm">
+    <title>Upper arm</title>
+    <path id="Upper_arm_0_Shape" d="M154.16 426.14 L194.65 359.07 L226.14 383.2 C214.69 407.33 188.51 450.27 173.38 449.87 C161.93 449.87 153.75 437.19 154.16 426.14 Z" fill="#8D3509" />
+    <path id="Upper_arm_1_Shape" d="M157.02 426.55 L194.65 363.57 L222.46 382.79 C211.01 404.06 188.51 444.96 173.38 446.19 C164.38 446.19 154.98 433.1 157.02 426.55 Z" fill="url(#grad_Upper_arm_1)" />
+    <path id="Upper_arm_2_Shape" d="M177.47 394.24 L194.24 366.84 C203.65 369.29 211.01 375.43 217.15 381.56 C211.42 396.7 195.47 422.46 179.52 433.1 C187.29 420.42 182.79 402.42 177.47 394.24 Z" fill="#FFB36F" />
+    <path id="Upper_arm_3_Shape" d="M189.74 371.75 L194.24 364.38 C206.1 364.38 220.01 373.79 223.28 384.43 L218.78 389.74 C210.6 377.06 200.38 372.16 189.74 371.75 Z" fill="#D76B2A" />
+  </g>
+  <g id="Forearm">
+    <title>Forearm</title>
+    <path id="Forearm_0_Shape" d="M120.62 358.66 C116.53 343.12 134.12 335.75 144.34 348.43 C152.93 368.48 162.34 380.75 175.43 395.06 C182.79 404.47 191.38 421.64 186.06 437.6 C181.15 452.32 171.34 453.96 159.48 443.32 C139.84 426.55 129.62 386.47 120.62 358.66 Z" fill="#8D3509" />
+    <path id="Forearm_1_Shape" d="M123.48 355.8 C118.58 343.12 134.53 338.21 141.89 349.66 C151.71 370.52 166.02 388.92 175.43 398.33 C184.02 408.15 192.2 426.96 182.79 440.46 C172.16 456 155.8 435.96 146.8 421.24 C136.16 404.88 129.62 375.02 123.48 355.8 Z" fill="url(#grad_Forearm_1)" />
+    <path id="Forearm_2_Shape" d="M125.94 359.89 C137.39 398.74 150.89 435.14 172.16 439.23 C179.93 440.46 185.65 430.64 188.51 420.01 C185.65 448.23 171.34 456 156.2 435.14 C140.25 415.1 130.85 386.47 125.94 359.89 Z" fill="#FFB374" />
+    <path id="Forearm_3_Shape" d="M159.07 377.06 C176.25 395.06 181.97 400.79 182.79 415.92 C177.47 399.97 170.11 398.33 159.07 377.06 Z" fill="#D56B26" />
+  </g>
+  <g id="Wave">
+    <title>Wave</title>
+    <path id="Wave_0_Shape" d="M121.85 361.93 C114.49 360.29 107.12 353.75 98.53 344.34 L84.22 336.57 C75.22 330.85 81.36 319.39 90.36 324.71 L99.76 329.21 L85.86 315.71 C79.31 308.35 86.67 300.99 93.63 306.72 L102.22 314.49 L95.26 301.81 C90.76 293.22 100.99 288.31 107.12 296.49 L117.35 308.76 L113.67 297.72 C110.4 287.9 121.85 283.81 126.35 294.45 C132.07 305.08 134.12 314.9 138.21 319.39 C142.71 307.53 152.93 303.03 158.25 309.99 C161.93 315.71 154.98 319.39 152.93 326.76 C151.71 341.07 150.07 344.34 143.93 352.12 C139.84 360.29 130.85 364.38 121.85 361.93 Z" fill="#8D3509" />
+    <path id="Wave_1_Shape" d="M123.48 359.48 C113.67 357.02 107.94 350.07 100.58 341.89 L85.86 334.12 C79.31 330.44 83.81 323.89 90.76 327.57 L104.26 333.71 L87.9 314.08 C83.4 309.17 88.72 305.49 93.22 309.99 L112.03 327.17 L97.72 300.58 C94.85 295.26 101.4 292.81 105.49 298.94 L121.03 317.76 L116.12 296.49 C114.49 289.95 120.62 288.72 124.3 295.67 C129.21 304.26 132.48 316.12 138.62 324.71 C143.12 313.26 151.71 306.31 156.2 311.62 C159.48 316.12 151.3 318.58 150.07 325.94 C148.43 342.71 146.8 344.75 141.07 350.48 C138.62 357.84 130.44 360.7 123.48 359.48 Z" fill="url(#grad_Wave_1)" />
+    <path id="Wave_2_Shape" d="M120.62 351.71 C129.62 354.16 140.66 350.48 146.39 342.3 C142.71 355.8 136.16 361.52 125.53 360.7 L120.62 351.71 Z" fill="#FBA05B" />
+    <path id="Wave_3_Shape" d="M127.98 342.3 C127.17 333.71 131.66 325.53 138.62 324.71 C132.89 329.21 130.44 333.71 127.98 342.3 Z" fill="#CC601F" />
+    <path id="Wave_4_Shape" d="M111.21 341.48 C113.26 332.48 119.8 327.57 127.57 325.53 C120.62 330.44 115.71 334.53 111.21 341.48 Z" fill="#E57833" />
+    <path id="Wave_5_Shape" d="M97.31 326.76 L105.9 332.89 L104.26 335.35 L97.31 326.76 Z" fill="#AE4816" />
+    <path id="Wave_6_Shape" d="M103.85 318.58 L112.85 325.53 L110.4 327.57 L103.85 318.58 Z" fill="#B54913" />
+    <path id="Wave_7_Shape" d="M114.9 308.76 L123.08 316.94 L119.8 318.58 L114.9 308.76 Z" fill="#A74A1A" />
+    <path id="Wave_8_Shape" d="M104.67 334.94 C107.53 325.94 118.58 316.53 130.85 316.53 C119.39 320.21 111.21 326.76 104.67 334.94 Z" fill="#FFDB9F" />
+    <path id="Wave_9_Shape" d="M142.3 319.8 C145.57 310.81 154.98 306.31 156.2 314.08 C152.93 309.58 146.39 316.12 142.3 319.8 Z" fill="#FFDB9F" />
+    <path id="Wave_10_Wrist" d="M132.89 345.57 C138.76 345.57 143.53 349.97 143.53 355.39 C143.53 360.81 138.76 365.2 132.89 365.2 C127.02 365.2 122.26 360.81 122.26 355.39 C122.26 349.97 127.02 345.57 132.89 345.57 Z" fill="#FFAB69" />
+  </g>
+  <g id="Right_arm">
+    <title>Right arm</title>
+    <path id="Right_arm_0_Shape" d="M307.94 454.77 L338.21 454.77 L354.57 469.91 L318.58 470.32 L307.94 454.77 Z" fill="#380008" />
+    <path id="Right_arm_1_Shape" d="M348.02 309.99 L375.84 310.4 L378.7 359.89 L338.21 357.84 L348.02 309.99 Z" fill="#380008" />
+    <path id="Right_arm_2_Shape" d="M375.43 372.97 L412.24 348.84 C439.64 379.93 455.18 396.7 433.1 417.96 C415.92 434.32 389.33 457.23 374.61 465.82 C360.29 473.18 355.8 460.09 343.12 466.63 C338.62 468.68 334.53 466.63 333.3 463.77 C327.17 465.41 323.08 461.73 325.53 457.23 C317.76 458.45 316.12 450.27 321.44 442.5 C313.67 439.64 330.03 418.78 346.39 424.92 L366.02 435.14 L398.74 397.92 L375.43 372.97 Z" fill="#8D3509" />
+    <path id="Right_arm_3_Shape" d="M379.93 374.2 L411.83 352.52 C436.78 381.56 450.27 396.7 431.87 414.69 C416.33 430.64 388.92 454.37 372.97 462.95 C361.11 468.68 355.39 456.41 341.48 464.18 C337.8 466.63 334.12 464.59 336.57 459.68 C330.03 464.59 324.71 460.5 329.62 454.37 C320.21 459.27 316.53 452.32 327.17 441.28 C313.67 442.1 330.85 422.46 344.34 426.96 L366.43 438.82 L402.42 397.92 L379.93 374.2 Z" fill="url(#grad_Right_arm_3)" />
+    <path id="Right_arm_4_Shape" d="M369.7 438.41 L405.28 398.33 C410.19 393.01 420.42 392.61 427.78 394.24 C415.92 395.06 390.97 434.32 370.93 443.32 L369.7 438.41 Z" fill="#FFBB80" />
+    <path id="Right_arm_5_Shape" d="M393.83 405.69 C402.42 394.24 410.19 387.7 422.87 392.61 C412.65 391.79 404.06 399.15 393.83 405.69 Z" fill="#BB521B" />
+    <path id="Right_arm_6_Shape" d="M381.15 372.56 L410.19 351.71 L417.15 359.48 C407.74 361.52 396.29 370.11 389.33 381.56 L404.47 394.24 L401.19 397.92 L381.15 372.56 Z" fill="#E37937" />
+    <path id="Right_arm_7_Shape" d="M321.03 447 C328.8 436.37 338.21 431.05 351.71 437.6 C339.03 436.78 330.85 440.46 321.03 447 Z" fill="#B94A12" />
+    <path id="Right_arm_8_Shape" d="M325.53 458.05 C327.57 451.09 340.66 442.5 353.34 449.05 C340.66 448.23 331.66 453.14 325.53 458.05 Z" fill="#C25817" />
+    <path id="Right_arm_9_Shape" d="M333.71 463.36 C338.21 456.41 350.07 453.55 356.2 457.64 C345.98 457.23 338.62 461.32 333.71 463.36 Z" fill="#BF5419" />
+    <path id="Right_arm_10_Shape" d="M324.3 438.82 C330.85 424.92 341.07 424.1 352.52 431.87 C340.25 427.78 333.3 430.64 324.3 438.82 Z" fill="#FFDB9E" />
+  </g>
+  <g id="Puff_sleeves">
+    <title>Puff sleeves</title>
+    <path id="Puff_sleeves_0_Shape" d="M192.61 356.2 C178.29 331.26 216.33 282.58 252.32 302.63 L230.23 390.56 C220.83 381.15 206.51 368.88 188.92 365.61 C187.7 362.34 188.92 359.07 192.61 356.2 Z" fill="#380008" />
+    <path id="Puff_sleeves_1_Shape" d="M197.1 355.8 C180.34 330.44 223.28 286.68 251.09 306.72 L228.6 375.84 C219.6 363.57 208.97 358.66 197.1 355.8 Z" fill="url(#grad_Puff_sleeves_1)" />
+    <path id="Puff_sleeves_2_Shape" d="M198.33 354.57 C179.52 324.3 223.28 290.76 244.96 304.26 C213.87 300.58 191.79 336.16 198.33 354.57 Z" fill="#D5081A" />
+    <path id="Puff_sleeves_3_Shape" d="M192.2 362.34 C197.51 347.62 222.05 365.61 228.6 372.97 L227.78 382.79 C216.74 369.7 201.19 363.98 192.2 362.34 Z" fill="#83000B" />
+    <path id="Puff_sleeves_4_Shape" d="M348.02 315.31 C370.52 275.22 426.96 307.12 414.69 347.62 C417.15 349.25 418.78 353.34 417.55 355.8 C402.01 359.48 390.97 367.66 381.97 381.97 C367.25 381.15 359.07 370.11 354.57 365.2 L348.02 315.31 Z" fill="#380008" />
+    <path id="Puff_sleeves_5_Shape" d="M351.71 318.58 C376.25 278.5 422.87 312.85 411.42 348.43 C397.51 353.34 387.7 363.98 379.11 375.43 C366.02 373.79 352.52 359.48 351.3 348.02 L351.71 318.58 Z" fill="url(#grad_Puff_sleeves_5)" />
+    <path id="Puff_sleeves_6_Shape" d="M356.2 315.71 C370.93 285.86 418.78 303.85 411.42 343.53 C407.33 316.94 384.02 291.99 356.2 315.71 Z" fill="#DC081A" />
+    <path id="Puff_sleeves_7_Shape" d="M372.56 310.4 C395.47 308.35 411.01 339.44 396.7 346.8 C384.43 352.52 375.02 347.21 369.29 340.66 C377.88 350.48 393.01 341.89 387.29 326.35 C384.43 318.58 378.29 313.67 372.56 310.4 Z" fill="#80000A" />
+    <path id="Puff_sleeves_8_Shape" d="M379.52 374.2 C390.56 354.16 410.6 341.07 414.69 353.34 C397.11 357.02 388.52 370.52 381.56 377.88 L379.52 374.2 Z" fill="#A0040E" />
+  </g>
+  <g id="Neck">
+    <title>Neck</title>
+    <path id="Neck_0_Shape" d="M279.72 262.54 L325.12 262.54 L326.76 291.99 L339.03 304.67 L289.54 368.48 L264.18 307.12 L279.72 290.36 L279.72 262.54 Z" fill="#8D3509" />
+    <path id="Neck_1_Shape" d="M284.22 276.45 L321.85 275.22 L323.89 295.67 L288.31 355.8 L274.4 301.81 L284.22 290.36 L284.22 276.45 Z" fill="url(#grad_Neck_1)" />
+    <path id="Neck_2_Shape" d="M283.81 277.68 L321.44 275.22 L323.89 296.08 C320.21 313.67 291.99 303.44 283.81 294.86 L283.81 277.68 Z" fill="#EB803C" />
+  </g>
+  <g id="Scarlet_dress">
+    <title>Scarlet dress</title>
+    <path id="Scarlet_dress_0_Shape" d="M280.95 289.95 C274 305.08 253.96 300.17 246.59 308.35 C215.51 350.07 224.1 383.61 231.87 403.24 C235.96 417.55 233.91 436.78 232.69 444.14 C222.46 458.86 206.92 478.09 204.47 500.99 L376.25 500.99 C370.52 478.5 362.75 470.32 357.43 466.23 C350.89 462.54 341.89 466.63 338.21 467.45 L330.85 464.59 L324.71 459.27 L320.62 456.41 L318.99 446.59 L324.3 441.69 L319.8 438.82 C321.44 431.46 330.85 426.55 337.39 424.1 C341.07 404.88 360.29 380.34 363.57 366.84 C341.07 331.66 347.62 321.85 363.16 303.44 C349.66 303.03 334.12 296.9 326.35 289.54 C321.85 305.08 296.08 339.03 288.72 351.3 C280.13 327.98 273.59 307.12 280.95 289.95 Z" fill="#380008" />
+    <path id="Scarlet_dress_1_Shape" d="M274.4 298.13 C267.86 302.63 256.41 305.9 250.27 307.53 C210.19 361.52 249.46 385.65 237.19 444.14 L263.77 454.37 L313.26 456.82 L318.17 442.91 C318.99 431.46 326.35 425.74 336.16 421.24 C338.21 399.15 357.43 378.7 358.66 367.66 C341.48 343.94 342.71 321.44 353.75 305.49 C339.85 302.22 334.53 298.94 328.39 295.67 L288.72 358.66 C278.5 338.62 270.72 314.49 274.4 298.13 Z" fill="url(#grad_Scarlet_dress_1)" />
+    <path id="Scarlet_dress_2_Shape" d="M272.36 300.17 L253.55 309.58 C222.46 358.25 229.01 365.2 240.05 410.19 C220.83 357.02 226.96 340.25 249.46 307.12 L272.36 300.17 Z" fill="#DC0018" />
+    <path id="Scarlet_dress_3_Shape" d="M327.57 297.31 L338.62 305.49 L324.71 302.22 L293.22 351.71 L327.57 297.31 Z" fill="#CE0316" />
+    <path id="Scarlet_dress_4_Shape" d="M331.66 304.26 C347.62 321.44 325.94 368.88 334.12 393.83 C339.44 362.75 351.3 366.02 343.53 332.89 L352.12 306.72 L331.66 304.26 Z" fill="#6A0005" />
+    <path id="Scarlet_dress_5_Shape" d="M208.56 500.99 C214.69 477.27 229.01 459.68 238.82 446.59 C255.18 454.77 305.49 459.68 318.17 448.64 C318.58 465.41 333.3 469.5 353.34 467.04 L372.16 500.99 L208.56 500.99 Z" fill="url(#grad_Scarlet_dress_5)" />
+    <path id="Scarlet_dress_6_Shape" d="M228.19 500.99 L258.45 449.87 L261.32 451.09 L232.28 500.99 L228.19 500.99 Z" fill="#600008" />
+    <path id="Scarlet_dress_7_Shape" d="M339.85 500.99 L317.76 453.96 L314.9 454.77 L335.75 500.99 L339.85 500.99 Z" fill="#5F0005" />
+    <path id="Scarlet_dress_8_Shape" d="M213.87 500.99 C217.15 482.18 228.6 459.27 240.46 447.82 C232.69 462.14 223.28 483.4 220.42 500.99 L213.87 500.99 Z" fill="#DE0718" />
+  </g>
+  <g id="Frogging">
+    <title>Frogging</title>
+    <path id="Frogging_0_Shape" d="M256.41 361.11 L318.58 361.11 L318.58 371.75 L256.41 371.75 L256.41 361.11 Z" fill="#4A0004" />
+    <path id="Frogging_1_Shape" d="M256.41 362.75 L318.58 362.75 L318.58 368.88 L256.41 368.88 L256.41 362.75 Z" fill="#B3000B" />
+    <path id="Frogging_2_Shape" d="M256.41 363.16 L318.58 363.16 L318.58 364.38 L256.41 364.38 L256.41 363.16 Z" fill="#E91C25" />
+    <path id="Frogging_3_Shape" d="M256.41 358.25 C261.15 358.25 265 362.28 265 367.25 C265 372.22 261.15 376.25 256.41 376.25 C251.67 376.25 247.82 372.22 247.82 367.25 C247.82 362.28 251.67 358.25 256.41 358.25 Z" fill="#3A0500" />
+    <path id="Frogging_4_Shape" d="M256.41 359.48 C260.25 359.48 263.36 362.59 263.36 366.43 C263.36 370.27 260.25 373.38 256.41 373.38 C252.57 373.38 249.46 370.27 249.46 366.43 C249.46 362.59 252.57 359.48 256.41 359.48 Z" fill="url(#grad_Frogging_4)" />
+    <path id="Frogging_5_Shape" d="M256.41 360.7 C259.35 360.7 261.73 363.27 261.73 366.43 C261.73 369.59 259.35 372.16 256.41 372.16 C253.47 372.16 251.09 369.59 251.09 366.43 C251.09 363.27 253.47 360.7 256.41 360.7 Z" fill="url(#grad_Frogging_5)" />
+    <path id="Frogging_6_Shape" d="M254.36 362.34 C255.49 362.34 256.41 363.07 256.41 363.98 C256.41 364.88 255.49 365.61 254.36 365.61 C253.23 365.61 252.32 364.88 252.32 363.98 C252.32 363.07 253.23 362.34 254.36 362.34 Z" fill="#FFFFE8" />
+    <path id="Frogging_7_Shape" d="M318.58 358.25 C323.32 358.25 327.17 362.28 327.17 367.25 C327.17 372.22 323.32 376.25 318.58 376.25 C313.83 376.25 309.99 372.22 309.99 367.25 C309.99 362.28 313.83 358.25 318.58 358.25 Z" fill="#3A0500" />
+    <path id="Frogging_8_Shape" d="M318.58 359.48 C322.42 359.48 325.53 362.59 325.53 366.43 C325.53 370.27 322.42 373.38 318.58 373.38 C314.74 373.38 311.62 370.27 311.62 366.43 C311.62 362.59 314.74 359.48 318.58 359.48 Z" fill="url(#grad_Frogging_8)" />
+    <path id="Frogging_9_Shape" d="M318.58 360.7 C321.51 360.7 323.89 363.27 323.89 366.43 C323.89 369.59 321.51 372.16 318.58 372.16 C315.64 372.16 313.26 369.59 313.26 366.43 C313.26 363.27 315.64 360.7 318.58 360.7 Z" fill="url(#grad_Frogging_9)" />
+    <path id="Frogging_10_Shape" d="M316.53 362.34 C317.66 362.34 318.58 363.07 318.58 363.98 C318.58 364.88 317.66 365.61 316.53 365.61 C315.4 365.61 314.49 364.88 314.49 363.98 C314.49 363.07 315.4 362.34 316.53 362.34 Z" fill="#FFFFE8" />
+    <path id="Frogging_11_Shape" d="M258.86 388.52 L315.71 388.52 L315.71 399.15 L258.86 399.15 L258.86 388.52 Z" fill="#4A0004" />
+    <path id="Frogging_12_Shape" d="M258.86 390.15 L315.71 390.15 L315.71 396.29 L258.86 396.29 L258.86 390.15 Z" fill="#B3000B" />
+    <path id="Frogging_13_Shape" d="M258.86 390.56 L315.71 390.56 L315.71 391.79 L258.86 391.79 L258.86 390.56 Z" fill="#E91C25" />
+    <path id="Frogging_14_Shape" d="M258.86 385.65 C263.61 385.65 267.45 389.68 267.45 394.65 C267.45 399.62 263.61 403.65 258.86 403.65 C254.12 403.65 250.27 399.62 250.27 394.65 C250.27 389.68 254.12 385.65 258.86 385.65 Z" fill="#3A0500" />
+    <path id="Frogging_15_Shape" d="M258.86 386.88 C262.7 386.88 265.82 389.99 265.82 393.83 C265.82 397.67 262.7 400.79 258.86 400.79 C255.02 400.79 251.91 397.67 251.91 393.83 C251.91 389.99 255.02 386.88 258.86 386.88 Z" fill="url(#grad_Frogging_15)" />
+    <path id="Frogging_16_Shape" d="M258.86 388.11 C261.8 388.11 264.18 390.67 264.18 393.83 C264.18 397 261.8 399.56 258.86 399.56 C255.93 399.56 253.55 397 253.55 393.83 C253.55 390.67 255.93 388.11 258.86 388.11 Z" fill="url(#grad_Frogging_16)" />
+    <path id="Frogging_17_Shape" d="M256.82 389.74 C257.95 389.74 258.86 390.48 258.86 391.38 C258.86 392.28 257.95 393.01 256.82 393.01 C255.69 393.01 254.77 392.28 254.77 391.38 C254.77 390.48 255.69 389.74 256.82 389.74 Z" fill="#FFFFE8" />
+    <path id="Frogging_18_Shape" d="M315.71 385.65 C320.46 385.65 324.3 389.68 324.3 394.65 C324.3 399.62 320.46 403.65 315.71 403.65 C310.97 403.65 307.12 399.62 307.12 394.65 C307.12 389.68 310.97 385.65 315.71 385.65 Z" fill="#3A0500" />
+    <path id="Frogging_19_Shape" d="M315.71 386.88 C319.55 386.88 322.67 389.99 322.67 393.83 C322.67 397.67 319.55 400.79 315.71 400.79 C311.87 400.79 308.76 397.67 308.76 393.83 C308.76 389.99 311.87 386.88 315.71 386.88 Z" fill="url(#grad_Frogging_19)" />
+    <path id="Frogging_20_Shape" d="M315.71 388.11 C318.65 388.11 321.03 390.67 321.03 393.83 C321.03 397 318.65 399.56 315.71 399.56 C312.78 399.56 310.4 397 310.4 393.83 C310.4 390.67 312.78 388.11 315.71 388.11 Z" fill="url(#grad_Frogging_20)" />
+    <path id="Frogging_21_Shape" d="M313.67 389.74 C314.8 389.74 315.71 390.48 315.71 391.38 C315.71 392.28 314.8 393.01 313.67 393.01 C312.54 393.01 311.62 392.28 311.62 391.38 C311.62 390.48 312.54 389.74 313.67 389.74 Z" fill="#FFFFE8" />
+    <path id="Frogging_22_Shape" d="M260.5 415.1 L312.85 415.1 L312.85 425.74 L260.5 425.74 L260.5 415.1 Z" fill="#4A0004" />
+    <path id="Frogging_23_Shape" d="M260.5 416.74 L312.85 416.74 L312.85 422.87 L260.5 422.87 L260.5 416.74 Z" fill="#B3000B" />
+    <path id="Frogging_24_Shape" d="M260.5 417.15 L312.85 417.15 L312.85 418.37 L260.5 418.37 L260.5 417.15 Z" fill="#E91C25" />
+    <path id="Frogging_25_Shape" d="M260.5 412.24 C265.24 412.24 269.09 416.27 269.09 421.24 C269.09 426.21 265.24 430.23 260.5 430.23 C255.76 430.23 251.91 426.21 251.91 421.24 C251.91 416.27 255.76 412.24 260.5 412.24 Z" fill="#3A0500" />
+    <path id="Frogging_26_Shape" d="M260.5 413.47 C264.34 413.47 267.45 416.58 267.45 420.42 C267.45 424.26 264.34 427.37 260.5 427.37 C256.66 427.37 253.55 424.26 253.55 420.42 C253.55 416.58 256.66 413.47 260.5 413.47 Z" fill="url(#grad_Frogging_26)" />
+    <path id="Frogging_27_Shape" d="M260.5 414.69 C263.44 414.69 265.82 417.26 265.82 420.42 C265.82 423.58 263.44 426.14 260.5 426.14 C257.56 426.14 255.18 423.58 255.18 420.42 C255.18 417.26 257.56 414.69 260.5 414.69 Z" fill="url(#grad_Frogging_27)" />
+    <path id="Frogging_28_Shape" d="M258.45 416.33 C259.58 416.33 260.5 417.06 260.5 417.96 C260.5 418.87 259.58 419.6 258.45 419.6 C257.32 419.6 256.41 418.87 256.41 417.96 C256.41 417.06 257.32 416.33 258.45 416.33 Z" fill="#FFFFE8" />
+    <path id="Frogging_29_Shape" d="M312.85 412.24 C317.59 412.24 321.44 416.27 321.44 421.24 C321.44 426.21 317.59 430.23 312.85 430.23 C308.11 430.23 304.26 426.21 304.26 421.24 C304.26 416.27 308.11 412.24 312.85 412.24 Z" fill="#3A0500" />
+    <path id="Frogging_30_Shape" d="M312.85 413.47 C316.69 413.47 319.8 416.58 319.8 420.42 C319.8 424.26 316.69 427.37 312.85 427.37 C309.01 427.37 305.9 424.26 305.9 420.42 C305.9 416.58 309.01 413.47 312.85 413.47 Z" fill="url(#grad_Frogging_30)" />
+    <path id="Frogging_31_Shape" d="M312.85 414.69 C315.79 414.69 318.17 417.26 318.17 420.42 C318.17 423.58 315.79 426.14 312.85 426.14 C309.91 426.14 307.53 423.58 307.53 420.42 C307.53 417.26 309.91 414.69 312.85 414.69 Z" fill="url(#grad_Frogging_31)" />
+    <path id="Frogging_32_Shape" d="M310.81 416.33 C311.94 416.33 312.85 417.06 312.85 417.96 C312.85 418.87 311.94 419.6 310.81 419.6 C309.68 419.6 308.76 418.87 308.76 417.96 C308.76 417.06 309.68 416.33 310.81 416.33 Z" fill="#FFFFE8" />
+    <path id="Frogging_33_Shape" d="M262.13 441.69 L310.4 441.69 L310.4 452.32 L262.13 452.32 L262.13 441.69 Z" fill="#4A0004" />
+    <path id="Frogging_34_Shape" d="M262.13 443.32 L310.4 443.32 L310.4 449.46 L262.13 449.46 L262.13 443.32 Z" fill="#B3000B" />
+    <path id="Frogging_35_Shape" d="M262.13 443.73 L310.4 443.73 L310.4 444.96 L262.13 444.96 L262.13 443.73 Z" fill="#E91C25" />
+    <path id="Frogging_36_Shape" d="M262.13 438.82 C266.88 438.82 270.72 442.85 270.72 447.82 C270.72 452.79 266.88 456.82 262.13 456.82 C257.39 456.82 253.55 452.79 253.55 447.82 C253.55 442.85 257.39 438.82 262.13 438.82 Z" fill="#3A0500" />
+    <path id="Frogging_37_Shape" d="M262.13 440.05 C265.98 440.05 269.09 443.16 269.09 447 C269.09 450.84 265.98 453.96 262.13 453.96 C258.29 453.96 255.18 450.84 255.18 447 C255.18 443.16 258.29 440.05 262.13 440.05 Z" fill="url(#grad_Frogging_37)" />
+    <path id="Frogging_38_Shape" d="M262.13 441.28 C265.07 441.28 267.45 443.84 267.45 447 C267.45 450.17 265.07 452.73 262.13 452.73 C259.2 452.73 256.82 450.17 256.82 447 C256.82 443.84 259.2 441.28 262.13 441.28 Z" fill="url(#grad_Frogging_38)" />
+    <path id="Frogging_39_Shape" d="M260.09 442.91 C261.22 442.91 262.13 443.65 262.13 444.55 C262.13 445.45 261.22 446.19 260.09 446.19 C258.96 446.19 258.05 445.45 258.05 444.55 C258.05 443.65 258.96 442.91 260.09 442.91 Z" fill="#FFFFE8" />
+    <path id="Frogging_40_Shape" d="M310.4 438.82 C315.14 438.82 318.99 442.85 318.99 447.82 C318.99 452.79 315.14 456.82 310.4 456.82 C305.65 456.82 301.81 452.79 301.81 447.82 C301.81 442.85 305.65 438.82 310.4 438.82 Z" fill="#3A0500" />
+    <path id="Frogging_41_Shape" d="M310.4 440.05 C314.24 440.05 317.35 443.16 317.35 447 C317.35 450.84 314.24 453.96 310.4 453.96 C306.56 453.96 303.44 450.84 303.44 447 C303.44 443.16 306.56 440.05 310.4 440.05 Z" fill="url(#grad_Frogging_41)" />
+    <path id="Frogging_42_Shape" d="M310.4 441.28 C313.33 441.28 315.71 443.84 315.71 447 C315.71 450.17 313.33 452.73 310.4 452.73 C307.46 452.73 305.08 450.17 305.08 447 C305.08 443.84 307.46 441.28 310.4 441.28 Z" fill="url(#grad_Frogging_42)" />
+    <path id="Frogging_43_Shape" d="M308.35 442.91 C309.48 442.91 310.4 443.65 310.4 444.55 C310.4 445.45 309.48 446.19 308.35 446.19 C307.22 446.19 306.31 445.45 306.31 444.55 C306.31 443.65 307.22 442.91 308.35 442.91 Z" fill="#FFFFE8" />
+  </g>
+  <g id="Head">
+    <title>Head</title>
+    <path id="Head_0_Shape" d="M149.66 233.91 C121.03 200.78 130.44 168.06 141.07 157.43 C121.03 86.27 244.96 -28.66 346.8 25.73 C404.47 21.23 457.64 116.94 429.42 184.83 C413.87 214.28 446.59 249.05 402.83 264.59 C418.37 239.64 403.24 212.65 379.11 213.46 L235.55 268.27 C228.19 325.12 105.08 296.08 149.66 233.91 Z" fill="#270B04" />
+    <path id="Head_1_Shape" d="M150.07 237.59 C127.98 265.82 166.43 297.72 198.33 296.9 C225.32 296.08 232.28 275.22 231.87 263.77 L191.38 240.46 L150.07 237.59 Z" fill="url(#grad_Head_1)" />
+    <path id="Head_2_Shape" d="M152.11 238.41 C130.85 256.82 159.88 291.17 184.02 289.54 C161.52 286.27 141.07 257.23 156.2 244.55 L152.11 238.41 Z" fill="#87300C" />
+    <path id="Head_3_Shape" d="M163.98 248.64 C154.57 277.68 203.24 305.49 227.78 268.27 C213.06 289.54 177.47 277.68 163.98 248.64 Z" fill="#320900" />
+    <path id="Head_4_Shape" d="M163.57 246.59 C139.84 258.05 175.84 296.08 200.78 292.4 C172.56 286.68 151.3 256.41 163.57 246.59 Z" fill="#63210B" />
+    <path id="Head_5_Shape" d="M418.37 174.61 C402.83 204.06 437.19 229.01 403.24 263.77 C451.91 247.41 413.87 220.42 429.01 179.93 L418.37 174.61 Z" fill="#2D0702" />
+    <path id="Head_6_Shape" d="M416.74 200.78 C419.19 219.6 435.96 247 408.97 259.68 C432.28 242.5 415.92 224.1 416.74 200.78 Z" fill="#8D3412" />
+    <path id="Head_7_Shape" d="M179.52 198.74 C198.74 123.08 278.9 85.86 343.94 94.45 C411.01 95.67 404.47 162.34 409.78 210.19 C420.01 271.13 354.98 285.04 287.08 285.86 C234.73 286.68 224.1 266.23 217.15 249.87 L179.52 198.74 Z" fill="#B64A0E" />
+    <path id="Head_8_Shape" d="M187.7 202.83 C208.97 124.3 278.9 88.72 342.71 100.58 C401.19 100.99 401.6 159.48 406.1 210.19 C415.92 265.41 353.34 280.13 287.49 280.95 C240.46 281.77 224.51 261.73 211.42 243.32 L187.7 202.83 Z" fill="url(#grad_Head_8)" />
+    <path id="Head_9_Shape" d="M217.55 198.33 L273.59 124.71 C291.58 98.13 350.89 97.31 371.75 108.35 C391.79 119.8 399.15 170.11 401.6 211.42 C408.97 254.36 359.48 272.77 291.17 274.81 C253.55 276.45 227.78 253.55 217.55 198.33 Z" fill="url(#grad_Head_9)" />
+    <path id="Head_10_Shape" d="M197.51 199.56 C257.64 138.62 266.23 91.17 339.85 102.62 C314.49 106.31 295.67 105.9 278.5 132.07 C261.32 159.07 244.14 191.38 218.37 213.87 L197.51 199.56 Z" fill="#D4591D" />
+  </g>
+  <g id="Ear">
+    <title>Ear</title>
+    <path id="Ear_0_Shape" d="M200.78 211.42 C154.57 214.28 175.84 259.27 209.37 261.32 L222.46 247 L216.33 202.83 L200.78 211.42 Z" fill="#AC430E" />
+    <path id="Ear_1_Shape" d="M208.15 214.69 C163.16 215.51 177.88 253.55 208.97 257.64 L221.64 248.64 L214.28 205.69 L208.15 214.69 Z" fill="url(#grad_Ear_1)" />
+    <path id="Ear_2_Shape" d="M185.65 236.78 C181.97 223.28 197.92 219.19 208.15 237.19 C197.51 227.78 194.24 238.41 204.06 242.5 C197.1 245.37 186.47 239.23 185.65 236.78 Z" fill="#DF6528" />
+    <path id="Ear_3_Shape" d="M183.2 240.87 C170.11 211.83 215.92 204.88 209.37 230.64 C198.74 212.65 180.74 224.1 183.2 240.87 Z" fill="#FFBF81" />
+  </g>
+  <g id="Chestnut_hair">
+    <title>Chestnut hair</title>
+    <path id="Chestnut_hair_0_Shape" d="M207.33 222.05 C185.65 205.28 163.16 238.41 184.02 263.77 C151.71 249.46 123.08 217.96 134.94 170.11 L140.66 158.25 C129.62 75.22 248.64 -27.85 345.57 25.32 C397.92 19.6 462.95 109.58 426.96 186.88 L408.97 231.05 C394.65 160.7 411.01 105.9 341.07 103.03 C275.63 99.35 282.58 136.98 240.87 180.34 C225.32 197.51 221.24 205.69 215.51 222.87 L207.33 222.05 Z" fill="#240701" />
+    <path id="Chestnut_hair_1_Shape" d="M145.16 159.88 C130.44 75.63 251.5 -21.3 336.98 28.6 C277.68 40.46 255.18 86.27 226.55 131.66 L172.16 181.56 L145.16 159.88 Z" fill="url(#grad_Chestnut_hair_1)" />
+    <path id="Chestnut_hair_2_Shape" d="M144.34 152.52 C142.71 79.31 261.73 -18.03 335.35 28.6 C271.95 5.28 221.64 66.63 185.65 109.17 L144.34 152.52 Z" fill="#974424" />
+    <path id="Chestnut_hair_3_Shape" d="M159.48 106.31 C213.46 22.87 297.72 -1.26 337.8 29.82 C266.23 0.38 201.6 70.31 159.48 106.31 Z" fill="#D86428" />
+    <path id="Chestnut_hair_4_Shape" d="M206.1 58.04 C245.37 24.92 301.81 3.24 336.57 31.87 C295.26 11.83 266.63 22.46 245.78 33.5 L264.18 30.23 L206.1 58.04 Z" fill="#FF9B57" />
+    <path id="Chestnut_hair_5_Shape" d="M150.89 137.39 C179.11 96.08 244.14 25.73 315.71 34.73 C259.68 42.09 184.83 105.9 150.89 137.39 Z" fill="#481100" />
+    <path id="Chestnut_hair_6_Shape" d="M183.61 113.26 C212.24 76.45 270.31 26.55 313.26 35.14 C267.45 36.78 212.65 101.4 183.61 113.26 Z" fill="#A43912" />
+    <path id="Chestnut_hair_7_Shape" d="M141.89 213.87 C124.3 159.88 188.92 119.8 209.78 93.63 C258.86 34.32 300.58 15.1 339.85 26.14 C304.26 30.23 276.45 103.85 249.46 136.98 L141.89 213.87 Z" fill="#300C02" />
+    <path id="Chestnut_hair_8_Shape" d="M138.21 202.42 C129.62 152.93 203.65 121.44 237.59 78.49 C262.13 51.5 308.76 18.78 335.35 28.6 C292.4 23.69 280.13 97.31 223.28 139.84 L159.48 208.97 L138.21 202.42 Z" fill="url(#grad_Chestnut_hair_8)" />
+    <path id="Chestnut_hair_9_Shape" d="M141.07 194.65 C138.62 157.84 210.6 117.35 243.73 78.49 C271.54 44.96 300.99 35.14 312.85 37.19 C264.18 51.5 246.18 121.85 190.15 146.8 L195.47 139.03 C179.93 149.66 147.21 174.2 141.07 194.65 Z" fill="#D45720" />
+    <path id="Chestnut_hair_10_Shape" d="M145.57 179.93 C157.84 149.66 226.55 120.21 264.18 60.91 L234.73 99.76 L229.82 102.22 C218.37 120.62 158.25 145.98 145.57 179.93 Z" fill="#FC9552" />
+    <path id="Chestnut_hair_11_Shape" d="M139.03 199.97 C161.11 149.25 242.91 130.85 282.99 62.54 C258.86 121.44 206.92 152.93 164.38 179.11 L139.03 199.97 Z" fill="#541500" />
+    <path id="Chestnut_hair_12_Shape" d="M145.98 225.32 C135.75 186.88 159.88 169.7 213.46 138.21 C275.22 101.81 278.09 29.82 340.66 26.55 C297.72 38 301.4 94.04 253.96 139.44 L162.75 231.87 L145.98 225.32 Z" fill="#2B0700" />
+    <path id="Chestnut_hair_13_Shape" d="M149.66 230.64 C123.89 175.43 220.01 163.16 266.63 89.54 C291.17 51.09 304.26 31.46 338.62 29.01 C291.58 42.09 309.17 83.81 235.96 145.57 C201.6 175.02 167.66 173.38 149.66 230.64 Z" fill="url(#grad_Chestnut_hair_13)" />
+    <path id="Chestnut_hair_14_Shape" d="M146.39 208.15 C158.25 177.06 218.37 154.98 245.78 122.67 C273.59 90.76 286.27 47 326.35 33.91 C290.76 53.55 281.36 104.67 242.91 132.48 L247.82 123.89 C225.73 156.61 159.48 171.75 146.39 208.15 Z" fill="#DB5B26" />
+    <path id="Chestnut_hair_15_Shape" d="M159.48 184.43 C183.61 161.93 245.78 139.44 275.22 85.45 C262.54 123.89 222.87 149.66 201.19 160.29 L215.51 150.07 L159.48 184.43 Z" fill="#FA8B4B" />
+    <path id="Chestnut_hair_16_Shape" d="M179.52 259.68 C140.66 232.28 153.34 193.42 208.56 163.57 C297.72 115.3 279.31 41.28 337.8 33.5 L342.71 102.62 C280.13 80.95 259.27 198.74 207.33 195.06 C170.52 204.47 161.11 224.51 179.52 259.68 Z" fill="#300902" />
+    <path id="Chestnut_hair_17_Shape" d="M171.75 247 C134.94 199.56 227.78 163.57 254.36 134.94 C288.72 94.85 287.9 44.96 334.53 34.32 C295.67 46.59 297.72 101.4 262.13 136.98 C228.6 170.52 155.39 200.38 171.75 247 Z" fill="#671E06" />
+    <path id="Chestnut_hair_18_Shape" d="M169.29 219.6 C176.65 181.97 264.18 156.61 279.31 107.12 C267.45 164.38 181.56 183.61 169.29 219.6 Z" fill="#A9431A" />
+    <path id="Chestnut_hair_19_Shape" d="M201.19 204.88 C257.64 186.88 277.27 66.63 340.66 104.26 C276.04 96.9 282.99 135.75 239.23 184.83 C224.1 202.42 219.6 209.37 215.92 222.87 C207.74 224.92 212.24 211.83 201.19 204.88 Z" fill="#1B0400" />
+    <path id="Chestnut_hair_20_Shape" d="M212.24 213.87 C210.6 203.65 241.28 180.74 248.23 168.88 C234.73 191.79 219.6 197.51 215.92 220.83 L212.24 213.87 Z" fill="#561405" />
+    <path id="Chestnut_hair_21_Shape" d="M300.99 95.26 C289.54 62.54 316.53 26.96 340.25 31.05 L339.85 102.22 C331.26 83.81 309.99 94.04 300.99 95.26 Z" fill="#410D02" />
+    <path id="Chestnut_hair_22_Shape" d="M297.31 94.04 C296.49 48.64 323.49 36.78 338.21 32.69 C305.49 49.05 303.44 73.59 304.26 88.31 L297.31 94.04 Z" fill="#78250B" />
+    <path id="Chestnut_hair_23_Shape" d="M333.71 30.64 C389.74 4.87 474.41 132.89 408.97 214.28 C399.15 148.84 405.28 103.03 339.44 103.03 C344.75 76.04 313.26 46.59 333.71 30.64 Z" fill="#2A0600" />
+    <path id="Chestnut_hair_24_Shape" d="M337.8 32.28 C376.25 6.92 456.82 105.08 426.96 178.7 C426.55 110.81 354.57 99.76 337.8 32.28 Z" fill="#561403" />
+    <path id="Chestnut_hair_25_Shape" d="M340.66 33.1 C378.29 10.19 435.14 91.17 431.05 144.75 C419.19 77.68 357.43 70.72 340.66 33.1 Z" fill="#963510" />
+    <path id="Chestnut_hair_26_Shape" d="M350.48 31.46 C382.79 31.05 408.15 68.68 421.64 93.22 C390.97 58.45 376.65 42.91 350.48 31.46 Z" fill="#D35620" />
+    <path id="Chestnut_hair_27_Shape" d="M359.07 36.37 C384.02 46.18 388.92 67.04 407.33 74.4 C390.56 64.59 385.65 42.09 359.07 36.37 Z" fill="#F58239" />
+    <path id="Chestnut_hair_28_Shape" d="M338.21 42.09 C367.25 22.46 400.79 106.31 430.23 125.53 C397.11 114.9 366.02 54.77 338.21 49.05 L338.21 42.09 Z" fill="#340A02" />
+    <path id="Chestnut_hair_29_Shape" d="M337.39 52.32 C372.56 22.46 405.28 121.85 433.51 130.03 C424.1 170.93 389.74 95.67 354.98 77.68 L337.39 52.32 Z" fill="#883011" />
+    <path id="Chestnut_hair_30_Shape" d="M339.03 53.55 C368.88 31.87 383.61 98.13 421.64 118.58 C397.92 114.9 379.11 81.77 359.48 64.59 L339.03 53.55 Z" fill="#BE4819" />
+    <path id="Chestnut_hair_31_Shape" d="M332.48 61.32 C370.93 43.73 397.11 122.67 431.87 131.66 C428.19 154.16 427.37 168.06 418.37 189.33 C403.65 114.49 352.52 113.67 332.48 61.32 Z" fill="#4E1101" />
+    <path id="Chestnut_hair_32_Shape" d="M336.98 67.45 C371.75 57.23 390.97 125.94 426.14 133.71 C386.06 135.75 375.84 79.31 336.98 67.45 Z" fill="#7C2309" />
+    <path id="Chestnut_hair_33_Shape" d="M342.71 81.36 C377.06 74.81 396.7 136.57 423.69 146.39 C409.38 148.43 402.01 134.53 392.61 129.21 C365.61 99.35 350.48 114.08 342.71 81.36 Z" fill="#200500" />
+    <path id="Chestnut_hair_34_Shape" d="M344.34 94.04 C377.88 91.99 406.51 133.71 417.96 162.75 C411.83 161.11 406.1 150.89 400.79 145.57 C393.83 118.99 372.97 103.85 344.34 94.04 Z" fill="#571201" />
+    <path id="Chestnut_hair_35_Shape" d="M343.12 97.72 C366.84 96.49 388.52 121.44 393.83 134.94 C379.11 114.08 359.07 101.4 343.12 97.72 Z" fill="#8E3010" />
+  </g>
+  <g id="Gold_flower">
+    <title>Gold flower</title>
+    <path id="Gold_flower_0_Shape" d="M216.33 248.8 C218.95 248.8 221.07 250.93 221.07 253.55 C221.07 256.17 218.95 258.29 216.33 258.29 C213.71 258.29 211.58 256.17 211.58 253.55 C211.58 250.93 213.71 248.8 216.33 248.8 Z" fill="#A24008" />
+    <path id="Gold_flower_1_Shape" d="M216.33 249.46 C218.59 249.46 220.42 251.29 220.42 253.55 C220.42 255.8 218.59 257.64 216.33 257.64 C214.07 257.64 212.24 255.8 212.24 253.55 C212.24 251.29 214.07 249.46 216.33 249.46 Z" fill="url(#grad_Gold_flower_1)" />
+    <path id="Gold_flower_2_Shape" d="M215.1 250.27 C216 250.27 216.74 251.01 216.74 251.91 C216.74 252.81 216 253.55 215.1 253.55 C214.2 253.55 213.46 252.81 213.46 251.91 C213.46 251.01 214.2 250.27 215.1 250.27 Z" fill="#FFFFE6" />
+    <path id="Gold_flower_3_Shape" d="M212.65 254.47 C215.27 254.47 217.39 256.59 217.39 259.21 C217.39 261.83 215.27 263.96 212.65 263.96 C210.03 263.96 207.9 261.83 207.9 259.21 C207.9 256.59 210.03 254.47 212.65 254.47 Z" fill="#A24008" />
+    <path id="Gold_flower_4_Shape" d="M212.65 255.12 C214.9 255.12 216.74 256.95 216.74 259.21 C216.74 261.47 214.9 263.3 212.65 263.3 C210.39 263.3 208.56 261.47 208.56 259.21 C208.56 256.95 210.39 255.12 212.65 255.12 Z" fill="url(#grad_Gold_flower_4)" />
+    <path id="Gold_flower_5_Shape" d="M211.42 255.94 C212.32 255.94 213.06 256.67 213.06 257.58 C213.06 258.48 212.32 259.21 211.42 259.21 C210.52 259.21 209.78 258.48 209.78 257.58 C209.78 256.67 210.52 255.94 211.42 255.94 Z" fill="#FFFFE6" />
+    <path id="Gold_flower_6_Shape" d="M205.28 254.47 C207.9 254.47 210.03 256.59 210.03 259.21 C210.03 261.83 207.9 263.96 205.28 263.96 C202.66 263.96 200.54 261.83 200.54 259.21 C200.54 256.59 202.66 254.47 205.28 254.47 Z" fill="#A24008" />
+    <path id="Gold_flower_7_Shape" d="M205.28 255.12 C207.54 255.12 209.37 256.95 209.37 259.21 C209.37 261.47 207.54 263.3 205.28 263.3 C203.03 263.3 201.19 261.47 201.19 259.21 C201.19 256.95 203.03 255.12 205.28 255.12 Z" fill="url(#grad_Gold_flower_7)" />
+    <path id="Gold_flower_8_Shape" d="M204.06 255.94 C204.96 255.94 205.69 256.67 205.69 257.58 C205.69 258.48 204.96 259.21 204.06 259.21 C203.15 259.21 202.42 258.48 202.42 257.58 C202.42 256.67 203.15 255.94 204.06 255.94 Z" fill="#FFFFE6" />
+    <path id="Gold_flower_9_Shape" d="M201.6 248.8 C204.22 248.8 206.35 250.93 206.35 253.55 C206.35 256.17 204.22 258.29 201.6 258.29 C198.98 258.29 196.86 256.17 196.86 253.55 C196.86 250.93 198.98 248.8 201.6 248.8 Z" fill="#A24008" />
+    <path id="Gold_flower_10_Shape" d="M201.6 249.46 C203.86 249.46 205.69 251.29 205.69 253.55 C205.69 255.8 203.86 257.64 201.6 257.64 C199.34 257.64 197.51 255.8 197.51 253.55 C197.51 251.29 199.34 249.46 201.6 249.46 Z" fill="url(#grad_Gold_flower_10)" />
+    <path id="Gold_flower_11_Shape" d="M200.38 250.27 C201.28 250.27 202.01 251.01 202.01 251.91 C202.01 252.81 201.28 253.55 200.38 253.55 C199.47 253.55 198.74 252.81 198.74 251.91 C198.74 251.01 199.47 250.27 200.38 250.27 Z" fill="#FFFFE6" />
+    <path id="Gold_flower_12_Shape" d="M205.28 243.13 C207.9 243.13 210.03 245.26 210.03 247.88 C210.03 250.5 207.9 252.62 205.28 252.62 C202.66 252.62 200.54 250.5 200.54 247.88 C200.54 245.26 202.66 243.13 205.28 243.13 Z" fill="#A24008" />
+    <path id="Gold_flower_13_Shape" d="M205.28 243.79 C207.54 243.79 209.37 245.62 209.37 247.88 C209.37 250.14 207.54 251.97 205.28 251.97 C203.03 251.97 201.19 250.14 201.19 247.88 C201.19 245.62 203.03 243.79 205.28 243.79 Z" fill="url(#grad_Gold_flower_13)" />
+    <path id="Gold_flower_14_Shape" d="M204.06 244.61 C204.96 244.61 205.69 245.34 205.69 246.24 C205.69 247.15 204.96 247.88 204.06 247.88 C203.15 247.88 202.42 247.15 202.42 246.24 C202.42 245.34 203.15 244.61 204.06 244.61 Z" fill="#FFFFE6" />
+    <path id="Gold_flower_15_Shape" d="M212.65 243.13 C215.27 243.13 217.39 245.26 217.39 247.88 C217.39 250.5 215.27 252.62 212.65 252.62 C210.03 252.62 207.9 250.5 207.9 247.88 C207.9 245.26 210.03 243.13 212.65 243.13 Z" fill="#A24008" />
+    <path id="Gold_flower_16_Shape" d="M212.65 243.79 C214.9 243.79 216.74 245.62 216.74 247.88 C216.74 250.14 214.9 251.97 212.65 251.97 C210.39 251.97 208.56 250.14 208.56 247.88 C208.56 245.62 210.39 243.79 212.65 243.79 Z" fill="url(#grad_Gold_flower_16)" />
+    <path id="Gold_flower_17_Shape" d="M211.42 244.61 C212.32 244.61 213.06 245.34 213.06 246.24 C213.06 247.15 212.32 247.88 211.42 247.88 C210.52 247.88 209.78 247.15 209.78 246.24 C209.78 245.34 210.52 244.61 211.42 244.61 Z" fill="#FFFFE6" />
+    <path id="Gold_flower_18_Shape" d="M208.97 248.8 C211.59 248.8 213.71 250.93 213.71 253.55 C213.71 256.17 211.59 258.29 208.97 258.29 C206.34 258.29 204.22 256.17 204.22 253.55 C204.22 250.93 206.34 248.8 208.97 248.8 Z" fill="#A24008" />
+    <path id="Gold_flower_19_Shape" d="M208.97 249.46 C211.22 249.46 213.06 251.29 213.06 253.55 C213.06 255.8 211.22 257.64 208.97 257.64 C206.71 257.64 204.88 255.8 204.88 253.55 C204.88 251.29 206.71 249.46 208.97 249.46 Z" fill="url(#grad_Gold_flower_19)" />
+    <path id="Gold_flower_20_Shape" d="M207.74 250.27 C208.64 250.27 209.37 251.01 209.37 251.91 C209.37 252.81 208.64 253.55 207.74 253.55 C206.83 253.55 206.1 252.81 206.1 251.91 C206.1 251.01 206.83 250.27 207.74 250.27 Z" fill="#FFFFE6" />
+  </g>
+  <g id="Brows">
+    <title>Brows</title>
+    <path id="Brows_0_Shape" d="M245.78 175.84 C260.5 158.66 306.72 153.75 312.03 176.65 C292.81 176.25 271.95 164.38 245.78 175.84 Z" fill="#59220C" />
+    <path id="Brows_1_Shape" d="M253.55 169.7 C270.31 156.2 305.08 159.48 311.62 176.65 C295.67 162.34 266.63 164.38 253.55 169.7 Z" fill="#733317" />
+    <path id="Brows_2_Shape" d="M359.07 173.38 C352.93 161.52 394.24 142.3 401.19 166.43 C387.7 158.66 376.25 168.06 359.07 173.38 Z" fill="#59220C" />
+    <path id="Brows_3_Shape" d="M360.29 171.75 C366.84 155.39 393.83 148.02 401.19 166.43 C385.24 155.39 378.29 159.48 360.29 171.75 Z" fill="#733317" />
+    <path id="Brows_4_Shape" d="M289.54 162.75 L299.35 170.93 L302.22 175.84 L298.13 171.75 L289.54 162.75 Z" fill="#9D5430" />
+    <path id="Brows_5_Shape" d="M371.75 158.66 L358.25 172.97 L363.57 164.79 L371.75 158.66 Z" fill="#9D5430" />
+    <path id="Brows_6_Shape" d="M293.22 163.57 L303.03 171.75 L305.9 175.84 L301.81 171.75 L293.22 163.57 Z" fill="#9D5430" />
+    <path id="Brows_7_Shape" d="M375.43 157.84 L361.93 172.16 L367.25 163.57 L375.43 157.84 Z" fill="#9D5430" />
+    <path id="Brows_8_Shape" d="M296.9 164.38 L306.72 172.56 L309.58 175.84 L305.49 171.75 L296.9 164.38 Z" fill="#9D5430" />
+    <path id="Brows_9_Shape" d="M379.11 157.02 L365.61 171.34 L370.93 162.34 L379.11 157.02 Z" fill="#9D5430" />
+    <path id="Brows_10_Shape" d="M300.58 165.2 L310.4 173.38 L313.26 175.84 L309.17 171.75 L300.58 165.2 Z" fill="#9D5430" />
+    <path id="Brows_11_Shape" d="M382.79 156.2 L369.29 170.52 L374.61 161.11 L382.79 156.2 Z" fill="#9D5430" />
+  </g>
+  <g id="Nose_and_smile">
+    <title>Nose and smile</title>
+    <path id="Nose_and_smile_0_Shape" d="M338.62 214.69 L352.12 233.5 C350.89 238.41 343.94 243.73 338.62 239.64 L345.57 233.5 L338.62 214.69 Z" fill="#F38442" />
+    <path id="Nose_and_smile_1_Shape" d="M338.21 214.69 C339.85 222.05 341.07 235.55 345.57 233.91 L338.21 214.69 Z" fill="#FFDDA4" />
+    <path id="Nose_and_smile_2_Shape" d="M312.44 251.5 C321.85 260.09 344.34 276.45 360.7 246.18 C347.21 256 330.03 248.23 312.44 251.5 Z" fill="#EA6546" />
+    <path id="Nose_and_smile_3_Shape" d="M312.44 251.5 C331.66 253.55 350.89 248.64 360.7 246.18 C350.07 260.09 324.3 256.82 312.44 251.5 Z" fill="#B32F1E" />
+    <path id="Nose_and_smile_4_Shape" d="M312.85 251.5 C329.21 256 350.89 253.14 360.7 244.96 C352.93 256.82 328.39 259.68 312.85 252.73 L312.85 251.5 Z" fill="#8D2514" />
+    <path id="Nose_and_smile_5_Shape" d="M313.26 249.87 C314.39 249.87 315.31 250.78 315.31 251.91 C315.31 253.04 314.39 253.96 313.26 253.96 C312.13 253.96 311.21 253.04 311.21 251.91 C311.21 250.78 312.13 249.87 313.26 249.87 Z" fill="#982915" />
+    <path id="Nose_and_smile_6_Shape" d="M360.7 244.75 C361.72 244.75 362.54 245.58 362.54 246.59 C362.54 247.61 361.72 248.43 360.7 248.43 C359.69 248.43 358.86 247.61 358.86 246.59 C358.86 245.58 359.69 244.75 360.7 244.75 Z" fill="#982915" />
+    <path id="Nose_and_smile_7_Shape" d="M324.3 257.23 C330.44 258.86 338.21 259.68 348.84 256.82 C341.07 260.91 333.3 261.32 324.3 257.23 Z" fill="#FF9674" />
+  </g>
+  <g id="Iris_L">
+    <title>Iris L</title>
+    <path id="Iris_L_0_Shape" d="M278.5 187.29 C291.14 187.29 301.4 198.64 301.4 212.65 C301.4 226.65 291.14 238 278.5 238 C265.85 238 255.59 226.65 255.59 212.65 C255.59 198.64 265.85 187.29 278.5 187.29 Z" fill="#F48246" />
+    <path id="Iris_L_1_Shape" d="M278.5 190.15 C291.14 190.15 301.4 201.14 301.4 214.69 C301.4 228.24 291.14 239.23 278.5 239.23 C265.85 239.23 255.59 228.24 255.59 214.69 C255.59 201.14 265.85 190.15 278.5 190.15 Z" fill="#FFCE92" />
+    <path id="Iris_L_2_Shape" d="M278.5 189.74 C290.92 189.74 300.99 200.55 300.99 213.87 C300.99 227.2 290.92 238 278.5 238 C266.07 238 256 227.2 256 213.87 C256 200.55 266.07 189.74 278.5 189.74 Z" fill="url(#grad_Iris_L_2)" />
+    <path id="Iris_L_3_Shape" d="M274.4 195.8 C280.12 195.8 284.75 200.23 284.75 205.69 C284.75 211.16 280.12 215.59 274.4 215.59 C268.69 215.59 264.06 211.16 264.06 205.69 C264.06 200.23 268.69 195.8 274.4 195.8 Z" fill="url(#grad_Iris_L_3)" />
+    <path id="Iris_L_4_Shape" d="M279.72 220.52 C285.44 220.52 290.07 223.22 290.07 226.55 C290.07 229.88 285.44 232.58 279.72 232.58 C274.01 232.58 269.37 229.88 269.37 226.55 C269.37 223.22 274.01 220.52 279.72 220.52 Z" fill="url(#grad_Iris_L_4)" />
+  </g>
+  <g id="Iris_R">
+    <title>Iris R</title>
+    <path id="Iris_R_0_Shape" d="M379.11 176.65 C389.05 176.65 397.11 187.27 397.11 200.38 C397.11 213.48 389.05 224.1 379.11 224.1 C369.17 224.1 361.11 213.48 361.11 200.38 C361.11 187.27 369.17 176.65 379.11 176.65 Z" fill="#F48246" />
+    <path id="Iris_R_1_Shape" d="M379.11 179.52 C389.05 179.52 397.11 189.77 397.11 202.42 C397.11 215.07 389.05 225.32 379.11 225.32 C369.17 225.32 361.11 215.07 361.11 202.42 C361.11 189.77 369.17 179.52 379.11 179.52 Z" fill="#FFCE92" />
+    <path id="Iris_R_2_Shape" d="M379.11 179.11 C388.82 179.11 396.7 189.18 396.7 201.6 C396.7 214.03 388.82 224.1 379.11 224.1 C369.4 224.1 361.52 214.03 361.52 201.6 C361.52 189.18 369.4 179.11 379.11 179.11 Z" fill="url(#grad_Iris_R_2)" />
+    <path id="Iris_R_3_Shape" d="M375.02 184.2 C379.49 184.2 383.11 188.33 383.11 193.42 C383.11 198.52 379.49 202.65 375.02 202.65 C370.55 202.65 366.93 198.52 366.93 193.42 C366.93 188.33 370.55 184.2 375.02 184.2 Z" fill="url(#grad_Iris_R_3)" />
+    <path id="Iris_R_4_Shape" d="M380.34 208.66 C384.8 208.66 388.43 211.18 388.43 214.28 C388.43 217.39 384.8 219.91 380.34 219.91 C375.87 219.91 372.25 217.39 372.25 214.28 C372.25 211.18 375.87 208.66 380.34 208.66 Z" fill="url(#grad_Iris_R_4)" />
+  </g>
+  <g id="Lashes">
+    <title>Lashes</title>
+    <path id="Lashes_0_Shape" d="M370.52 182.79 C384.43 172.16 393.01 188.51 400.79 178.7 C399.15 185.65 397.11 188.11 392.2 190.56 C387.29 181.56 381.15 179.11 370.52 182.79 Z" fill="#050305" />
+    <path id="Lashes_1_Shape" d="M243.73 195.88 C253.55 199.97 256 197.1 263.36 193.83 C276.86 184.43 297.31 190.56 300.99 213.87 C295.67 189.74 267.86 185.24 258.45 205.69 C251.09 205.69 245.78 201.19 243.73 195.88 Z" fill="#090305" />
+  </g>
+</svg>

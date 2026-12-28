@@ -15,6 +15,7 @@ const rows = poses.map(pose => {
   return {title: pose.title, variants, selected: variants[0]}
 })
 let active, engine, movie, request = 0, frame = 0, running = false, raf
+let character = ''
 let visible = true, resume = false, wasmReady
 
 function element(tag, text) {
@@ -62,10 +63,10 @@ function describe(skin) {
   row.selected = skin
   $('title').textContent = row.title
   showOutfits(row)
-  $('label').textContent = '№ ' + number(skin) + '   /   ' + skin.id
+  $('label').textContent = '№ ' + number(skin) + '   /   ' + skin.character
   $('description').textContent = skin.description
   $('badge').textContent = 'TGS · ' + skin.width + ' × ' + skin.height
-  $('size-name').textContent = skin.title
+  $('size-name').textContent = skin.character + ' · ' + skin.title
   canvas.setAttribute('aria-label', skin.title + '. ' + skin.description)
   const facts = [
     ['Длительность', format(skin.frames / skin.fps) + ' с'],
@@ -253,7 +254,7 @@ function displayCard(row, button, skin) {
   if (button.dataset.skin === skin.id) return
   button.dataset.skin = skin.id
   const n = row.variants.length
-  const label = '№ ' + number(skin)
+  const label = '№ ' + number(skin) + ' · ' + skin.character
   const caption = n > 1 ? row.title + ' · ' + skin.title + ' · ' +
     n + ' ' + plural(n, 'образ', 'образа', 'образов') : row.title
   button.title = caption
@@ -292,6 +293,7 @@ function filterCatalog() {
   let count = 0, matches = 0
   for (const row of rows) {
     const found = row.variants.filter(skin =>
+      (!character || skin.character === character) &&
       (!category || skin.categories.includes(category)) &&
       words.every(word => row.text.get(skin).includes(word)))
     row.tile.hidden = !found.length
@@ -307,6 +309,37 @@ function filterCatalog() {
   $('empty').hidden = count > 0
 }
 
+function selectCharacter(name) {
+  character = name
+  for (const button of $('characters').children) {
+    button.setAttribute('aria-pressed', String(button.dataset.character === name))
+  }
+  for (const row of rows) row.pick.hidden = Boolean(name && row.selected.character !== name)
+  if (name && active.character !== name) {
+    const first = rows.find(row => !row.pick.hidden)
+    choose(first.selected, !reduced.matches)
+  } else {
+    filterCatalog()
+  }
+}
+
+function makeCharacters() {
+  const names = new Set(skins.map(skin => skin.character).reverse())
+  for (const name of ['', ...names]) {
+    const button = element('button', name || 'Все')
+    button.dataset.character = name
+    button.setAttribute('aria-pressed', String(!name))
+    if (name) {
+      const image = element('img')
+      image.src = poster(skins.find(skin => skin.character === name))
+      image.alt = ''
+      button.prepend(image)
+    }
+    button.onclick = () => selectCharacter(name)
+    $('characters').append(button)
+  }
+}
+
 function makeCatalog() {
   for (const row of rows) {
     row.pick = pick(row, false)
@@ -314,7 +347,7 @@ function makeCatalog() {
     $('picks').append(row.pick)
     $('tiles').append(row.tile)
     row.text = new Map(row.variants.map(skin => [skin, normal([
-      row.title, skin.name, skin.id, skin.title, skin.description, skin.action,
+      skin.character, row.title, skin.name, skin.id, skin.title, skin.description, skin.action,
       ...skin.categories, number(skin),
     ].join(' '))]))
   }
@@ -324,7 +357,7 @@ function makeCatalog() {
   $('query').oninput = $('filter').onchange = filterCatalog
   $('clear').onclick = () => {
     $('query').value = $('filter').value = ''
-    filterCatalog()
+    selectCharacter('')
     $('query').focus()
   }
 }
@@ -363,5 +396,6 @@ document.addEventListener('visibilitychange', () => {
   }
 })
 makeSamples()
+makeCharacters()
 makeCatalog()
 choose(skins[0], false)

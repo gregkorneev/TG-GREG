@@ -16,7 +16,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible {
 .major img,footer img,.status img {width:17px;height:17px}
 .brand i {background:var(--deck)}
 .intro p,#description,.note {color:var(--muted)}
-.intro p {max-width:790px}
+.intro p {max-width:860px}
+#characters {display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+#characters button {
+  display:flex;align-items:center;gap:7px;min-height:42px;padding:5px 14px;
+  font-size:14px;border-radius:22px;font-weight:600;
+}
+#characters img {width:30px;height:30px;margin-left:-6px;object-fit:contain}
+#characters button:hover {border-color:var(--accent)}
+#characters button[aria-pressed=true] {background:var(--ink);color:var(--deck);border-color:var(--ink)}
+@media (max-width:400px) {
+  #characters {gap:5px}
+  #characters button {font-size:13px;padding:5px 10px;gap:4px}
+  #characters img {width:25px;height:25px;margin-left:-3px}
+}
 .viewer {grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
 .stage,.stage[data-bg=dark],button[data-bg=dark] {background:var(--stage)}
 .stage[data-bg=light],button[data-bg=light] {background:var(--light)}

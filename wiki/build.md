@@ -20,6 +20,7 @@
 Готовая страница [index.html](../index.html) открывается с диска. В неё встроены TGS, первые кадры, значки и tlottie WASM. Ссылки на AEP, SVG, PNG, JSON, WebP и ZIP ведут в соседние папки. Сервер не требуется.
 
 - Проекты находятся в [Poses](../Poses/). В реестре указывай имя подпапки без префикса `Poses/`. Источник списка — `MODELS` в [tools/check.py](../tools/check.py). Добавляй новые пары каталога и композиции в конец списка, чтобы сохранить номера. При открытии выбран последний добавленный скин. В карточке представлены текущая анимация и ссылки на её ZIP из `releases/`, начиная с последнего выпуска. Для Shrug хранится один архив. `make check` сверяет его TGS с [текущей анимацией](../Poses/Shrug/Shrug.tgs).
+- Привязка к персонажу задана в `CHARACTERS` в [tools/check.py](../tools/check.py). Для сцен GREG действует значение по умолчанию. Для остальных укажи папку сцены и имя персонажа. Поле `character` попадает в каталог и поиск. Кнопки над плеером фильтруют и ленту, и карточки. Стопка может содержать образы только одного персонажа.
 - В `POSE_STACKS` в [tools/library.py](../tools/library.py) перечисляй только позы с несколькими костюмами. Ключ задаёт название позы, значение — имена папок из `MODELS` в порядке показа. Для «Стоя» это `("Standing", "Casual")`, для «Хохота» — `("LaughPolo", "Laugh")`. Первый вариант служит обложкой, пока пользователь не выбрал другой. Подписи переключателей берутся из `h1` плееров сцен. Если заголовок совпадает с названием позы, укажи одежду в `OUTFIT_TITLES`, как для Laugh. При поиске по полному имени анимации точное совпадение имеет приоритет. Каждый скин может входить только в одну стопку.
 - Новые действия получают собственные карточки автоматически. Положение стопки определяется её самым новым скином. Поиск и фильтр применяются к каждому костюму отдельно. Номер, ссылки и скачиваемый TGS соответствуют выбранному образу. [Каталог файлов](catalog.md) сохраняет отдельные записи всех экспортов.
 - [Генератор](../tools/library.py) берёт заголовок, действие и описание из `h1`, `h2` и `p.sub` плеера сцены, обложку из контрольного PNG кадра 0, категории из названий слоёв и метрики из отчётов. Архивы он получает из [генератора каталога](../tools/wiki.py). Коллекция DurovLab в данные не входит.
@@ -40,7 +41,7 @@ python3 -B Poses/Standing/Source/illustrator.py
 python3 -B Poses/Standing/Source/player.py
 ~~~
 
-**Остальные сцены.** Экспортёры [Flex](../Poses/Flex/Source/export.py), [LaughPolo](../Poses/LaughPolo/Source/export.py), [Laugh](../Poses/Laugh/Source/export.py), [Tree](../Poses/Tree/Source/export.py), [MacBook](../Poses/MacBook/Source/export.py), [Shrug](../Poses/Shrug/Source/export.py), [Heart](../Poses/Heart/Source/export.py), [Casual](../Poses/Casual/Source/export.py), [Tablet](../Poses/Tablet/Source/export.py), [Like](../Poses/Like/Source/export.py), [Seated](../Poses/Seated/Source/export.py) и [Holiday](../Poses/Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Poses/Standing/Source`. Отдельный архив содержит их копию в `Source/Base`. Для MacBook туда же включён [reader.py](../Poses/Tablet/Source/reader.py) из Tablet. В Tree также входят `cap.py`, `winter.py`, `popper.py` и `confetti.py` из Holiday и `motion.py` из Heart. В Laugh входят `knit.py` из Casual и `reader.py` из Tablet. LaughPolo также использует `sweater.py`, `joy.py` и `check_laugh.py` из Laugh. Для Flex нужны `reader.py`, `knit.py`, `sweater.py`, `check_laugh.py`, `polo.py` и `motion.py`. Дополнительные модули для архива и временной пересборки перечислены в `EXTRA_SOURCES` в [tools/check.py](../tools/check.py).
+**Остальные сцены.** Экспортёры [KseniaWave](../Poses/KseniaWave/Source/export.py), [Flex](../Poses/Flex/Source/export.py), [LaughPolo](../Poses/LaughPolo/Source/export.py), [Laugh](../Poses/Laugh/Source/export.py), [Tree](../Poses/Tree/Source/export.py), [MacBook](../Poses/MacBook/Source/export.py), [Shrug](../Poses/Shrug/Source/export.py), [Heart](../Poses/Heart/Source/export.py), [Casual](../Poses/Casual/Source/export.py), [Tablet](../Poses/Tablet/Source/export.py), [Like](../Poses/Like/Source/export.py), [Seated](../Poses/Seated/Source/export.py) и [Holiday](../Poses/Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Poses/Standing/Source`. Отдельный архив содержит их копию в `Source/Base`. Для MacBook туда же включён [reader.py](../Poses/Tablet/Source/reader.py) из Tablet. В Tree также входят `cap.py`, `winter.py`, `popper.py` и `confetti.py` из Holiday и `motion.py` из Heart. В Laugh входят `knit.py` из Casual и `reader.py` из Tablet. LaughPolo также использует `sweater.py`, `joy.py` и `check_laugh.py` из Laugh. Для Flex нужны `reader.py`, `knit.py`, `sweater.py`, `check_laugh.py`, `polo.py` и `motion.py`. Дополнительные модули для архива и временной пересборки перечислены в `EXTRA_SOURCES` в [tools/check.py](../tools/check.py).
 
 ~~~sh
 python3 -B Poses/Seated/Source/export.py
@@ -49,6 +50,7 @@ python3 -B Poses/Tree/Source/export.py
 python3 -B Poses/Laugh/Source/export.py
 python3 -B Poses/LaughPolo/Source/export.py
 python3 -B Poses/Flex/Source/export.py
+python3 -B Poses/KseniaWave/Source/export.py
 python3 -B Poses/Like/Source/export.py
 python3 -B Poses/Tablet/Source/export.py
 python3 -B Poses/Casual/Source/export.py
@@ -92,6 +94,9 @@ python3 -B Poses/Casual/Source/export.py --adobe --render --compare
 # Tablet
 python3 -B Poses/Tablet/Source/export.py --adobe --render --compare
 
+# KseniaWave
+python3 -B Poses/KseniaWave/Source/export.py --adobe --render --compare
+
 # Flex
 python3 -B Poses/Flex/Source/export.py --adobe --render --compare
 
@@ -110,6 +115,8 @@ python3 -B Poses/Holiday/Source/export.py --adobe --render --compare
 
 Порог размера в проекте составляет 65 536 байт. [Проверка анимации](../Poses/Standing/Source/preview.py) контролирует отсутствие пустых кадров, поля и плавность стыка. [Сверка с AE](../Poses/Standing/Source/after_effects_check.py) сохраняет результаты по каждому кадру. Для каждого кадра `make check` требует совпадение силуэтов (IoU) от 0,99 и среднюю абсолютную ошибку RGB меньше 1 на шкале 0–255.
 
+Для Ксении файл `Ksenia-wave.tgs` сохраняет имя композиции `Ksenia wave`. Его задают `COMPOSITION` в [base.py](../Poses/KseniaWave/Source/base.py) и `COMPOSITIONS` в реестре. Проверяй 143 различных кадра, точное совпадение начала и конца цикла и независимое движение кисти и предплечья. Для слоя Glint поворот сбрасывается при нулевой непрозрачности. Проверка разрешает такой сброс только явно указанному слою без дочерних слоёв.
+
 В Flex при `--render` [check_flex.py](../Poses/Flex/Source/check_flex.py) сравнивает площади силуэтов рук в кадре 0 (`poster_arm_area_ratio`, предел 2,2 для этой позы) и измеряет зазор между кулаком и головой, перекрытия суставов, ход кисти и стык цикла. `verify_flex_rig` сверяет [отчёт](../Poses/Flex/Tests/Flex.json) с TGS. `verify_polo` проверяет две пуговицы у обоих образов в поло.
 
 В LaughPolo при `--render` запускается [check_polo.py](../Poses/LaughPolo/Source/check_polo.py). В [отчёте](../Poses/LaughPolo/Tests/LaughPolo.json) проверь видимость воротника и пуговиц, перекрытие контуров в локтях и запястьях. `verify_laugh_polo` сверяет движения и рисунок лица с Laugh по именам слоёв.
@@ -127,6 +134,6 @@ python3 -B Poses/Holiday/Source/export.py --adobe --render --compare
 ## Перед выпуском
 
 1. Сравни результаты с референсом и предыдущей версией. Если отчёт устарел, пересоздай его. Проверь, что обязательные файлы перечислены в `Tests/SHA256SUMS` каждой изменённой позы. После проверки обнови суммы только для намеренных изменений, включая изменённые исходники.
-2. Для ZIP версий Flex, LaughPolo, Laugh, Tree, MacBook, Shrug, Heart, Casual, Seated, Like, Tablet и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
+2. Для ZIP версий KseniaWave, Flex, LaughPolo, Laugh, Tree, MacBook, Shrug, Heart, Casual, Seated, Like, Tablet и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
 3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Poses/Standing/Tests/), [отчёты Flex](../Poses/Flex/Tests/), [отчёты LaughPolo](../Poses/LaughPolo/Tests/), [отчёты Laugh](../Poses/Laugh/Tests/), [отчёты Tree](../Poses/Tree/Tests/), [отчёты MacBook](../Poses/MacBook/Tests/), [отчёты Shrug](../Poses/Shrug/Tests/), [отчёты Heart](../Poses/Heart/Tests/), [отчёты Casual](../Poses/Casual/Tests/), [отчёты Like](../Poses/Like/Tests/), [отчёты Seated](../Poses/Seated/Tests/), [отчёты Tablet](../Poses/Tablet/Tests/) и [отчёты Holiday](../Poses/Holiday/Tests/) до исправления.
 4. Проверь `git diff --cached --check` и список файлов. Порядок слияния и отправки описан в [AGENTS.md](../AGENTS.md). `make publish` отправляет коммиты в GitHub. Публикация в Telegram в эту команду не входит.

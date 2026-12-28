@@ -19,7 +19,7 @@ def objects(root):
             yield from objects(row)
 
 
-def valid(name):
+def valid(name, *, hidden_turns=()):
     packed=(OUT/(name+'.tgs')).read_bytes()
     doc=json.loads(gzip.decompress(packed))
     assert doc==json.loads((OUT/'Design'/(name+'.json')).read_bytes())
@@ -27,7 +27,14 @@ def valid(name):
     assert not doc['assets'] and len(packed)<=65536
     ids={layer['ind'] for layer in doc['layers']}
     assert len(ids)==len(doc['layers'])
+    hidden_rotations=set()
     for layer in doc['layers']:
+        # A fully faded spark may reset its angle while invisible at the seam.
+        opacity=layer['ks']['o']
+        if layer['nm'] in hidden_turns:
+            assert opacity['a'] and opacity['k'][0]['s']==opacity['k'][-1]['s']==[0]
+            assert not any(other.get('parent')==layer['ind'] for other in doc['layers'])
+            hidden_rotations.add(id(layer['ks']['r']))
         assert layer['ty'] in [3,4] and layer.get('parent') in ids | {None}
     for ob in objects(doc):
         assert not ob.keys() & {'ef','masksProperties','tm','tt','refId'}
@@ -36,7 +43,7 @@ def valid(name):
         if ob.get('a')==1 and isinstance(ob.get('k'),list):
             ks=ob['k']
             assert all(ks[i]['t']<ks[i+1]['t'] for i in range(len(ks)-1))
-            assert ks[0]['s']==ks[-1]['s'], (ks[0],ks[-1])
+            assert ks[0]['s']==ks[-1]['s'] or id(ob) in hidden_rotations, (ks[0],ks[-1])
             if isinstance(ks[0]['s'][0],dict):
                 assert len({len(k['s'][0]['v']) for k in ks})==1
         if 'v' in ob and isinstance(ob['v'],list):
@@ -48,9 +55,9 @@ def mae(x,y):
     return float(np.mean(np.abs(x.astype('int16')-y)))
 
 
-def validate(name):
+def validate(name, *, expected_distinct=None, hidden_turns=()):
     data=OUT/(name+'.tgs')
-    movie=valid(name)
+    movie=valid(name, hidden_turns=hidden_turns)
     report=dict(name=name,bytes=data.stat().st_size,sha256=sha256(data.read_bytes()).hexdigest(),
                 frames=END,rate=60,layers=len(movie['layers']),paths=sum(o.get('ty')=='sh' for o in objects(movie)),
                 animated_paths=sum(o.get('ty')=='sh' and o['ks']['a'] for o in objects(movie)),gradients=sum(o.get('ty')=='gf' for o in objects(movie)))
@@ -77,7 +84,12 @@ def validate(name):
         report.update(minimum_margin=min(margins),blank=0,distinct_frames=len(unique),cross_mean=float(np.mean(diffs)),
                       largest_cross_difference=max(diffs),seam=mae(a,first),p95_delta=float(np.percentile(steps,95)))
         assert max(diffs)<1.0, 'Possible transform mismatch between renderers'
-        assert report['minimum_margin']>0 and report['seam']<report['p95_delta'] and len(unique)>150
+        assert report['minimum_margin']>0 and report['seam']<report['p95_delta']
+        # An intentional hold can repeat the opening frame for part of the loop.
+        if expected_distinct is None:
+            assert len(unique)>150
+        else:
+            assert len(unique)==expected_distinct and report['seam']==0
         (OUT/'Preview').mkdir(exist_ok=True)
         t.still(0,1536).save(OUT/'Design'/(name+'.png'))
         for f in (0,35,60,90,125,179):

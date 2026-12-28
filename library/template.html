@@ -25,8 +25,9 @@
   <div class="intro">
     <div class="kicker">Локальная коллекция &nbsp; / &nbsp; Telegram Custom Emoji</div>
     <h1>Библиотека скинов</h1>
-    <p>Выберите образ GREG, чтобы посмотреть анимацию по кадрам, проверить её на разных фонах и скачать TGS для Telegram.</p>
+    <p>Выберите персонажа и позу, проверьте анимацию и скачайте TGS для Telegram.</p>
   </div>
+  <div id="characters" role="group" aria-label="Персонаж"></div>
   <noscript>Для просмотра библиотеки включите JavaScript в браузере.</noscript>
   <section class="viewer" id="view" aria-label="Просмотр скина">
     <div class="screen">
@@ -73,7 +74,7 @@
     <div class="kicker">01 &nbsp; / &nbsp; Каталог</div>
     <h2 id="catalog-title">Все позы</h2>
     <div class="toolbar search">
-      <label><img src="{{Search}}" alt=""><input id="query" type="search" placeholder="Поза, одежда, действие или номер" aria-label="Поиск по каталогу"></label>
+      <label><img src="{{Search}}" alt=""><input id="query" type="search" placeholder="Имя, поза, одежда или номер" aria-label="Поиск по каталогу"></label>
       <select id="filter" aria-label="Фильтр по образу"><option value="">Все образы</option></select>
       <output id="total" aria-live="polite"></output>
     </div>

@@ -16,7 +16,16 @@ MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
           ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
           ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
-          ("LaughPolo", "LaughPolo"), ("Flex", "Flex"))
+          ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"))
+
+# The approved Telegram file keeps its original internal composition name.
+COMPOSITIONS = {"Ksenia-wave": "Ksenia wave"}
+CHARACTERS = {"KseniaWave": "Ксения"}
+
+
+def character(pose):
+    return CHARACTERS.get(pose, "GREG")
+
 
 # These pose-specific helpers are included alongside Standing in standalone builds.
 LAUGH_SOURCES = (POSES_DIR / "Casual/Source/knit.py", POSES_DIR / "Tablet/Source/reader.py")
@@ -413,6 +422,21 @@ def verify_macbook_rig(movie, report, digest):
         raise ValueError("Check the screen height, smile, earphones and small poster")
 
 
+def verify_wave(movie, playback):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    verify_parents(layers, {"Wave": "Forearm", "Iris L": "Head", "Iris R": "Head",
+                            "Lashes": "Head", "Glint": "Head", "Chestnut hair": "Head"})
+    for name in ("Wave", "Forearm", "Head"):
+        angles = [key["s"][0] for key in layers[name]["ks"]["r"]["k"]]
+        if angles[0] != angles[-1] or max(angles) == min(angles):
+            raise ValueError(f"Check the {name} rotation loop")
+    wink = layers["Iris L"]["ks"]["o"]["k"]
+    if not any(key["s"] == [0] for key in wink) or layers["Iris R"]["ks"]["o"]["a"]:
+        raise ValueError("Check Ksenia’s wink")
+    if playback["seam"] != 0 or playback["distinct_frames"] != 143:
+        raise ValueError("Check the wave and the resting pose at the seam")
+
+
 def verify_model(folder, name):
     def read(path):
         return (folder / path).read_bytes()
@@ -423,7 +447,8 @@ def verify_model(folder, name):
     playback, = json.loads(read("Tests/playback.json"))
     frames = json.loads(read("Tests/AfterEffects.json"))[name]
     bodymovin, = json.loads(read("Tests/Bodymovin-TG.json"))
-    if movie["nm"] != name or (movie["w"], movie["h"], movie["fr"], movie["ip"], movie["op"]) != (512,512,60,0,180):
+    timing = (movie["w"], movie["h"], movie["fr"], movie["ip"], movie["op"])
+    if movie["nm"] != COMPOSITIONS.get(name, name) or timing != (512, 512, 60, 0, 180):
         raise ValueError(f"Check the {name} composition")
     if len(raw) > 65536 or json.loads(gzip.decompress(raw)) != movie:
         raise ValueError("Check TGS payload and file size")
@@ -435,7 +460,9 @@ def verify_model(folder, name):
         raise ValueError("Missing frame in the After Effects comparison")
     if any(row["alpha_iou"] < .99 or row["rgb_mae"] >= 1 for row in frames):
         raise ValueError("Check After Effects rendering")
-    if folder.name == "Seated":
+    if folder.name == "KseniaWave":
+        verify_wave(movie, playback)
+    elif folder.name == "Seated":
         verify_seated_rig(movie)
     elif folder.name == "Holiday":
         verify_holiday_rig(movie)
