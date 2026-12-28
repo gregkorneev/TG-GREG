@@ -1,6 +1,8 @@
 """Crew neck tee, washed black denim and white low-top sneakers."""
 
-from rig import line, oval, sun
+from framing import CAMERA, crop_lower_body, framing
+from motion import smooth
+from rig import bez, keys, line, oval, sun
 
 WHITE = "FFFFFF"
 EDGE = "454250"
@@ -10,17 +12,17 @@ BLACK = "0C0B11"
 
 
 def sneaker(s, side):
-    p = s.layer("Sneaker " + side, pivot=(256, 460), scale=(100 if side == "L" else -100, 100))
+    p = s.layer("Sneaker " + side, CAMERA, pivot=(256, 460), scale=(100 if side == "L" else -100, 100))
     p(
         "edge",
         "282533",
         "189 459 C196 452 221 451 233 458 C235 465 239 478 237 488 "
-        "C223 495 179 508 164 495 C155 485 165 473 178 469 189 459",
+        "C230 491.5 215.5 496.5 200.875 498.75 C186.25 501 171.5 501.5 164 495 C155 485 165 473 178 469 189 459",
     )
     p(
         "rubber",
         line((165, 485), (233, 483), PEARL, WHITE, "CDCED9", COOL),
-        "164 485 C180 492 206 482 234 476 234 486 C208 494 163 505 164 491",
+        "164 485 C180 492 206 482 234 476 234 486 C221 490 203.25 494.75 188.375 496.375 C173.5 498 163.5 498 164 491",
     )
     p("welt", EDGE, "164 484 234 474 235 479 C206 486 176 496 164 487")
     p(
@@ -53,7 +55,8 @@ def sneaker(s, side):
 
 
 def denim(s):
-    p = s.layer("Black jeans")
+    fade = [(0, 100), (65, 100), (70, 0), (122, 0), (127, 100), (180, 100)]
+    p = s.layer("Black jeans", CAMERA, opacity=fade)
     p(
         "outline",
         BLACK,
@@ -85,7 +88,11 @@ def denim(s):
     p("left break", "17161C", "196 423 C211 433 224 434 235 432 C217 440 210 431 195 429")
     for side in ("L", "R"):
         p = s.layer(
-            "Denim seams " + side, "Black jeans", (256, 440), scale=(100 if side == "L" else -100, 100)
+            "Denim seams " + side,
+            "Black jeans",
+            (256, 440),
+            scale=(100 if side == "L" else -100, 100),
+            opacity=fade,
         )
         p("pocket", BLACK, "205 340 C219 340 228 335 230 329 233 329 C231 339 215 342 205 340")
         p("rivet", "A38970", oval(229, 333, 1.2, 1.2))
@@ -100,11 +107,15 @@ def denim(s):
 
 
 def outfit(s):
+    framing(s)
+    start = len(s.parts)
     for side in ("L", "R"):
         sneaker(s, side)
     denim(s)
+    crop_lower_body(s.parts[start:])
     s.layer(
         "Orbit breath",
+        CAMERA,
         pivot=(256, 325),
         scale=[
             (0, (100, 100)),
@@ -126,12 +137,16 @@ def outfit(s):
     )
     p(
         "jersey",
-        line((201, 286), (311, 260), "B9BCCA", PEARL, WHITE, "F3F4F8", "C7C9D3"),
+        line((201, 286), (311, 260), "C1C4CF", "F4F5F9", WHITE, "F6F7FA", "D0D2DC"),
         "232 203 C215 207 204 208 197 224 205 264 204 299 "
         "C200 310 205 311 203 320 C232 330 282 330 310 319 307 305 309 300 "
         "C305 273 309 248 315 226 C311 212 295 207 279 203",
     )
-    p("under chin", "C8C9D1", "207 214 222 207 277 201 303 211 C284 226 227 230 207 214")
+    p(
+        "under chin",
+        line((256, 204), (256, 223), "C5C8D6", WHITE),
+        "230 204 C238 214 274 214 282 204 C278 230 234 230 230 204",
+    )
     p("drape", WHITE, "212 221 C240 230 271 227 302 219 C285 242 272 274 211 287 C241 265 228 243 212 221")
     p("side fold", "B5B7C2", "304 247 C306 275 281 293 251 308 C280 302 302 282 306 269", alpha=54)
     p("tension", WHITE, "223 305 C245 311 284 296 298 279 C285 297 269 318 223 305")
@@ -155,3 +170,68 @@ def outfit(s):
         "203 251 C220 237 234 254 256 265 C278 254 292 237 309 251 308 274 "
         "C283 262 271 276 256 276 C241 276 229 262 204 274",
     )
+
+
+def sleeve_shapes(pose):
+    """Anchor the neckline on the torso and drape the hem across the upper arm."""
+    cx, cy, ux, uy, rise = pose
+
+    def cuff(distance, up=0):
+        return (cx + distance * ux + up * uy, cy + distance * uy - up * ux)
+
+    x, y = cuff(-19, -3.2)
+    a, b = cuff(19, -3.2)
+    crown = 204 - rise * 0.42
+    # Dark trim only along the silhouette and the underside of the armpit.
+    # The open inner edge blends into the tee instead of encircling the joint.
+    return {
+        "edge": [
+            (231, 200),
+            (219, 203, 207, crown, 199 - rise, 211 - rise * 0.55),
+            (189 - rise, 218 - rise, x + 5, y - 13, x, y),
+            (*cuff(-8, -0.6), *cuff(9, -0.6), a, b),
+            (a + 1, b - 6, 207, 242, 215, 232),
+            (223, 218, 226, 214, 231, 200),
+        ],
+        "cotton": [
+            (230, 202.6),
+            (218, 206, 208, crown + 3, 201 - rise, 213 - rise * 0.55),
+            (192 - rise, 219 - rise, x + 8, y - 15, *cuff(-15, 2)),
+            (*cuff(-7, 4), *cuff(8, 4), *cuff(16, 2)),
+            (a - 2, b - 11, 205, 241, 220, 232),
+            (228, 218, 229, 208, 230, 202.6),
+        ],
+        "fold": [
+            cuff(16, 2),
+            (a - 4, b - 10, 207, 234, 216, 222),
+            (208, 228, a - 3, b - 12, *cuff(3, 4)),
+            (*cuff(8, 4), *cuff(12, 3), *cuff(16, 2)),
+        ],
+        "seam": [
+            cuff(-15, 5),
+            (*cuff(-6, 8), *cuff(7, 8), *cuff(13, 5)),
+            (*cuff(8, 9.5), *cuff(-7, 9.5), *cuff(-15, 5)),
+        ],
+        "highlight": [
+            (204 - rise, 213 - rise * 0.55),
+            (195 - rise, 220 - rise, x + 10, y - 19, *cuff(-13, 10)),
+            (x + 16, y - 19, 199 - rise, 219 - rise, 204 - rise, 213 - rise * 0.55),
+        ],
+    }
+
+
+def sleeve(s, side, parent, track):
+    p = s.layer("Sleeve " + side, parent)
+    # The fabric follows the joint marks and the large swings between them.
+    paths = [(t, sleeve_shapes(pose)) for t, pose in track]
+    for name, ink in (
+        ("edge", EDGE),
+        ("cotton", line((182, 215), (213, 229), "BABCCB", "F3F5F8", WHITE)),
+        ("fold", line((213, 221), (191, 258), "EDEFF5", "C3C6D3", "9296A9")),
+        ("seam", COOL),
+        ("highlight", WHITE),
+    ):
+        p(name, ink, paths[0][1][name])
+        path = s.current["shapes"][0]["it"][0]
+        path["ks"] = keys([(t, shapes[name]) for t, shapes in paths], lambda drawing: [bez(drawing)])
+        smooth({"ks": path}, "ks")
