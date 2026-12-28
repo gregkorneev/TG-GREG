@@ -1,13 +1,22 @@
 {
-  "sha256": "b6483444829819f4058576e524b80b94f55b5ce21c366a5ac9280619e671c873",
+  "sha256": "ea911fbb8c11efe18a0ffcb7a0f816bfdbcdc964886159f5ae7b9e1a8780a87a",
   "frames": 180,
   "grip_min_px": [
     45,
-    209
+    165
   ],
   "released_max_px": 0,
   "seated_min_px": 51,
   "wrist_elbow_min_px": 156,
+  "greg_joint_min_px": 1072,
+  "reaching_step": {
+    "peak_px": 3.772,
+    "loop_px": 0.917
+  },
+  "resting_step": {
+    "peak_px": 0.685,
+    "loop_px": 0.132
+  },
   "eye_overlap_max_px": 0,
   "light_on": [
     62,

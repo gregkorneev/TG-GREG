@@ -256,7 +256,10 @@ def verify_together(movie, report, digest):
     layers = {layer["nm"]: layer for layer in movie["layers"]}
     verify_parents(layers, {"Velvet cap": "Head", "Pom": "Velvet cap", "Holly": "Ksenia Head",
                             "Star socket": "Gold star", "Starshine": "Gold star", "Crown": "Fir",
-                            "Back boot": "Orbit heel", "Front boot": "Orbit legs"})
+                            "Back boot": "Orbit heel", "Front boot": "Orbit legs",
+                            "GREG upper sleeve": "Jacket", "Orbit elbow": "GREG upper sleeve",
+                            "GREG forearm": "Orbit elbow", "Mitten": "Orbit elbow",
+                            "Sleeves": "Jacket", "Right mitten": "Sleeves", "Grasp": "Right mitten"})
     if "Frost beard" in layers or not {"Oxford L", "Oxford R", "Scarlet skirt"} <= layers.keys():
         raise ValueError("Keep both full figures and the clean-shaven portrait in Together")
     if report["sha256"] != digest or report["frames"] != movie["op"]:
@@ -266,6 +269,10 @@ def verify_together(movie, report, digest):
             or report["released_max_px"] or report["eye_overlap_max_px"]
             or report["poster_star_32px"] < 5):
         raise ValueError("Check hand contact, star placement and eye visibility in Together")
+    reach, rest = report["reaching_step"], report["resting_step"]
+    if (report["greg_joint_min_px"] < 40 or reach["peak_px"] > 4.5 or rest["peak_px"] > 1
+            or reach["loop_px"] > 1.5 or rest["loop_px"] > .5):
+        raise ValueError("Check GREG's shoulders, free elbow and mitten motion in Together")
     crown, middle, lower = report["light_on"]
     if not 54 < crown < middle < lower < 102:
         raise ValueError("Check the three rows of lights in Together")
