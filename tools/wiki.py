@@ -78,6 +78,14 @@ def shapes(items):
             yield from shapes(shape["it"])
 
 
+def quick_links(models):
+    """Keep scene numbers in the same order as the library registry."""
+    for number, (pose, data) in enumerate(models.items(), 1):
+        files = data["files"]
+        yield (f"| {number} | {data['character']} | [{pose}](../Poses/{pose}/) | "
+               f"[{data['name']}.tgs](../{files['tgs']}) | [WebP](../{files['webp']}) |")
+
+
 def markdown(models):
     lines = [
         "# Каталог файлов и проверок",
@@ -86,6 +94,17 @@ def markdown(models):
         "",
         "Страницу обновляет `make wiki`. Для обработки скриптом используй "
         "`python3 -B tools/wiki.py --json`. Пути в JSON отсчитываются от корня проекта.",
+        "",
+        "## Быстрый выбор анимации",
+        "",
+        "Номер совпадает с номером образа в библиотеке. Нажми на имя сцены, чтобы открыть "
+        "её папку. [Статичные стикеры](README.md#статичные-стикеры) хранятся отдельно от TGS.",
+        "",
+        "| № | Персонажи | Сцена | Файл для пака | Превью |",
+        "| ---: | --- | --- | --- | --- |",
+        *quick_links(models),
+        "",
+        "## Файлы и результаты проверок",
         "",
         "Для пака используй TGS. В AEP редактируются слои и ключи, в SVG — первый кадр. "
         "Метрики относятся к текущим файлам и сохранённым локальным проверкам.",
@@ -110,7 +129,7 @@ def markdown(models):
         reports.append(f"[Суммы файлов](../{tests}/SHA256SUMS)")
         lines.extend([
             "",
-            f"## {pose}" if pose == data["name"] else f"## {pose} · {data['name']}",
+            f"### {pose}" if pose == data["name"] else f"### {pose} · {data['name']}",
             "",
             f"{data['character']} · **[{tgs}](../{tgs})** · {data['bytes']} Б",
             "",

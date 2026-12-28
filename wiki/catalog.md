@@ -4,9 +4,36 @@
 
 Страницу обновляет `make wiki`. Для обработки скриптом используй `python3 -B tools/wiki.py --json`. Пути в JSON отсчитываются от корня проекта.
 
+## Быстрый выбор анимации
+
+Номер совпадает с номером образа в библиотеке. Нажми на имя сцены, чтобы открыть её папку. [Статичные стикеры](README.md#статичные-стикеры) хранятся отдельно от TGS.
+
+| № | Персонажи | Сцена | Файл для пака | Превью |
+| ---: | --- | --- | --- | --- |
+| 1 | GREG | [Standing](../Poses/Standing/) | [Navy.tgs](../Poses/Standing/Navy.tgs) | [WebP](../Poses/Standing/Preview/Navy.webp) |
+| 2 | GREG | [Seated](../Poses/Seated/) | [Laptop.tgs](../Poses/Seated/Laptop.tgs) | [WebP](../Poses/Seated/Preview/Laptop.webp) |
+| 3 | GREG | [Holiday](../Poses/Holiday/) | [Santa.tgs](../Poses/Holiday/Santa.tgs) | [WebP](../Poses/Holiday/Preview/Santa.webp) |
+| 4 | GREG | [Like](../Poses/Like/) | [ThumbsUp.tgs](../Poses/Like/ThumbsUp.tgs) | [WebP](../Poses/Like/Preview/ThumbsUp.webp) |
+| 5 | GREG | [Tablet](../Poses/Tablet/) | [iPadAir.tgs](../Poses/Tablet/iPadAir.tgs) | [WebP](../Poses/Tablet/Preview/iPadAir.webp) |
+| 6 | GREG | [Casual](../Poses/Casual/) | [Burgundy.tgs](../Poses/Casual/Burgundy.tgs) | [WebP](../Poses/Casual/Preview/Burgundy.webp) |
+| 7 | GREG | [Heart](../Poses/Heart/) | [Heart.tgs](../Poses/Heart/Heart.tgs) | [WebP](../Poses/Heart/Preview/Heart.webp) |
+| 8 | GREG | [MacBook](../Poses/MacBook/) | [MacBookProSilver.tgs](../Poses/MacBook/MacBookProSilver.tgs) | [WebP](../Poses/MacBook/Preview/MacBookProSilver.webp) |
+| 9 | GREG | [Tree](../Poses/Tree/) | [Tree.tgs](../Poses/Tree/Tree.tgs) | [WebP](../Poses/Tree/Preview/Tree.webp) |
+| 10 | GREG | [Laugh](../Poses/Laugh/) | [Laugh.tgs](../Poses/Laugh/Laugh.tgs) | [WebP](../Poses/Laugh/Preview/Laugh.webp) |
+| 11 | GREG | [LaughPolo](../Poses/LaughPolo/) | [LaughPolo.tgs](../Poses/LaughPolo/LaughPolo.tgs) | [WebP](../Poses/LaughPolo/Preview/LaughPolo.webp) |
+| 12 | GREG | [Flex](../Poses/Flex/) | [Flex.tgs](../Poses/Flex/Flex.tgs) | [WebP](../Poses/Flex/Preview/Flex.webp) |
+| 13 | Ксения | [KseniaWave](../Poses/KseniaWave/) | [Ksenia-wave.tgs](../Poses/KseniaWave/Ksenia-wave.tgs) | [WebP](../Poses/KseniaWave/Preview/Ksenia-wave.webp) |
+| 14 | Такса | [Ryzhaya](../Poses/Ryzhaya/) | [Ryzhaya.tgs](../Poses/Ryzhaya/Ryzhaya.tgs) | [WebP](../Poses/Ryzhaya/Preview/Ryzhaya.webp) |
+| 15 | Ксения и Такса | [Hug](../Poses/Hug/) | [Hug.tgs](../Poses/Hug/Hug.tgs) | [WebP](../Poses/Hug/Preview/Hug.webp) |
+| 16 | GREG и Ксения | [Together](../Poses/Together/) | [Together.tgs](../Poses/Together/Together.tgs) | [WebP](../Poses/Together/Preview/Together.webp) |
+| 17 | GREG | [ShrugPolo](../Poses/ShrugPolo/) | [ShrugPolo.tgs](../Poses/ShrugPolo/ShrugPolo.tgs) | [WebP](../Poses/ShrugPolo/Preview/ShrugPolo.webp) |
+| 18 | GREG | [HeartHands](../Poses/HeartHands/) | [HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs) | [WebP](../Poses/HeartHands/Preview/HeartHands.webp) |
+
+## Файлы и результаты проверок
+
 Для пака используй TGS. В AEP редактируются слои и ключи, в SVG — первый кадр. Метрики относятся к текущим файлам и сохранённым локальным проверкам.
 
-## Standing · Navy
+### Standing · Navy
 
 GREG · **[Poses/Standing/Navy.tgs](../Poses/Standing/Navy.tgs)** · 23359 Б
 
@@ -26,7 +53,7 @@ SHA-256 TGS `0c7c58bb13c0494904bbf3e69e883eacd999e234a9a0b2197fc645f6d40a1903`
 
 [Воспроизведение](../Poses/Standing/Tests/playback.json) · [After Effects](../Poses/Standing/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Standing/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Standing/Tests/SHA256SUMS)
 
-## Seated · Laptop
+### Seated · Laptop
 
 GREG · **[Poses/Seated/Laptop.tgs](../Poses/Seated/Laptop.tgs)** · 34321 Б
 
@@ -46,7 +73,7 @@ SHA-256 TGS `19bcf10ea35230ff8124b418f684a66da4e6e3d948a04d2b5833fcbc1bb398f0`
 
 [Воспроизведение](../Poses/Seated/Tests/playback.json) · [After Effects](../Poses/Seated/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Seated/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Seated/Tests/SHA256SUMS)
 
-## Holiday · Santa
+### Holiday · Santa
 
 GREG · **[Poses/Holiday/Santa.tgs](../Poses/Holiday/Santa.tgs)** · 30704 Б
 
@@ -66,7 +93,7 @@ SHA-256 TGS `9f24cd66de1ab551d5b63bbbe2fdf928860e0a8065845c5eb58cf8bed8e5c957`
 
 [Воспроизведение](../Poses/Holiday/Tests/playback.json) · [After Effects](../Poses/Holiday/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Holiday/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Holiday/Tests/SHA256SUMS)
 
-## Like · ThumbsUp
+### Like · ThumbsUp
 
 GREG · **[Poses/Like/ThumbsUp.tgs](../Poses/Like/ThumbsUp.tgs)** · 29731 Б
 
@@ -86,7 +113,7 @@ SHA-256 TGS `d42a73bcd087fb5e3e9fdc9916a40b66e111740f9094d36a9191961ee86a3252`
 
 [Воспроизведение](../Poses/Like/Tests/playback.json) · [After Effects](../Poses/Like/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Like/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Like/Tests/SHA256SUMS)
 
-## Tablet · iPadAir
+### Tablet · iPadAir
 
 GREG · **[Poses/Tablet/iPadAir.tgs](../Poses/Tablet/iPadAir.tgs)** · 19172 Б
 
@@ -106,7 +133,7 @@ SHA-256 TGS `e8571de4ff46e4ce52a8a26ee86bb1380f41f38307295eac95f8593e40fb2d0c`
 
 [Воспроизведение](../Poses/Tablet/Tests/playback.json) · [After Effects](../Poses/Tablet/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Tablet/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Tablet/Tests/SHA256SUMS)
 
-## Casual · Burgundy
+### Casual · Burgundy
 
 GREG · **[Poses/Casual/Burgundy.tgs](../Poses/Casual/Burgundy.tgs)** · 24953 Б
 
@@ -126,7 +153,7 @@ SHA-256 TGS `7793fd426aeca7b4eab0b025069498d9987d85af3c3035683a9ad367dd25f3e9`
 
 [Воспроизведение](../Poses/Casual/Tests/playback.json) · [After Effects](../Poses/Casual/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Casual/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Casual/Tests/SHA256SUMS)
 
-## Heart
+### Heart
 
 GREG · **[Poses/Heart/Heart.tgs](../Poses/Heart/Heart.tgs)** · 40668 Б
 
@@ -146,7 +173,7 @@ SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 
 [Воспроизведение](../Poses/Heart/Tests/playback.json) · [After Effects](../Poses/Heart/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Heart/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Heart/Tests/SHA256SUMS) · [Жест и читаемость сердца](../Poses/Heart/Tests/Heart.json)
 
-## MacBook · MacBookProSilver
+### MacBook · MacBookProSilver
 
 GREG · **[Poses/MacBook/MacBookProSilver.tgs](../Poses/MacBook/MacBookProSilver.tgs)** · 15746 Б
 
@@ -166,7 +193,7 @@ SHA-256 TGS `9c8e3726d26f1410405eb803274a954a40dec12f9ed466d784cb508aa24127c6`
 
 [Воспроизведение](../Poses/MacBook/Tests/playback.json) · [After Effects](../Poses/MacBook/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/MacBook/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/MacBook/Tests/SHA256SUMS) · [Крышка, мимика и наушники](../Poses/MacBook/Tests/MacBook.json)
 
-## Tree
+### Tree
 
 GREG · **[Poses/Tree/Tree.tgs](../Poses/Tree/Tree.tgs)** · 43838 Б
 
@@ -186,7 +213,7 @@ SHA-256 TGS `1ac5e1a568da2d911f120072244109415d1c63123739396d21914da682461623`
 
 [Воспроизведение](../Poses/Tree/Tests/playback.json) · [After Effects](../Poses/Tree/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Tree/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Tree/Tests/SHA256SUMS) · [Звезда и гирлянда](../Poses/Tree/Tests/Tree.json)
 
-## Laugh
+### Laugh
 
 GREG · **[Poses/Laugh/Laugh.tgs](../Poses/Laugh/Laugh.tgs)** · 20696 Б
 
@@ -206,7 +233,7 @@ SHA-256 TGS `d726a96af104da58014c9887b989e17c196ba5d245311fa6ea8ed5ed24328640`
 
 [Воспроизведение](../Poses/Laugh/Tests/playback.json) · [After Effects](../Poses/Laugh/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Laugh/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Laugh/Tests/SHA256SUMS) · [Прищур, улыбка и руки](../Poses/Laugh/Tests/Laugh.json)
 
-## LaughPolo
+### LaughPolo
 
 GREG · **[Poses/LaughPolo/LaughPolo.tgs](../Poses/LaughPolo/LaughPolo.tgs)** · 18532 Б
 
@@ -226,7 +253,7 @@ SHA-256 TGS `53660fa8998cdc025d0e956a0ec712778ed4dbe0fc7c773aad00cbc3df84663b`
 
 [Воспроизведение](../Poses/LaughPolo/Tests/playback.json) · [After Effects](../Poses/LaughPolo/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/LaughPolo/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/LaughPolo/Tests/SHA256SUMS) · [Воротник, пуговицы и руки](../Poses/LaughPolo/Tests/LaughPolo.json)
 
-## Flex
+### Flex
 
 GREG · **[Poses/Flex/Flex.tgs](../Poses/Flex/Flex.tgs)** · 20892 Б
 
@@ -246,7 +273,7 @@ SHA-256 TGS `6741e7fbcfbea9bce7519e94ebd107ac75c44fb219483e0e6760ebb9d84d32e1`
 
 [Воспроизведение](../Poses/Flex/Tests/playback.json) · [After Effects](../Poses/Flex/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Flex/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Flex/Tests/SHA256SUMS) · [Кулак и бицепс](../Poses/Flex/Tests/Flex.json)
 
-## KseniaWave · Ksenia-wave
+### KseniaWave · Ksenia-wave
 
 Ксения · **[Poses/KseniaWave/Ksenia-wave.tgs](../Poses/KseniaWave/Ksenia-wave.tgs)** · 13243 Б
 
@@ -266,7 +293,7 @@ SHA-256 TGS `8e5634c9263fe00d8fde29337f1bfaabe2de72dea4051b562f64f84e7d99592e`
 
 [Воспроизведение](../Poses/KseniaWave/Tests/playback.json) · [After Effects](../Poses/KseniaWave/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/KseniaWave/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/KseniaWave/Tests/SHA256SUMS)
 
-## Ryzhaya
+### Ryzhaya
 
 Такса · **[Poses/Ryzhaya/Ryzhaya.tgs](../Poses/Ryzhaya/Ryzhaya.tgs)** · 5625 Б
 
@@ -285,7 +312,7 @@ SHA-256 TGS `070035dcdbcfb7a5a9c7ce667c363df0fa21c882cfdc6431ff9d86773f18c651`
 
 [Воспроизведение](../Poses/Ryzhaya/Tests/playback.json) · [Суммы файлов](../Poses/Ryzhaya/Tests/SHA256SUMS)
 
-## Hug
+### Hug
 
 Ксения и Такса · **[Poses/Hug/Hug.tgs](../Poses/Hug/Hug.tgs)** · 22344 Б
 
@@ -304,7 +331,7 @@ SHA-256 TGS `4279ec4d02da37941770d74866c8cdd1131901ad7ed0813e26bccd41066b217f`
 
 [Воспроизведение](../Poses/Hug/Tests/playback.json) · [Суммы файлов](../Poses/Hug/Tests/SHA256SUMS)
 
-## Together
+### Together
 
 GREG и Ксения · **[Poses/Together/Together.tgs](../Poses/Together/Together.tgs)** · 56994 Б
 
@@ -324,7 +351,7 @@ SHA-256 TGS `ea911fbb8c11efe18a0ffcb7a0f816bfdbcdc964886159f5ae7b9e1a8780a87a`
 
 [Воспроизведение](../Poses/Together/Tests/playback.json) · [After Effects](../Poses/Together/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Together/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Together/Tests/SHA256SUMS) · [Обе руки, звезда и огни](../Poses/Together/Tests/Together.json)
 
-## ShrugPolo
+### ShrugPolo
 
 GREG · **[Poses/ShrugPolo/ShrugPolo.tgs](../Poses/ShrugPolo/ShrugPolo.tgs)** · 50514 Б
 
@@ -344,7 +371,7 @@ SHA-256 TGS `3aff271f4d190968c2e28d401d670190842cbd13ac3852885d5cfda125f1554c`
 
 [Воспроизведение](../Poses/ShrugPolo/Tests/playback.json) · [After Effects](../Poses/ShrugPolo/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/ShrugPolo/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/ShrugPolo/Tests/SHA256SUMS) · [Поло и открытые руки](../Poses/ShrugPolo/Tests/ShrugPolo.json)
 
-## HeartHands
+### HeartHands
 
 GREG · **[Poses/HeartHands/HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs)** · 58328 Б
 
