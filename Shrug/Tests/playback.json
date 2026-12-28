@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Shrug",
+    "bytes": 22159,
+    "sha256": "b99832c4ad4f73b54d788fd345caa6ed973cbae63d74fe28386d4123c8ef86cb",
+    "frames": 180,
+    "rate": 60,
+    "layers": 37,
+    "paths": 215,
+    "animated_paths": 19,
+    "gradients": 90,
+    "minimum_margin": 12,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.5585696697235107,
+    "largest_cross_difference": 0.5791406631469727,
+    "seam": 0.04174232482910156,
+    "p95_delta": 3.6601674079895017
+  }
+]

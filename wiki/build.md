@@ -40,7 +40,7 @@ python3 -B Standing/Source/illustrator.py
 python3 -B Standing/Source/player.py
 ~~~
 
-**Остальные сцены.** Экспортёры [Heart](../Heart/Source/export.py), [Casual](../Casual/Source/export.py), [Tablet](../Tablet/Source/export.py), [Like](../Like/Source/export.py), [Seated](../Seated/Source/export.py) и [Holiday](../Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Standing/Source`. Отдельный архив содержит их копию в `Source/Base`.
+**Остальные сцены.** Экспортёры [Shrug](../Shrug/Source/export.py), [Heart](../Heart/Source/export.py), [Casual](../Casual/Source/export.py), [Tablet](../Tablet/Source/export.py), [Like](../Like/Source/export.py), [Seated](../Seated/Source/export.py) и [Holiday](../Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Standing/Source`. Отдельный архив содержит их копию в `Source/Base`.
 
 ~~~sh
 python3 -B Seated/Source/export.py
@@ -49,6 +49,7 @@ python3 -B Like/Source/export.py
 python3 -B Tablet/Source/export.py
 python3 -B Casual/Source/export.py
 python3 -B Heart/Source/export.py
+python3 -B Shrug/Source/export.py
 ~~~
 
 ## Полная проверка движения
@@ -71,6 +72,9 @@ python3 -B Seated/Source/export.py --adobe --render --compare
 # Like
 python3 -B Like/Source/export.py --adobe --render --compare
 
+# Shrug
+python3 -B Shrug/Source/export.py --adobe --render --compare
+
 # Heart
 python3 -B Heart/Source/export.py --adobe --render --compare
 
@@ -86,11 +90,13 @@ python3 -B Holiday/Source/export.py --adobe --render --compare
 
 Порог размера в проекте составляет 65 536 байт. [Проверка анимации](../Standing/Source/preview.py) контролирует отсутствие пустых кадров, поля и плавность стыка. [Сверка с AE](../Standing/Source/after_effects_check.py) сохраняет результаты по каждому кадру. Для каждого кадра `make check` требует совпадение силуэтов (IoU) от 0,99 и среднюю абсолютную ошибку RGB меньше 1 на шкале 0–255.
 
+Для Shrug при `--render` выполняется [clearance.py](../Shrug/Source/clearance.py). [Отчёт по рукам](../Shrug/Tests/Shrug.json) включает проверку зазора в четыре пикселя между кистями и лицом на всех кадрах. Для проверки силуэтов слои рендерятся раздельно с сохранением иерархии.
+
 Для Heart при `--render` дополнительно запускается [contact.py](../Heart/Source/contact.py). Он проверяет готовый TGS по слоям и измеряет видимость сердца в четырёх размерах. При правках руки или платка сверь [отчёт](../Heart/Tests/Heart.json) и [контрольные кадры](../Heart/Tests/). Для отдельного запуска используй `python3 -B Heart/Source/contact.py` в том же окружении.
 
 ## Перед выпуском
 
 1. Сравни результаты с референсом и предыдущей версией. Если отчёт устарел, пересоздай его. Проверь, что обязательные файлы перечислены в `Tests/SHA256SUMS` каждой изменённой позы. После проверки обнови суммы только для намеренных изменений, включая изменённые исходники.
-2. Для ZIP версий Heart, Casual, Seated, Like, Tablet и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
-3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Standing/Tests/), [отчёты Heart](../Heart/Tests/), [отчёты Casual](../Casual/Tests/), [отчёты Like](../Like/Tests/), [отчёты Seated](../Seated/Tests/), [отчёты Tablet](../Tablet/Tests/) и [отчёты Holiday](../Holiday/Tests/) до исправления.
+2. Для ZIP версий Shrug, Heart, Casual, Seated, Like, Tablet и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
+3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Standing/Tests/), [отчёты Shrug](../Shrug/Tests/), [отчёты Heart](../Heart/Tests/), [отчёты Casual](../Casual/Tests/), [отчёты Like](../Like/Tests/), [отчёты Seated](../Seated/Tests/), [отчёты Tablet](../Tablet/Tests/) и [отчёты Holiday](../Holiday/Tests/) до исправления.
 4. Проверь `git diff --cached --check` и список файлов. Порядок слияния и отправки описан в [AGENTS.md](../AGENTS.md). `make publish` отправляет коммиты в GitHub. Публикация в Telegram в эту команду не входит.

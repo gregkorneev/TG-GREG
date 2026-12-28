@@ -54,7 +54,8 @@ def categories(layers):
         "В полный рост": {"Oxford L"} <= layers and "Knee in front" not in layers,
         "В костюме": {"Tie", "Jacket"} <= layers,
         "За работой": bool({"MacBook lid", "iPad Air"} & layers),
-        "Жесты": "Palm" in layers,
+        "Жесты": "Palm" in layers or {"Palm L", "Palm R"} <= layers,
+        "Крупный план": "iPad Air" in layers or {"Shoulder L", "Shoulder R"} <= layers,
     }
     return [title for title, matches in rules.items() if matches]
 

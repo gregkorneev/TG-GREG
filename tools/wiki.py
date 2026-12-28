@@ -100,6 +100,8 @@ def markdown(models):
             f"[Bodymovin-TG](../{pose}/Tests/Bodymovin-TG.json) · "
             f"[Суммы файлов](../{pose}/Tests/SHA256SUMS)",
         ])
+        if pose == "Shrug":
+            lines[-1] += " · [Плечи, кисти и манжеты](../Shrug/Tests/Shrug.json)"
         if pose == "Heart":
             lines[-1] += " · [Жест и читаемость сердца](../Heart/Tests/Heart.json)"
     return "\n".join(lines) + "\n"

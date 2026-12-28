@@ -153,6 +153,8 @@ async function check() {
     await at('#tiles button').last().click()
     await ready()
     assert.equal(await at('#title').innerText(),data.poses.at(-1).title)
+    await at('#picks button').first().click()
+    await ready()
     await frame(0)
     await at('#sizes').scrollIntoViewIfNeeded()
     await at('#motion').click()

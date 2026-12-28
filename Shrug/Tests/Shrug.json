@@ -1,0 +1,32 @@
+{
+  "sha256": "b99832c4ad4f73b54d788fd345caa6ed973cbae63d74fe28386d4123c8ef86cb",
+  "frames": 180,
+  "arms": {
+    "L": {
+      "hand_rise_px": 132.76,
+      "shoulder_rise_px": 27,
+      "highest_frame": 126,
+      "max_buffer_overlap_px": 0,
+      "min_cuff_overlap_px": 218,
+      "poster_pixels": {
+        "20": 7,
+        "32": 16,
+        "64": 61,
+        "100": 146
+      }
+    },
+    "R": {
+      "hand_rise_px": 119.69,
+      "shoulder_rise_px": 18,
+      "highest_frame": 131,
+      "max_buffer_overlap_px": 0,
+      "min_cuff_overlap_px": 220,
+      "poster_pixels": {
+        "20": 9,
+        "32": 17,
+        "64": 59,
+        "100": 153
+      }
+    }
+  }
+}

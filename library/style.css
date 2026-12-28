@@ -54,7 +54,7 @@ button,select,input[type=search] {border-color:#43525c}
 .links a {white-space:nowrap}
 .picks {flex-wrap:nowrap;gap:8px;overflow:auto;scrollbar-width:thin;padding:15px 2px 4px}
 .picks button {
-  position:relative;border-radius:12px;padding:4px;background:var(--stage);flex:0 0 calc((100% - 40px) / 6);
+  position:relative;border-radius:12px;padding:4px;background:var(--stage);flex:1 0 0;
   min-width:49px;max-width:72px;
 }
 .picks img {display:block;aspect-ratio:1;width:100%;object-fit:contain}
@@ -69,7 +69,7 @@ button,select,input[type=search] {border-color:#43525c}
 .search input {width:100%;padding-left:41px}
 .search input::placeholder {color:var(--muted)}
 .search select {padding:10px 14px}
-.tiles {grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:12px}
+.tiles {grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px}
 .tiles button {padding:12px 9px 14px;letter-spacing:-.01em;background:var(--stage)}
 .tiles small {font-size:10px;color:var(--muted);letter-spacing:.08em;margin-top:10px}
 .tiles span {font-size:13px;margin-top:2px;text-wrap:balance;overflow-wrap:anywhere}
@@ -104,7 +104,7 @@ footer a:first-child {text-decoration:none}
 @media (max-width:1000px) {
   .controls {gap:5px;padding:12px}
   .picks {gap:5px}
-  .picks button {min-width:42px;flex-basis:calc((100% - 25px) / 6)}
+  .picks button {min-width:42px}
 }
 @media (max-width:825px) {
   .viewer,.samples {grid-template-columns:1fr}
@@ -153,6 +153,6 @@ footer a:first-child {text-decoration:none}
   .controls {gap:3px;padding:9px}
   .info {padding:13px}
   .picks {gap:3px}
-  .picks button {min-width:34px;flex-basis:calc((100% - 15px) / 6)}
+  .picks button {min-width:34px}
   .facts strong {font-size:15px}
 }
