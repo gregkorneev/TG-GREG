@@ -51,6 +51,8 @@ def inspect():
         def see(*names):
             return stack.enter_context(isolate(movie, names))
 
+        jacket = see("Jacket")
+        widths = []
         face = see("Head", "Ear near", "Ear far")
         hands = see("Palm L", "Thumb L", "Palm R", "Thumb R")
         cuffs = see("Cuff L", "Cuff R")
@@ -58,6 +60,9 @@ def inspect():
         forearms = see("Forearm L", "Forearm R")
         samples = {"L": [], "R": []}
         for frame in range(movie["op"]):
+            # Chest and button rows in the 512 px composition, excluding sleeves.
+            coat = mask(jacket, frame)
+            widths.append([int(coat[y].sum()) for y in (370, 444)])
             head = mask(face, frame)
             # Require four clear pixels even at the maximum reach.
             padded = head
@@ -77,6 +82,8 @@ def inspect():
                 # Measure from the outer edge toward the jacket on both sides.
                 inward = x.mean() if side == "L" else hand.shape[1] - 1 - x.mean()
                 samples[side].append((inward, y.mean(), top, overlap, contact, bend))
+        report["jacket"] = {name: [min(values), max(values)] for name, values in
+                            zip(("chest_width_px", "waist_width_px"), zip(*widths))}
         for side, data in samples.items():
             x, y, top, overlap, contact, bend = np.array(data).T
             poster = {}

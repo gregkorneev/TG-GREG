@@ -148,9 +148,9 @@ SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 
 ## Shrug
 
-GREG · **[Poses/Shrug/Shrug.tgs](../Poses/Shrug/Shrug.tgs)** · 45418 Б
+GREG · **[Poses/Shrug/Shrug.tgs](../Poses/Shrug/Shrug.tgs)** · 45552 Б
 
-[After Effects](../Poses/Shrug/Shrug.aep) · [SVG](../Poses/Shrug/Design/Shrug.svg) · [JSON](../Poses/Shrug/Design/Shrug.json) · [PNG](../Poses/Shrug/Design/Shrug.png) · [WebP](../Poses/Shrug/Preview/Shrug.webp) · [Плеер](../Poses/Shrug/index.html) · [Shrug-v2.zip](../releases/Shrug-v2.zip)
+[After Effects](../Poses/Shrug/Shrug.aep) · [SVG](../Poses/Shrug/Design/Shrug.svg) · [JSON](../Poses/Shrug/Design/Shrug.json) · [PNG](../Poses/Shrug/Design/Shrug.png) · [WebP](../Poses/Shrug/Preview/Shrug.webp) · [Плеер](../Poses/Shrug/index.html) · [Shrug-v3.zip](../releases/Shrug-v3.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -159,12 +159,12 @@ GREG · **[Poses/Shrug/Shrug.tgs](../Poses/Shrug/Shrug.tgs)** · 45418 Б
 | Слоёв | 37 |
 | Контуров | 215 |
 | Минимальное поле | 19 пикселей |
-| Минимальный IoU силуэтов в AE и tlottie | 99,86838% |
-| Максимальная средняя ошибка RGB | 0,68656 из 255 |
+| Минимальный IoU силуэтов в AE и tlottie | 99,86606% |
+| Максимальная средняя ошибка RGB | 0,68464 из 255 |
 
-SHA-256 TGS `26192fe1e513690fce16f33d37130243cd9256b747c0aff74eb0efd9e63eb9f2`
+SHA-256 TGS `52d74acb892423c7f8f676686b9244c65e76eb553c6d8e5922749946452b4c64`
 
-[Воспроизведение](../Poses/Shrug/Tests/playback.json) · [After Effects](../Poses/Shrug/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Shrug/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Shrug/Tests/SHA256SUMS) · [Плечи, кисти и манжеты](../Poses/Shrug/Tests/Shrug.json)
+[Воспроизведение](../Poses/Shrug/Tests/playback.json) · [After Effects](../Poses/Shrug/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Shrug/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Shrug/Tests/SHA256SUMS) · [Пиджак, плечи и кисти](../Poses/Shrug/Tests/Shrug.json)
 
 ## MacBook · MacBookProSilver
 
