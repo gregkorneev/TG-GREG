@@ -150,7 +150,7 @@ SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 
 **[Shrug/Shrug.tgs](../Shrug/Shrug.tgs)** · 45418 Б
 
-[After Effects](../Shrug/Shrug.aep) · [SVG](../Shrug/Design/Shrug.svg) · [JSON](../Shrug/Design/Shrug.json) · [PNG](../Shrug/Design/Shrug.png) · [WebP](../Shrug/Preview/Shrug.webp) · [Плеер](../Shrug/index.html) · [Shrug-v1.zip](../releases/Shrug-v1.zip) · [Shrug-v2.zip](../releases/Shrug-v2.zip)
+[After Effects](../Shrug/Shrug.aep) · [SVG](../Shrug/Design/Shrug.svg) · [JSON](../Shrug/Design/Shrug.json) · [PNG](../Shrug/Design/Shrug.png) · [WebP](../Shrug/Preview/Shrug.webp) · [Плеер](../Shrug/index.html) · [Shrug-v2.zip](../releases/Shrug-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |
