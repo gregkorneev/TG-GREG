@@ -1,27 +1,27 @@
 {
-  "sha256": "c4ceac00633ed592f7eee90da9c07a2dad9372718c2f33bd3ba2b5c3e10533ca",
+  "sha256": "6741e7fbcfbea9bce7519e94ebd107ac75c44fb219483e0e6760ebb9d84d32e1",
   "frames": 180,
   "min_overlap_px": {
     "neck": 2235,
-    "wrist_L": 406,
+    "wrist_L": 504,
     "elbow_L": 1416,
     "sleeve_L": 263,
     "shoulder_L": 1979,
-    "hip": 2023,
-    "wrist_R": 404,
+    "hip": 2008,
+    "wrist_R": 445,
     "elbow_R": 929,
     "sleeve_R": 386,
     "shoulder_R": 2663
   },
-  "fist_gap_min_px": 13,
-  "closest_frame": 11,
-  "fist_travel_y_px": 100.35,
-  "max_step_px": 9.18,
-  "seam_step_px": 0.22,
-  "poster_arm_area_ratio": 1.089,
+  "fist_gap_min_px": 14,
+  "closest_frame": 12,
+  "fist_travel_y_px": 101.12,
+  "max_step_px": 9.23,
+  "seam_step_px": 0.29,
+  "poster_arm_area_ratio": 1.095,
   "area_ratio_right_to_left": {
     "fist": [
-      0.997,
+      1.002,
       1.016
     ],
     "forearm": [
@@ -29,11 +29,11 @@
       0.992
     ],
     "arm": [
-      1.047,
-      1.095
+      1.053,
+      1.1
     ]
   },
-  "poster_fist_px_at_32": 8,
+  "poster_fist_px_at_32": 10,
   "steady_gaze": {
     "L": {
       "open_frames": 144,

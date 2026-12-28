@@ -196,6 +196,13 @@ def verify_flex_rig(movie, report, digest):
             shoulder: "Polo", "Biceps " + side: shoulder, "Sleeve band " + side: shoulder,
             lower: shoulder, "Fist " + side: lower,
         })
+        # Lottie paints the back of the hand over the tucked thumb.
+        hand = layers["Fist " + side]
+        groups = [group["nm"] for group in hand["shapes"]]
+        if groups.index("back") >= groups.index("thumb") or "palm" in groups:
+            raise ValueError(f"Check the tucked thumb in Flex ({side})")
+        if any(abs(key["s"][0]) > 5 for key in hand["ks"]["r"]["k"]):
+            raise ValueError(f"Keep the wrist aligned with the forearm in Flex ({side})")
     if report["sha256"] != digest or report["frames"] != movie["op"]:
         raise ValueError("Refresh the Flex report with --render")
     for side in ("L", "R"):
