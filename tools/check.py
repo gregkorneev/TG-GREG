@@ -169,19 +169,25 @@ def verify_polo(layers):
 def verify_flex_rig(movie, report, digest):
     layers = {layer["nm"]: layer for layer in movie["layers"]}
     verify_polo(layers)
-    verify_parents(layers, {
-        "Shoulder R": "Polo", "Biceps": "Shoulder R", "Sleeve band": "Shoulder R",
-        "Forearm R": "Shoulder R", "Fist": "Forearm R",
-        "Shoulder L": "Polo", "Hip hand": "Shoulder L",
-    })
+    for side in ("L", "R"):
+        shoulder, lower = "Shoulder " + side, "Forearm " + side
+        verify_parents(layers, {
+            shoulder: "Polo", "Biceps " + side: shoulder, "Sleeve band " + side: shoulder,
+            lower: shoulder, "Fist " + side: lower,
+        })
     if report["sha256"] != digest or report["frames"] != movie["op"]:
         raise ValueError("Refresh the Flex report with --render")
     overlaps = report["min_overlap_px"]
-    if any(overlaps[j] < 1 for j in ("wrist", "elbow", "sleeve", "hip_arm", "neck")):
+    joints = [joint + "_" + side for side in ("L", "R")
+              for joint in ("shoulder", "sleeve", "elbow", "wrist")]
+    if any(overlaps[j] < 1 for j in [*joints, "neck", "hip"]):
         raise ValueError("Disconnected joint in Flex")
-    if report["poster_arm_area_ratio"] > 2.2:
-        raise ValueError("Raised arm too large relative to the resting arm in Flex")
-    if report["fist_gap_min_px"] < 8 or report["poster_fist_px_at_32"] < 16:
+    # A bent arm projects differently, but both hands should remain the same size.
+    for part, tolerance in (("fist", .05), ("forearm", .05), ("arm", .15)):
+        low, high = report["area_ratio_right_to_left"][part]
+        if not 1 - tolerance <= low <= high <= 1 + tolerance:
+            raise ValueError(f"Check {part} proportions in Flex")
+    if report["fist_gap_min_px"] < 8 or not 7 <= report["poster_fist_px_at_32"] <= 12:
         raise ValueError("Check the fist silhouette and clearance in Flex")
     if report["fist_travel_y_px"] < 90 or report["max_step_px"] > 16 or report["seam_step_px"] > 1:
         raise ValueError("Check the motion and loop seam in Flex")

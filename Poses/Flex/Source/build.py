@@ -5,14 +5,14 @@ from base import CORE, NAME, ROOT
 from rig import Scene
 from outfit import torso
 from performance import portrait
-from flex import raised_arm
+from flex import arms
 
 
 def build():
     palette = json.loads((CORE / "wardrobe.json").read_bytes())["Navy"]
     scene = Scene(dict(palette, name=NAME))
     torso(scene)
-    raised_arm(scene)
+    arms(scene)
     portrait(scene)
     return scene.movie()
 
