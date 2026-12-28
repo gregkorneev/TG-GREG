@@ -185,3 +185,23 @@ SHA-256 TGS `26192fe1e513690fce16f33d37130243cd9256b747c0aff74eb0efd9e63eb9f2`
 SHA-256 TGS `9c8e3726d26f1410405eb803274a954a40dec12f9ed466d784cb508aa24127c6`
 
 [Воспроизведение](../Poses/MacBook/Tests/playback.json) · [After Effects](../Poses/MacBook/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/MacBook/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/MacBook/Tests/SHA256SUMS) · [Крышка, мимика и наушники](../Poses/MacBook/Tests/MacBook.json)
+
+## Tree
+
+**[Poses/Tree/Tree.tgs](../Poses/Tree/Tree.tgs)** · 43838 Б
+
+[After Effects](../Poses/Tree/Tree.aep) · [SVG](../Poses/Tree/Design/Tree.svg) · [JSON](../Poses/Tree/Design/Tree.json) · [PNG](../Poses/Tree/Design/Tree.png) · [WebP](../Poses/Tree/Preview/Tree.webp) · [Плеер](../Poses/Tree/index.html) · [Tree-v1.zip](../releases/Tree-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 86 |
+| Контуров | 447 |
+| Минимальное поле | 12 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,78601% |
+| Максимальная средняя ошибка RGB | 0,90084 из 255 |
+
+SHA-256 TGS `1ac5e1a568da2d911f120072244109415d1c63123739396d21914da682461623`
+
+[Воспроизведение](../Poses/Tree/Tests/playback.json) · [After Effects](../Poses/Tree/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Tree/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Tree/Tests/SHA256SUMS) · [Звезда и гирлянда](../Poses/Tree/Tests/Tree.json)

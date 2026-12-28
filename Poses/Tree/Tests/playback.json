@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Tree",
+    "bytes": 43838,
+    "sha256": "1ac5e1a568da2d911f120072244109415d1c63123739396d21914da682461623",
+    "frames": 180,
+    "rate": 60,
+    "layers": 86,
+    "paths": 447,
+    "animated_paths": 45,
+    "gradients": 182,
+    "minimum_margin": 12,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.5253167682223849,
+    "largest_cross_difference": 0.5924673080444336,
+    "seam": 0.33654308319091797,
+    "p95_delta": 3.5912150382995605
+  }
+]
