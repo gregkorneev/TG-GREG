@@ -15,14 +15,15 @@ OUTPUT = ROOT / "index.html"
 POSE_STACKS = {
     "Стоя": ("Standing", "Casual"),
     "Хохот": ("LaughPolo", "Laugh"),
+    "Пожимание плечами": ("ShrugPolo", "Shrug"),
 }
 IMPORT_TITLES = {
     "Ryzhaya": ("Звезда на носу", "Такса держит гирлянду, следит за взлетающей звездой и подмигивает."),
     "Hug": ("Объятия", "Ксения прижимает Таксу к щеке. Обе закрывают глаза, вокруг кружатся снежинки."),
 }
 
-# The original Laugh player uses the action as its heading.
-OUTFIT_TITLES = {"Laugh": "Бордовый джемпер"}
+# These original players use the action as their heading.
+OUTFIT_TITLES = {"Laugh": "Бордовый джемпер", "Shrug": "Синий костюм"}
 
 
 def group_poses(skins):

@@ -323,3 +323,23 @@ SHA-256 TGS `070035dcdbcfb7a5a9c7ce667c363df0fa21c882cfdc6431ff9d86773f18c651`
 SHA-256 TGS `4279ec4d02da37941770d74866c8cdd1131901ad7ed0813e26bccd41066b217f`
 
 [Воспроизведение](../Poses/Hug/Tests/playback.json) · [Суммы файлов](../Poses/Hug/Tests/SHA256SUMS)
+
+## ShrugPolo
+
+GREG · **[Poses/ShrugPolo/ShrugPolo.tgs](../Poses/ShrugPolo/ShrugPolo.tgs)** · 50514 Б
+
+[After Effects](../Poses/ShrugPolo/ShrugPolo.aep) · [SVG](../Poses/ShrugPolo/Design/ShrugPolo.svg) · [JSON](../Poses/ShrugPolo/Design/ShrugPolo.json) · [PNG](../Poses/ShrugPolo/Design/ShrugPolo.png) · [WebP](../Poses/ShrugPolo/Preview/ShrugPolo.webp) · [Плеер](../Poses/ShrugPolo/index.html) · [ShrugPolo-v1.zip](../releases/ShrugPolo-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 34 |
+| Контуров | 165 |
+| Минимальное поле | 19 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,86242% |
+| Максимальная средняя ошибка RGB | 0,63447 из 255 |
+
+SHA-256 TGS `3aff271f4d190968c2e28d401d670190842cbd13ac3852885d5cfda125f1554c`
+
+[Воспроизведение](../Poses/ShrugPolo/Tests/playback.json) · [After Effects](../Poses/ShrugPolo/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/ShrugPolo/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/ShrugPolo/Tests/SHA256SUMS) · [Поло и открытые руки](../Poses/ShrugPolo/Tests/ShrugPolo.json)
