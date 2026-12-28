@@ -16,7 +16,7 @@ MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
           ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
           ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
-          ("LaughPolo", "LaughPolo"))
+          ("LaughPolo", "LaughPolo"), ("Flex", "Flex"))
 
 # These pose-specific helpers are included alongside Standing in standalone builds.
 LAUGH_SOURCES = (POSES_DIR / "Casual/Source/knit.py", POSES_DIR / "Tablet/Source/reader.py")
@@ -25,6 +25,9 @@ EXTRA_SOURCES = {
     "Laugh": LAUGH_SOURCES,
     "LaughPolo": (*LAUGH_SOURCES, *(POSES_DIR / "Laugh/Source" / name
                                     for name in ("sweater.py", "joy.py", "check_laugh.py"))),
+    "Flex": (*LAUGH_SOURCES, POSES_DIR / "Laugh/Source/sweater.py",
+             POSES_DIR / "Laugh/Source/check_laugh.py", POSES_DIR / "LaughPolo/Source/polo.py",
+             POSES_DIR / "Heart/Source/motion.py"),
     "Tree": (POSES_DIR / "Heart/Source/motion.py",
              *(POSES_DIR / "Holiday/Source" / name
                for name in ("winter.py", "cap.py", "popper.py", "confetti.py"))),
@@ -148,6 +151,31 @@ def verify_laugh_rig(movie, report, digest):
             raise ValueError(f"Check the Laugh cuff and eyelid on side {side}")
 
 
+def verify_polo(layers):
+    verify_parents(layers, {"Polo collar": "Polo", "Polo buttons": "Polo"})
+    if sum(g["nm"] == "rim" for g in layers["Polo buttons"]["shapes"]) != 2:
+        raise ValueError("Keep only the two lower placket buttons")
+
+
+def verify_flex_rig(movie, report, digest):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    verify_polo(layers)
+    verify_parents(layers, {
+        "Shoulder R": "Polo", "Biceps": "Shoulder R", "Sleeve band": "Shoulder R",
+        "Forearm R": "Shoulder R", "Fist": "Forearm R",
+        "Shoulder L": "Polo", "Hip hand": "Shoulder L",
+    })
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the Flex report with --render")
+    overlaps = report["min_overlap_px"]
+    if any(overlaps[j] < 1 for j in ("wrist", "elbow", "sleeve", "hip_arm", "neck")):
+        raise ValueError("Disconnected joint in Flex")
+    if report["fist_gap_min_px"] < 8 or report["poster_fist_px_at_32"] < 16:
+        raise ValueError("Check the fist silhouette and clearance in Flex")
+    if report["fist_travel_y_px"] < 90 or report["max_step_px"] > 16 or report["seam_step_px"] > 1:
+        raise ValueError("Check the motion and loop seam in Flex")
+
+
 def verify_laugh_polo(movie, report, digest):
     # The polo has fewer layers. Compare by name and parent, not numeric IDs.
     original = json.loads((POSES_DIR / "Laugh/Design/Laugh.json").read_bytes())
@@ -159,9 +187,7 @@ def verify_laugh_polo(movie, report, digest):
         raise ValueError("Check the collar, buttons and arms in LaughPolo")
     if {"White crew neck", "Pullover", "Zipper pull"} & layers.keys():
         raise ValueError("Unexpected sweater layer in the polo outfit")
-    verify_parents(layers, {"Polo collar": "Polo", "Polo buttons": "Polo"})
-    if sum(g["nm"] == "rim" for g in layers["Polo buttons"]["shapes"]) != 2:
-        raise ValueError("Keep only the two lower placket buttons")
+    verify_polo(layers)
     for side in ("L", "R"):
         arm = report["arms"][side]
         if min(arm["elbow_min_px"], arm["wrist_min_px"]) < 1:
@@ -411,6 +437,8 @@ def verify_model(folder, name):
         verify_seated_rig(movie)
     elif folder.name == "Holiday":
         verify_holiday_rig(movie)
+    elif folder.name == "Flex":
+        verify_flex_rig(movie, json.loads(read("Tests/Flex.json")), playback["sha256"])
     elif folder.name == "LaughPolo":
         verify_laugh_polo(movie, json.loads(read("Tests/LaughPolo.json")), playback["sha256"])
     elif folder.name == "Laugh":

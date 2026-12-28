@@ -37,6 +37,7 @@ async function check() {
     const poseOf = id => data.poses.find(pose => pose.variants.includes(id))
     assert.deepEqual(data.poses.flatMap(pose => pose.variants).sort(),data.skins.map(skin => skin.id).sort())
     assert.ok(poseOf('Standing').variants.includes('Casual'))
+    assert.deepEqual(poseOf('Flex').variants, ['Flex'])
     assert.deepEqual(poseOf('Laugh').variants, ['LaughPolo', 'Laugh'])
     for (const id of poseOf('Laugh').variants) {
       assert.ok(data.skins.find(skin => skin.id === id).categories.includes('Крупный план'))

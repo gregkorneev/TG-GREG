@@ -1,0 +1,17 @@
+{
+  "sha256": "e70e5246df6137ff3ccfcd2599aea3bc595a8e516d6a1b6cba7ce0a50c2a9ba7",
+  "frames": 180,
+  "min_overlap_px": {
+    "wrist": 1110,
+    "elbow": 3346,
+    "sleeve": 1210,
+    "hip_arm": 1963,
+    "neck": 2240
+  },
+  "fist_gap_min_px": 12,
+  "closest_frame": 12,
+  "fist_travel_y_px": 130.97,
+  "max_step_px": 12.11,
+  "seam_step_px": 0.26,
+  "poster_fist_px_at_32": 27
+}
