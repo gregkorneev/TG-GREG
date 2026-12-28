@@ -3,25 +3,33 @@ from motion import sample, smooth
 from polo import BLUE, DEEP, EDGE, INK, NAVY, SKIN
 from rig import bez, keys, line, mapped, sun
 
+# Resize from the hem and carry the elbow pivot with the upper arm.
+CUFF = (794, 572)
+ELBOW = (989, 566)
+UPPER_SCALE = (76, 65)
+FOREARM_SCALE = (75, 79)
+ELBOW_SHIFT = tuple((end - start) * (scale / 100 - 1)
+                    for start, end, scale in zip(CUFF, ELBOW, UPPER_SCALE))
+
 # In polo space. The lower arm's angle is measured from the vertical.
 # Frame, upper arm angle, lower arm angle, wrist turn, contraction.
 POSES = [
-    (0,   0, -14, -7,  .92),
-    (12, -2, -15, -9, 1),
-    (24,  1, -14, -6,  .88),
-    (34, -1, -15, -9, 1),
-    (51,  2, -13, -6,  .84),
-    (63,  6, -11, -3,  .72),
+    (0,   0, -10, -7,  .92),
+    (12, -2, -11, -9, 1),
+    (24,  1, -10, -6,  .88),
+    (34, -1, -11, -9, 1),
+    (51,  2,  -9, -6,  .84),
+    (63,  6,  -7, -3,  .72),
     (78, 20,  -2,  3,  .32),
     (96, 29,   6,  7,  .06),
     (107, 31,  6,  6, 0),
     (116, 21,  3,  3,  .12),
     (127, -3, -7, -2,  .68),
-    (135, -4,-15,-10, 1),
-    (144,  1,-13, -5,  .85),
-    (157, -1,-15, -8,  .98),
-    (170,  1,-13, -6,  .87),
-    (180,  0,-14, -7,  .92),
+    (135, -4,-11,-10, 1),
+    (144,  1, -9, -5,  .85),
+    (157, -1,-11, -8,  .98),
+    (170,  1, -9, -6,  .87),
+    (180,  0,-10, -7,  .92),
 ]
 
 
@@ -34,10 +42,10 @@ def raised_arm(s):
     p = s.layer("Shoulder R", "Polo", (714, 571),
                 turn=[(t, shoulder) for t, shoulder, _, _ in ANGLES])
     smooth(s.current, "r")
-    p("edge", INK, "690 528 C711 508 761 515 801 532 L800 626 "
-      "C755 633 705 619 682 597 C666 580 668 548 690 528")
+    p("edge", INK, "690 528 C711 508 761 515 800 534 L797 617 "
+      "C755 626 705 617 682 597 C666 580 668 548 690 528")
     p("sleeve", sun((714, 541), (738, 620), "415678", BLUE, NAVY, DEEP),
-      "695 532 C718 516 754 524 793 537 L793 618 C753 626 714 614 689 592 C675 579 677 548 695 532")
+      "695 532 C718 516 754 524 793 539 L790 610 C753 619 714 614 689 592 C675 579 677 548 695 532")
     p("shoulder light", EDGE, "687 578 C670 544 711 511 756 531 C716 524 685 545 687 578")
     p("fold", DEEP, "688 575 C709 594 738 582 760 603 C724 585 715 612 688 575")
     p("seam", BLUE, "692 586 C712 597 762 605 775 596 C754 611 715 605 692 586")
@@ -47,7 +55,7 @@ def raised_arm(s):
 
 
 def muscle(s):
-    p = s.layer("Biceps", "Shoulder R")
+    p = s.layer("Biceps", "Shoulder R", CUFF, scale=UPPER_SCALE)
 
     def contour(name, ink, curve):
         # The peak rises under tension while the tendon and elbow stay put.
@@ -79,14 +87,15 @@ def muscle(s):
             "C822 577 807 570 798 552")
     p("sleeve shadow", "B9501A", "776 542 798 526 C804 560 793 592 806 613 L775 603", alpha=64)
     p = s.layer("Sleeve band", "Shoulder R")
-    p("piping", INK, "765 522 792 526 C800 553 790 598 797 623 L763 625 C750 593 761 554 765 522")
+    p("piping", INK, "765 523 795 531 C792 553 791 592 797 617 L762 619 C751 591 758 552 765 523")
     p("welt", line((772, 525), (773, 620), EDGE, BLUE, NAVY, DEEP),
-      "770 530 787 533 C790 556 782 597 789 617 L769 617 C760 588 766 554 770 530")
-    p("topstitch", EDGE, "773 532 C770 565 766 589 772 615 C763 588 764 569 773 532")
+      "770 531 788 536 C783 555 783 583 789 611 L768 611 C760 584 765 555 770 531")
+    p("topstitch", EDGE, "773 533 C770 561 766 585 772 609 C763 584 764 569 773 533")
 
 
 def forearm(s):
-    p = s.layer("Forearm R", "Shoulder R", (989, 566),
+    p = s.layer("Forearm R", "Shoulder R", ELBOW,
+                at=ELBOW_SHIFT, scale=FOREARM_SCALE,
                 turn=[(t, lower-upper) for t, upper, lower, _ in ANGLES])
     smooth(s.current, "r")
     p("edge", SKIN, "952 375 L1026 375 C1024 421 1051 460 1043 518 "

@@ -29,6 +29,10 @@ def inspect():
         side = select("Shoulder L")
         chest = select("Polo", "Polo collar")
         small = int(fist(0, 32).sum())
+        # Compare both whole silhouettes before layering either arm over the shirt.
+        raised = fist(0) | forearm(0) | biceps(0) | sleeve(0)
+        resting = hip(0) | side(0)
+        area_ratio = float(raised.sum()) / int(resting.sum())
         for f in range(frames):
             head, hand, lower, upper = portrait(f), fist(f), forearm(f), biceps(f)
             contacts.append([(hand & lower).sum(), (lower & upper).sum(), (upper & sleeve(f)).sum(),
@@ -45,5 +49,6 @@ def inspect():
         "fist_gap_min_px": int(min(clearance)), "closest_frame": int(np.argmin(clearance)),
         "fist_travel_y_px": round(float(np.ptp(np.array(centers)[:, 1])), 2),
         "max_step_px": round(float(steps.max()), 2), "seam_step_px": round(float(steps[-1]), 2),
+        "poster_arm_area_ratio": round(area_ratio, 3),
         "poster_fist_px_at_32": small,
     }
