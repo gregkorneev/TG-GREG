@@ -144,6 +144,8 @@ def markdown(models):
             lines[-1] += f" · [Обе руки, звезда и огни](../{tests}/Together.json)"
         if pose == "Tree":
             lines[-1] += f" · [Звезда и гирлянда](../{tests}/Tree.json)"
+        if pose == "HeartHands":
+            lines[-1] += f" · [Контакт пальцев и пульс сердца](../{tests}/HeartHands.json)"
         if pose == "Heart":
             lines[-1] += f" · [Жест и читаемость сердца](../{tests}/Heart.json)"
     return "\n".join(lines) + "\n"
