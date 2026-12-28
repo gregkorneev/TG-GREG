@@ -148,9 +148,9 @@ SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 
 ## Shrug
 
-**[Shrug/Shrug.tgs](../Shrug/Shrug.tgs)** · 22159 Б
+**[Shrug/Shrug.tgs](../Shrug/Shrug.tgs)** · 45418 Б
 
-[After Effects](../Shrug/Shrug.aep) · [SVG](../Shrug/Design/Shrug.svg) · [JSON](../Shrug/Design/Shrug.json) · [PNG](../Shrug/Design/Shrug.png) · [WebP](../Shrug/Preview/Shrug.webp) · [Плеер](../Shrug/index.html) · [Shrug-v1.zip](../releases/Shrug-v1.zip)
+[After Effects](../Shrug/Shrug.aep) · [SVG](../Shrug/Design/Shrug.svg) · [JSON](../Shrug/Design/Shrug.json) · [PNG](../Shrug/Design/Shrug.png) · [WebP](../Shrug/Preview/Shrug.webp) · [Плеер](../Shrug/index.html) · [Shrug-v1.zip](../releases/Shrug-v1.zip) · [Shrug-v2.zip](../releases/Shrug-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -158,11 +158,11 @@ SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 | Цикл | 180 кадров · 60 кадров/с · 3 с |
 | Слоёв | 37 |
 | Контуров | 215 |
-| Минимальное поле | 12 пикселей |
-| Минимальный IoU силуэтов в AE и tlottie | 99,87212% |
-| Максимальная средняя ошибка RGB | 0,71033 из 255 |
+| Минимальное поле | 19 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,86838% |
+| Максимальная средняя ошибка RGB | 0,68656 из 255 |
 
-SHA-256 TGS `b99832c4ad4f73b54d788fd345caa6ed973cbae63d74fe28386d4123c8ef86cb`
+SHA-256 TGS `26192fe1e513690fce16f33d37130243cd9256b747c0aff74eb0efd9e63eb9f2`
 
 [Воспроизведение](../Shrug/Tests/playback.json) · [After Effects](../Shrug/Tests/AfterEffects.json) · [Bodymovin-TG](../Shrug/Tests/Bodymovin-TG.json) · [Суммы файлов](../Shrug/Tests/SHA256SUMS) · [Плечи, кисти и манжеты](../Shrug/Tests/Shrug.json)
 

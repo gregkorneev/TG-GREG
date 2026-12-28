@@ -5,7 +5,8 @@ from base import CORE, NAME, ROOT
 from rig import Scene, fixed, keys, line, sun
 from tailoring import jacket, lapels, neckwear, pocket
 from expression import portrait
-from gesture import shoulders, forearms
+from gesture import shoulder, forearm
+from motion import Arm
 
 
 def suit(scene):
@@ -49,9 +50,12 @@ def build():
     palette = json.loads((CORE / "wardrobe.json").read_bytes())["Navy"]
     scene = Scene(dict(palette, name=NAME))
     suit(scene)
-    shoulders(scene)
+    arms = [Arm(side) for side in ("L", "R")]
+    for arm in arms:
+        shoulder(scene, arm)
     portrait(scene)
-    forearms(scene)
+    for arm in arms:
+        forearm(scene, arm)
     return scene.movie()
 
 

@@ -1,20 +1,20 @@
 [
   {
     "name": "Shrug",
-    "bytes": 22159,
-    "sha256": "b99832c4ad4f73b54d788fd345caa6ed973cbae63d74fe28386d4123c8ef86cb",
+    "bytes": 45418,
+    "sha256": "26192fe1e513690fce16f33d37130243cd9256b747c0aff74eb0efd9e63eb9f2",
     "frames": 180,
     "rate": 60,
     "layers": 37,
     "paths": 215,
-    "animated_paths": 19,
+    "animated_paths": 51,
     "gradients": 90,
-    "minimum_margin": 12,
+    "minimum_margin": 19,
     "blank": 0,
     "distinct_frames": 180,
-    "cross_mean": 0.5585696697235107,
-    "largest_cross_difference": 0.5791406631469727,
-    "seam": 0.04174232482910156,
-    "p95_delta": 3.6601674079895017
+    "cross_mean": 0.5466711468166775,
+    "largest_cross_difference": 0.5697746276855469,
+    "seam": 0.15944957733154297,
+    "p95_delta": 3.3006653785705566
   }
 ]
