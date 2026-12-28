@@ -1,0 +1,26 @@
+{
+  "sha256": "1ac5e1a568da2d911f120072244109415d1c63123739396d21914da682461623",
+  "frames": 180,
+  "star_grip_min_px": 112,
+  "star_seated_min_px": 72,
+  "star_released_max_px": 0,
+  "popper_grip_min_px": 853,
+  "wrist_min_px": 812,
+  "eye_overlap_max_px": 0,
+  "light_on": [
+    92,
+    99,
+    106
+  ],
+  "light_off": [
+    154,
+    154,
+    154
+  ],
+  "max_mitten_step": 6.77,
+  "seam_mitten_step": 0.92,
+  "poster_32px": {
+    "star": 7,
+    "fir": 96
+  }
+}

@@ -15,10 +15,15 @@ SHARED = POSES_DIR / "Standing/Source"
 MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
           ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
-          ("MacBook", "MacBookProSilver"))
+          ("MacBook", "MacBookProSilver"), ("Tree", "Tree"))
 
 # These pose-specific helpers are included alongside Standing in standalone builds.
-EXTRA_SOURCES = {"MacBook": (POSES_DIR / "Tablet/Source/reader.py",)}
+EXTRA_SOURCES = {
+    "MacBook": (POSES_DIR / "Tablet/Source/reader.py",),
+    "Tree": (POSES_DIR / "Heart/Source/motion.py",
+             *(POSES_DIR / "Holiday/Source" / name
+               for name in ("winter.py", "cap.py", "popper.py", "confetti.py"))),
+}
 
 
 def verify_manifest(manifest, read_bytes):
@@ -111,6 +116,26 @@ def verify_holiday_rig(movie):
         visibility = layer["ks"]["o"]["k"]
         if visibility[0]["s"] != [0] or visibility[-1]["s"] != [0] or visibility[-1]["t"] >= movie["op"]:
             raise ValueError("Confetti must disappear before the loop repeats")
+
+
+def verify_tree_rig(movie, report, digest):
+    verify_holiday_rig(movie)
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    verify_parents(layers, {"Reaching sleeve": "Jacket", "Turning cuff": "Jacket",
+                            "Fir": "Orbit spruce", "Crown": "Fir", "Starshine": "Gold star",
+                            "Lights crown": "Fir", "Lights middle": "Fir", "Lights lower": "Fir"})
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the Tree contact report with --render")
+    if (min(report[key] for key in ("star_grip_min_px", "star_seated_min_px",
+                                    "popper_grip_min_px", "wrist_min_px")) < 1
+            or report["star_released_max_px"] or report["eye_overlap_max_px"]
+            or report["seam_mitten_step"] > 2 or report["max_mitten_step"] > 10):
+        raise ValueError("Check the star, popper, confetti and wrist trajectory")
+    crown, middle, lower = report["light_on"]
+    if not 86 < crown < middle < lower < min(report["light_off"]) <= max(report["light_off"]) < 163:
+        raise ValueError("Check the order of the three lights after the pop")
+    if report["poster_32px"]["star"] < 4 or report["poster_32px"]["fir"] < 65:
+        raise ValueError("Check the silhouette of the star and spruce at emoji size")
 
 
 def verify_like_rig(movie):
@@ -320,6 +345,8 @@ def verify_model(folder, name):
         verify_seated_rig(movie)
     elif folder.name == "Holiday":
         verify_holiday_rig(movie)
+    elif folder.name == "Tree":
+        verify_tree_rig(movie, json.loads(read("Tests/Tree.json")), playback["sha256"])
     elif folder.name == "Like":
         verify_like_rig(movie)
     elif folder.name == "Tablet":
