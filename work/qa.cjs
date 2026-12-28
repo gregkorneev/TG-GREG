@@ -1,6 +1,6 @@
 const {chromium}=require("playwright"), {pathToFileURL}=require('url'), path=require('path'), fs=require('fs'), assert=require('node:assert/strict')
 const pose=path.basename(process.cwd())
-const name=({Standing:'Navy',Seated:'Laptop',Holiday:'Santa',Like:'ThumbsUp',Tablet:'iPadAir'})[pose.split('-')[0]]
+const name=({Standing:'Navy',Seated:'Laptop',Holiday:'Santa',Like:'ThumbsUp',Tablet:'iPadAir',Casual:'Burgundy'})[pose.split('-')[0]]
 assert.ok(name,'Run from the pose directory or its unpacked release')
 const output=process.env.QA_OUTPUT || path.resolve('../work')
 fs.mkdirSync(output,{recursive:true})

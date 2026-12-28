@@ -12,7 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
-          ("Tablet", "iPadAir"))
+          ("Tablet", "iPadAir"), ("Casual", "Burgundy"))
 
 
 def verify_manifest(manifest, read_bytes):
@@ -153,6 +153,31 @@ def verify_tablet_rig(movie):
             raise ValueError(f"Broken loop on {name}")
 
 
+def verify_casual_rig(movie):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    verify_parents(layers, {
+        "Head": "Pullover", "White crew neck": "Pullover", "Polo collar": "Pullover",
+        "Zipper pull": "Pullover", "Pocket arm": "Pullover", "Relaxed sleeve": "Pullover",
+        "Loose hand": "Relaxed sleeve", "Ribbed cuff": "Relaxed sleeve",
+    })
+    if {"Jacket", "Tie", "Lapels", "Pocket square"} & layers.keys():
+        raise ValueError("Check for suit layers in the burgundy outfit")
+    order = list(layers)
+    if not order.index("Ribbed cuff") < order.index("Loose hand") < order.index("Jeans"):
+        raise ValueError("Check that the cuff covers the wrist and the hand is in front of the jeans")
+    for name in ("Jeans", "Oxford L", "Oxford R"):
+        layer = layers[name]
+        if "parent" in layer or any(prop["a"] for prop in layer["ks"].values()):
+            raise ValueError(f"Check the standing position of {name}")
+    for name in ("Relaxed sleeve", "Loose hand", "Zipper pull"):
+        rotation = layers[name]["ks"]["r"]
+        if not rotation["a"]:
+            raise ValueError(f"Missing movement on {name}")
+        angles = [key["s"][0] for key in rotation["k"]]
+        if angles[0] != angles[-1] or min(angles) == max(angles):
+            raise ValueError(f"Check the rotation loop of {name}")
+
+
 def verify_model(folder, name):
     def read(path):
         return (folder / path).read_bytes()
@@ -183,6 +208,8 @@ def verify_model(folder, name):
         verify_like_rig(movie)
     elif folder.name == "Tablet":
         verify_tablet_rig(movie)
+    elif folder.name == "Casual":
+        verify_casual_rig(movie)
     print(f"{folder.name}: {count} checksums, {len(frames)} frames, {len(raw)} bytes.", flush=True)
 
 

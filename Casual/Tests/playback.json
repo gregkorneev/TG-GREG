@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Burgundy",
+    "bytes": 24953,
+    "sha256": "7793fd426aeca7b4eab0b025069498d9987d85af3c3035683a9ad367dd25f3e9",
+    "frames": 180,
+    "rate": 60,
+    "layers": 26,
+    "paths": 243,
+    "animated_paths": 45,
+    "gradients": 80,
+    "minimum_margin": 11,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.3726225323147244,
+    "largest_cross_difference": 0.38510704040527344,
+    "seam": 0.038674354553222656,
+    "p95_delta": 1.1488322257995605
+  }
+]

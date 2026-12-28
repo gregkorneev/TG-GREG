@@ -105,3 +105,23 @@ SHA-256 TGS `d42a73bcd087fb5e3e9fdc9916a40b66e111740f9094d36a9191961ee86a3252`
 SHA-256 TGS `e8571de4ff46e4ce52a8a26ee86bb1380f41f38307295eac95f8593e40fb2d0c`
 
 [Воспроизведение](../Tablet/Tests/playback.json) · [After Effects](../Tablet/Tests/AfterEffects.json) · [Bodymovin-TG](../Tablet/Tests/Bodymovin-TG.json) · [Суммы файлов](../Tablet/Tests/SHA256SUMS)
+
+## Casual · Burgundy
+
+**[Casual/Burgundy.tgs](../Casual/Burgundy.tgs)** · 24953 Б
+
+[After Effects](../Casual/Casual.aep) · [SVG](../Casual/Design/Burgundy.svg) · [JSON](../Casual/Design/Burgundy.json) · [PNG](../Casual/Design/Burgundy.png) · [WebP](../Casual/Preview/Burgundy.webp) · [Плеер](../Casual/index.html) · [Casual-v1.zip](../releases/Casual-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 26 |
+| Контуров | 243 |
+| Минимальное поле | 11 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,85898% |
+| Максимальная средняя ошибка RGB | 0,43054 из 255 |
+
+SHA-256 TGS `7793fd426aeca7b4eab0b025069498d9987d85af3c3035683a9ad367dd25f3e9`
+
+[Воспроизведение](../Casual/Tests/playback.json) · [After Effects](../Casual/Tests/AfterEffects.json) · [Bodymovin-TG](../Casual/Tests/Bodymovin-TG.json) · [Суммы файлов](../Casual/Tests/SHA256SUMS)
