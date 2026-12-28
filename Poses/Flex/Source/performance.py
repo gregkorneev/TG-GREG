@@ -1,4 +1,4 @@
-"""Proud tilt, one wink, a glance at the arm, then back to the viewer."""
+"""Proud tilt, steady eye contact, one wink and one blink."""
 from portrait import face
 from reader import frontal
 from rig import UNIT, keys, line, pt
@@ -7,8 +7,6 @@ from rig import UNIT, keys, line, pt
 HEAD = [(0, -12, -6, 1), (14, -16, -9, -.5), (30, -12, 1, 3), (46, -13, -6, 1.5),
         (65, -9, -2, 3), (91, 1, 8, 11), (104, 3, 9, 12), (116, -2, 4, 8),
         (133, -18, -12, -1.5), (144, -14, -5, .8), (157, -10, -1, 2.8), (180, -12, -6, 1)]
-LOOK = [(0, 0, 0), (56, 0, 0), (70, 11, 1), (86, 15, 6), (99, 14, 5),
-        (109, 0, 1), (126, -2, -2), (141, 0, 0), (180, 0, 0)]
 
 
 def portrait(s):
@@ -27,12 +25,12 @@ def portrait(s):
     for side in ("L", "R"):
         left = side == "L"
         eye = layers["Eye " + side]["ks"]
-        x, y, _ = eye["a"]["k"]
-        eye["p"] = keys([(t, [round(x+dx*UNIT, 2), round(y+dy*UNIT, 2), 0]) for t, dx, dy in LOOK])
-        wink = [(18, 102), (25, .15), (34, .15), (41, 104)] if left else [(29, 94)]
-        eye["s"] = keys([(t, [100, h, 100]) for t, h in
-                         [(0, 100), *wink, (53, 100), (99, 96), (105, .15), (107, .15),
-                          (114, 102), (139, 96), (161, 101), (180, 100)]])
+        # Keep the frontal eye centres fixed in their orbits. Only the
+        # vertical opening changes during the wink and the shared blink.
+        wink = [(18, 100), (25, .15), (34, .15), (41, 100)] if left else []
+        opening = [(0, 100), *wink, (99, 100), (105, .15), (107, .15),
+                   (114, 100), (180, 100)]
+        eye["s"] = keys(opening, lambda h: [100, h, 100])
         if left:
             lid = layers["Lid L"]["ks"]
             close = [(20, 0), (25, 100), (34, 100), (39, 0)]
@@ -41,8 +39,8 @@ def portrait(s):
             p("lid", "402112", "621 421 C637 409 665 409 681 420 C685 424 681 427 677 426 "
               "C658 417 642 417 625 427 C620 427 618 424 621 421")
             lid, close = s.current["ks"], []
-        lid.update(p=eye["p"], o=keys([(0, 0), *close, (101, 0), (105, 100),
-                                       (107, 100), (112, 0), (180, 0)]))
+        lid["o"] = keys([(0, 0), *close, (101, 0), (105, 100),
+                         (107, 100), (112, 0), (180, 0)])
         brow = layers["Brow " + side]["ks"]
         bx, by, _ = brow["a"]["k"]
         arc = ([(0, 6, 9), (17, 6, 11), (29, 11, 14), (47, 4, 8), (95, -5, 1),

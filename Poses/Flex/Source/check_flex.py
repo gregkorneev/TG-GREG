@@ -10,6 +10,29 @@ from base import NAME, ROOT
 from check_laugh import isolate
 
 
+def check_gaze(movie):
+    """Remove head motion and compare open eyes against their first frame."""
+    layers = []
+    for layer in movie["layers"]:
+        if layer["nm"] == "Head":
+            ks = layer["ks"]
+            layer = dict(layer, ks=dict(ks, p=ks["a"], r={"a": 0, "k": 0}))
+        layers.append(layer)
+    steady = dict(movie, layers=layers)
+    results = {}
+    for side in ("L", "R"):
+        changes = []
+        with isolate(steady, ["Eye " + side, "Lid " + side]) as player:
+            reference = player.pixels(0, 512)[:, :, 3].copy()
+            for f in range(movie["op"]):
+                if 99 < f < 114 or (side == "L" and 18 < f < 41):
+                    continue
+                alpha = player.pixels(f, 512)[:, :, 3]
+                changes.append(int(np.count_nonzero(alpha != reference)))
+        results[side] = {"open_frames": len(changes), "max_changed_pixels": max(changes)}
+    return results
+
+
 def inspect():
     raw = (ROOT / (NAME + ".tgs")).read_bytes()
     movie = json.loads(gzip.decompress(raw))
@@ -63,4 +86,5 @@ def inspect():
             for part, values in zip(("fist", "forearm", "arm"), ratios.T)
         },
         "poster_fist_px_at_32": small,
+        "steady_gaze": check_gaze(movie),
     }
