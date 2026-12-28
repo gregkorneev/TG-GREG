@@ -63,7 +63,7 @@ def player_text(page, pattern, fallback=""):
 
 def categories(layers):
     rules = {
-        "В полный рост": {"Oxford L"} <= layers and "Knee in front" not in layers,
+        "В полный рост": bool({"Oxford L", "Sneaker L"} & layers) and "Knee in front" not in layers,
         "В костюме": {"Tie", "Jacket"} <= layers,
         "За работой": bool({"MacBook lid", "iPad Air"} & layers),
         "Жесты": bool({"Fist R", "Palm", "Wave"} & layers) or {"Palm L", "Palm R"} <= layers,

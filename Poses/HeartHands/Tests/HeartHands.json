@@ -1,0 +1,25 @@
+{
+  "sha256": "e0c1e14c31be01f3169dbe6194df81474bd107a2746ea1e9e0b9cd56540804f9",
+  "frames": 180,
+  "min_face_gap_px": 4,
+  "min_sleeve_overlap_px": 10,
+  "min_wrist_overlap_px": 120,
+  "min_index_contact_px": 8,
+  "min_thumb_contact_px": 7,
+  "lift_px": 95.18,
+  "seam_px": 0.175,
+  "max_heart_overlap_px": 0,
+  "red_pixels": {
+    "32": 4,
+    "64": 14,
+    "100": 26,
+    "512": 720
+  },
+  "heart_areas_px": [
+    0,
+    754,
+    440,
+    786,
+    0
+  ]
+}

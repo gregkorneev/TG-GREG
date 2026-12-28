@@ -18,7 +18,7 @@ MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Li
           ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
           ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"),
           ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"), ("Together", "Together"),
-          ("ShrugPolo", "ShrugPolo"))
+          ("ShrugPolo", "ShrugPolo"), ("HeartHands", "HeartHands"))
 
 # These scenes were supplied as finished exports without an After Effects project.
 IMPORTS = {"Ryzhaya", "Hug"}
@@ -44,6 +44,7 @@ def character(pose):
 # These pose-specific helpers are included alongside Standing in standalone builds.
 LAUGH_SOURCES = (POSES_DIR / "Casual/Source/knit.py", POSES_DIR / "Tablet/Source/reader.py")
 EXTRA_SOURCES = {
+    "HeartHands": (POSES_DIR / "Tablet/Source/reader.py", POSES_DIR / "Heart/Source/motion.py"),
     "Together": (POSES_DIR / "Heart/Source/motion.py", POSES_DIR / "Tree/Design/Tree.json",
                  POSES_DIR / "KseniaWave/Design/Ksenia-wave.json"),
     "MacBook": (POSES_DIR / "Tablet/Source/reader.py",),
@@ -378,6 +379,29 @@ def verify_casual_rig(movie):
             raise ValueError(f"Check the rotation loop of {name}")
 
 
+def verify_heart_hands(movie, report, digest):
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the HeartHands report with --render")
+    layers = {row["nm"]: row for row in movie["layers"]}
+    verify_parents(layers, {"Head": "Orbit breath", "Ruby heart": "Orbit breath", "Smile": "Head"})
+    for side in ("L", "R"):
+        verify_parents(layers, {part + side: "Orbit arm " + side for part in ("Sleeve ", "Forearm ", "Palm ")})
+    for part, channel in (("Eye ", "s"), ("Lid ", "o")):
+        if layers[part + "L"]["ks"][channel] != layers[part + "R"]["ks"][channel]:
+            raise ValueError("Both eyes must blink together in HeartHands")
+    if report["min_face_gap_px"] < 4 or report["lift_px"] < 85 or report["seam_px"] > 1:
+        raise ValueError("Check clearance, lift and loop in HeartHands")
+    if min(report["min_sleeve_overlap_px"], report["min_wrist_overlap_px"]) < 1:
+        raise ValueError("Disconnected joint in HeartHands")
+    if min(report["min_index_contact_px"], report["min_thumb_contact_px"]) < 2:
+        raise ValueError("Fingertips must meet above and below the heart")
+    start, first, trough, second, end = report["heart_areas_px"]
+    if start or end or not first > trough > 0 or second <= trough:
+        raise ValueError("Check the two heart beats")
+    if report["max_heart_overlap_px"] or report["red_pixels"]["32"] < 3:
+        raise ValueError("Check the heart silhouette in HeartHands")
+
+
 def verify_heart_rig(movie, report, digest):
     layers = {layer["nm"]: layer for layer in movie["layers"]}
     parents = {"Breast pocket": "Jacket", "Shoulder": "Jacket", "Orbit elbow": "Jacket",
@@ -570,6 +594,8 @@ def verify_model(folder, name):
         verify_tablet_rig(movie)
     elif folder.name == "Casual":
         verify_casual_rig(movie)
+    elif folder.name == "HeartHands":
+        verify_heart_hands(movie, json.loads(read("Tests/HeartHands.json")), playback["sha256"])
     elif folder.name == "Heart":
         verify_heart_rig(movie, json.loads(read("Tests/Heart.json")), playback["sha256"])
     elif folder.name == "ShrugPolo":
