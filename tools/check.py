@@ -12,7 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
-          ("Tablet", "iPadAir"), ("Casual", "Burgundy"))
+          ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"))
 
 
 def verify_manifest(manifest, read_bytes):
@@ -178,6 +178,37 @@ def verify_casual_rig(movie):
             raise ValueError(f"Check the rotation loop of {name}")
 
 
+def verify_heart_rig(movie, report, digest):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    parents = {"Breast pocket": "Jacket", "Shoulder": "Jacket", "Orbit elbow": "Jacket",
+               "Forearm": "Orbit elbow", "Shirt cuff": "Orbit elbow", "Palm": "Orbit elbow",
+               "Thumb": "Palm", "Silk heart": "Jacket", "Heart reflections": "Silk heart"}
+    for finger in ("Index", "Middle", "Ring", "Little"):
+        parents[finger + " finger"] = "Palm"
+    verify_parents(layers, parents)
+    order = list(layers)
+    if "Pocket square" in layers or not order.index("Thumb") < order.index("Silk heart") < order.index("Index finger"):
+        raise ValueError("Use one pocket square, held between the thumb and index finger")
+    if layers["Shirt cuff"]["ks"]["p"] != layers["Palm"]["ks"]["p"]:
+        raise ValueError("Shirt cuff and wrist must move together")
+
+    silk = layers["Silk heart"]
+    edge = next(shape for shape in silk["shapes"] if shape["nm"] == "silhouette")
+    curve = edge["it"][0]["ks"]["k"]
+    if (curve[0]["s"] != curve[-1]["s"] or len({json.dumps(k["s"]) for k in curve}) < 3
+            or len({len(k["s"][0]["v"]) for k in curve}) != 1):
+        raise ValueError("Preserve the closed loop through heart, cloth and pocket shapes")
+    widths = [key["s"][0] for key in silk["ks"]["s"]["k"]]
+    if widths[0] < 90 or widths[0] != widths[-1] or min(widths) > 20 or max(widths) <= widths[0]:
+        raise ValueError("Check the poster, pulse and pocket scale")
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the Heart contact report with --render")
+    if (report["min_hover_gap_px"] < 3 or report["min_grip_overlap_px"] < 25
+            or report["min_visible_pocket_px"] < 60 or report["max_face_overlap_px"]
+            or report["max_alpha_outside_silk"] > 8 or report["poster"]["32"]["red_pixels"] < 30):
+        raise ValueError("Check the hand, silk, face clearance and small Heart preview")
+
+
 def verify_model(folder, name):
     def read(path):
         return (folder / path).read_bytes()
@@ -210,6 +241,8 @@ def verify_model(folder, name):
         verify_tablet_rig(movie)
     elif folder.name == "Casual":
         verify_casual_rig(movie)
+    elif folder.name == "Heart":
+        verify_heart_rig(movie, json.loads(read("Tests/Heart.json")), playback["sha256"])
     print(f"{folder.name}: {count} checksums, {len(frames)} frames, {len(raw)} bytes.", flush=True)
 
 
