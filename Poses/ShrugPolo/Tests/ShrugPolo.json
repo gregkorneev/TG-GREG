@@ -1,0 +1,51 @@
+{
+  "sha256": "3aff271f4d190968c2e28d401d670190842cbd13ac3852885d5cfda125f1554c",
+  "frames": 180,
+  "arms": {
+    "L": {
+      "hand_rise_px": 154.35,
+      "shoulder_rise_px": 33,
+      "highest_frame": 131,
+      "inward_travel_px": 69.44,
+      "max_hand_step_px": 8.03,
+      "loop_step_px": 0.18,
+      "release_lead_frames": 7,
+      "lift_lead_frames": 10,
+      "min_wrist_px": 221,
+      "min_sleeve_px": 570,
+      "min_shoulder_px": 1561,
+      "max_buffer_overlap_px": 0,
+      "poster_pixels": {
+        "20": 7,
+        "32": 16,
+        "64": 60,
+        "100": 144
+      }
+    },
+    "R": {
+      "hand_rise_px": 144.33,
+      "shoulder_rise_px": 28,
+      "highest_frame": 136,
+      "inward_travel_px": 73.03,
+      "max_hand_step_px": 7.56,
+      "loop_step_px": 0.28,
+      "release_lead_frames": 8,
+      "lift_lead_frames": 11,
+      "min_wrist_px": 221,
+      "min_sleeve_px": 570,
+      "min_shoulder_px": 2263,
+      "max_buffer_overlap_px": 0,
+      "poster_pixels": {
+        "20": 9,
+        "32": 15,
+        "64": 62,
+        "100": 146
+      }
+    }
+  },
+  "polo": {
+    "min_chest_px": 189,
+    "max_waist_px": 142,
+    "min_buttons_px": 214
+  }
+}

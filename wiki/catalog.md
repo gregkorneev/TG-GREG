@@ -343,3 +343,23 @@ GREG и Ксения · **[Poses/Together/Together.tgs](../Poses/Together/Togeth
 SHA-256 TGS `b6483444829819f4058576e524b80b94f55b5ce21c366a5ac9280619e671c873`
 
 [Воспроизведение](../Poses/Together/Tests/playback.json) · [After Effects](../Poses/Together/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Together/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Together/Tests/SHA256SUMS) · [Обе руки, звезда и огни](../Poses/Together/Tests/Together.json)
+
+## ShrugPolo
+
+GREG · **[Poses/ShrugPolo/ShrugPolo.tgs](../Poses/ShrugPolo/ShrugPolo.tgs)** · 50514 Б
+
+[After Effects](../Poses/ShrugPolo/ShrugPolo.aep) · [SVG](../Poses/ShrugPolo/Design/ShrugPolo.svg) · [JSON](../Poses/ShrugPolo/Design/ShrugPolo.json) · [PNG](../Poses/ShrugPolo/Design/ShrugPolo.png) · [WebP](../Poses/ShrugPolo/Preview/ShrugPolo.webp) · [Плеер](../Poses/ShrugPolo/index.html) · [ShrugPolo-v1.zip](../releases/ShrugPolo-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 34 |
+| Контуров | 165 |
+| Минимальное поле | 19 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,86242% |
+| Максимальная средняя ошибка RGB | 0,63447 из 255 |
+
+SHA-256 TGS `3aff271f4d190968c2e28d401d670190842cbd13ac3852885d5cfda125f1554c`
+
+[Воспроизведение](../Poses/ShrugPolo/Tests/playback.json) · [After Effects](../Poses/ShrugPolo/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/ShrugPolo/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/ShrugPolo/Tests/SHA256SUMS) · [Поло и открытые руки](../Poses/ShrugPolo/Tests/ShrugPolo.json)

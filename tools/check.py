@@ -17,7 +17,8 @@ MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Li
           ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
           ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
           ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"),
-          ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"), ("Together", "Together"))
+          ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"), ("Together", "Together"),
+          ("ShrugPolo", "ShrugPolo"))
 
 # These scenes were supplied as finished exports without an After Effects project.
 IMPORTS = {"Ryzhaya", "Hug"}
@@ -52,6 +53,10 @@ EXTRA_SOURCES = {
     "Flex": (*LAUGH_SOURCES, POSES_DIR / "Laugh/Source/sweater.py",
              POSES_DIR / "Laugh/Source/check_laugh.py", POSES_DIR / "LaughPolo/Source/polo.py",
              POSES_DIR / "Heart/Source/motion.py"),
+    "ShrugPolo": (POSES_DIR / "Casual/Source/knit.py", POSES_DIR / "Laugh/Source/sweater.py",
+                  POSES_DIR / "LaughPolo/Source/polo.py",
+                  *(POSES_DIR / "Shrug/Source" / name
+                    for name in ("motion.py", "hands.py", "expression.py", "clearance.py"))),
     "Tree": (POSES_DIR / "Heart/Source/motion.py",
              *(POSES_DIR / "Holiday/Source" / name
                for name in ("winter.py", "cap.py", "popper.py", "confetti.py"))),
@@ -444,6 +449,39 @@ def verify_shrug_rig(movie, report, digest):
         raise ValueError("Keep the slight delay between the two hands")
 
 
+def verify_shrug_polo(movie, report, digest):
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the ShrugPolo coverage report with --render")
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    verify_polo(layers)
+    polo = report["polo"]
+    if (polo["min_buttons_px"] < 40 or not 0 < polo["max_waist_px"] < polo["min_chest_px"]
+            or {"Jacket", "Tie", "Cuff L", "Cuff R", "Lapels"} & layers.keys()):
+        raise ValueError("Check the tapered polo and bare wrists")
+
+    # The two outfits must switch on the same frame without moving the face or hands.
+    original = json.loads((POSES_DIR / "Shrug/Design/Shrug.json").read_bytes())
+    if next(l for l in original["layers"] if l["nm"] == "Jacket")["ks"] != layers["Polo"]["ks"]:
+        raise ValueError("ShrugPolo torso timing differs from Shrug")
+    for layer in original["layers"]:
+        name = layer["nm"]
+        if name in layers and not name.startswith("Forearm "):
+            if layers[name]["ks"] != layer["ks"]:
+                raise ValueError(f"ShrugPolo motion differs from Shrug in {name}")
+            if not name.startswith("Shoulder ") and layers[name].get("shapes") != layer.get("shapes"):
+                raise ValueError(f"ShrugPolo drawing differs from Shrug in {name}")
+    for side in ("L", "R"):
+        root, elbow, axis = ("Orbit " + part + " " + side for part in ("arm", "elbow", "forearm"))
+        verify_parents(layers, {root: "Polo", elbow: root, axis: elbow, "Shoulder " + side: root,
+                                "Forearm " + side: axis, "Palm " + side: axis,
+                                "Thumb " + side: "Palm " + side})
+        arm = report["arms"][side]
+        if (min(arm["min_shoulder_px"], arm["min_sleeve_px"], arm["min_wrist_px"]) < 100
+                or arm["max_buffer_overlap_px"] or arm["max_hand_step_px"] > 9
+                or arm["loop_step_px"] > 1 or arm["poster_pixels"]["32"] < 10):
+            raise ValueError(f"Check the sleeve, wrist and hand motion in ShrugPolo on side {side}")
+
+
 def verify_macbook_rig(movie, report, digest):
     layers = {layer["nm"]: layer for layer in movie["layers"]}
     verify_parents(layers, {"Apple inlay": "MacBook lid"})
@@ -577,6 +615,8 @@ def verify_model(folder, name):
         verify_casual_rig(movie)
     elif folder.name == "Heart":
         verify_heart_rig(movie, json.loads(read("Tests/Heart.json")), playback["sha256"])
+    elif folder.name == "ShrugPolo":
+        verify_shrug_polo(movie, json.loads(read("Tests/ShrugPolo.json")), playback["sha256"])
     elif folder.name == "Shrug":
         verify_shrug_rig(movie, json.loads(read("Tests/Shrug.json")), playback["sha256"])
     elif folder.name == "MacBook":

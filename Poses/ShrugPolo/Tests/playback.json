@@ -1,0 +1,20 @@
+[
+  {
+    "name": "ShrugPolo",
+    "bytes": 50514,
+    "sha256": "3aff271f4d190968c2e28d401d670190842cbd13ac3852885d5cfda125f1554c",
+    "frames": 180,
+    "rate": 60,
+    "layers": 34,
+    "paths": 165,
+    "animated_paths": 42,
+    "gradients": 72,
+    "minimum_margin": 19,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.5243369897206624,
+    "largest_cross_difference": 0.5474767684936523,
+    "seam": 0.1605815887451172,
+    "p95_delta": 3.2152565002441404
+  }
+]
