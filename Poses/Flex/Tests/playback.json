@@ -1,8 +1,8 @@
 [
   {
     "name": "Flex",
-    "bytes": 21288,
-    "sha256": "5a2b6a87548440e0432e76862aa5b429b8f2619acbeb5388c2e9120ee1478632",
+    "bytes": 21100,
+    "sha256": "c4ceac00633ed592f7eee90da9c07a2dad9372718c2f33bd3ba2b5c3e10533ca",
     "frames": 180,
     "rate": 60,
     "layers": 28,
@@ -12,9 +12,9 @@
     "minimum_margin": 34,
     "blank": 0,
     "distinct_frames": 180,
-    "cross_mean": 0.5061165067884658,
-    "largest_cross_difference": 0.5148248672485352,
-    "seam": 0.08632373809814453,
-    "p95_delta": 1.973779106140135
+    "cross_mean": 0.5060484250386555,
+    "largest_cross_difference": 0.5145244598388672,
+    "seam": 0.08630180358886719,
+    "p95_delta": 1.963439273834227
   }
 ]

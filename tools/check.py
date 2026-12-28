@@ -171,12 +171,18 @@ def verify_flex_rig(movie, report, digest):
     verify_polo(layers)
     for side in ("L", "R"):
         shoulder, lower = "Shoulder " + side, "Forearm " + side
+        orbit = "Orbit " + side
         verify_parents(layers, {
+            orbit: "Head", "Eye " + side: orbit, "Lid " + side: orbit,
             shoulder: "Polo", "Biceps " + side: shoulder, "Sleeve band " + side: shoulder,
             lower: shoulder, "Fist " + side: lower,
         })
     if report["sha256"] != digest or report["frames"] != movie["op"]:
         raise ValueError("Refresh the Flex report with --render")
+    for side in ("L", "R"):
+        gaze = report["steady_gaze"][side]
+        if gaze["open_frames"] < 140 or gaze["max_changed_pixels"]:
+            raise ValueError(f"Check eye movement relative to the head in Flex ({side})")
     overlaps = report["min_overlap_px"]
     joints = [joint + "_" + side for side in ("L", "R")
               for joint in ("shoulder", "sleeve", "elbow", "wrist")]

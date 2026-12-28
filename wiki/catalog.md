@@ -248,9 +248,9 @@ SHA-256 TGS `53660fa8998cdc025d0e956a0ec712778ed4dbe0fc7c773aad00cbc3df84663b`
 
 ## Flex
 
-GREG · **[Poses/Flex/Flex.tgs](../Poses/Flex/Flex.tgs)** · 21288 Б
+GREG · **[Poses/Flex/Flex.tgs](../Poses/Flex/Flex.tgs)** · 21100 Б
 
-[After Effects](../Poses/Flex/Flex.aep) · [SVG](../Poses/Flex/Design/Flex.svg) · [JSON](../Poses/Flex/Design/Flex.json) · [PNG](../Poses/Flex/Design/Flex.png) · [WebP](../Poses/Flex/Preview/Flex.webp) · [Плеер](../Poses/Flex/index.html) · [Flex-v1.zip](../releases/Flex-v1.zip) · [Flex-v2.zip](../releases/Flex-v2.zip) · [Flex-v3.zip](../releases/Flex-v3.zip)
+[After Effects](../Poses/Flex/Flex.aep) · [SVG](../Poses/Flex/Design/Flex.svg) · [JSON](../Poses/Flex/Design/Flex.json) · [PNG](../Poses/Flex/Design/Flex.png) · [WebP](../Poses/Flex/Preview/Flex.webp) · [Плеер](../Poses/Flex/index.html) · [Flex-v1.zip](../releases/Flex-v1.zip) · [Flex-v2.zip](../releases/Flex-v2.zip) · [Flex-v3.zip](../releases/Flex-v3.zip) · [Flex-v4.zip](../releases/Flex-v4.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -260,9 +260,9 @@ GREG · **[Poses/Flex/Flex.tgs](../Poses/Flex/Flex.tgs)** · 21288 Б
 | Контуров | 175 |
 | Минимальное поле | 34 пикселей |
 | Минимальный IoU силуэтов в AE и tlottie | 99,85235% |
-| Максимальная средняя ошибка RGB | 0,68318 из 255 |
+| Максимальная средняя ошибка RGB | 0,68261 из 255 |
 
-SHA-256 TGS `5a2b6a87548440e0432e76862aa5b429b8f2619acbeb5388c2e9120ee1478632`
+SHA-256 TGS `c4ceac00633ed592f7eee90da9c07a2dad9372718c2f33bd3ba2b5c3e10533ca`
 
 [Воспроизведение](../Poses/Flex/Tests/playback.json) · [After Effects](../Poses/Flex/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Flex/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Flex/Tests/SHA256SUMS) · [Кулак и бицепс](../Poses/Flex/Tests/Flex.json)
 
