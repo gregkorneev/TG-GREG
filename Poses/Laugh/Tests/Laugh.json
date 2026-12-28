@@ -1,0 +1,33 @@
+{
+  "sha256": "070c5bc29d2e2007bc24713da0f17cf091c78eb74fe6191ee574187b865e0ef2",
+  "frames": 180,
+  "neck_min_px": 2178,
+  "mouth_outside_max_px": 0,
+  "mouth_open_px": 4567,
+  "mouth_rest_px": 617,
+  "max_head_step": 2.71,
+  "seam_head_step": 0.2,
+  "poster_smile_px": {
+    "20": 9,
+    "32": 17,
+    "100": 176
+  },
+  "sides": {
+    "L": {
+      "wrist_min_px": 449,
+      "eye_min_px": 68,
+      "tear_eye_overlap_max_px": 0,
+      "breath_eye_px": 1947,
+      "breath_tear_px": 0,
+      "poster_tear_32px": 11
+    },
+    "R": {
+      "wrist_min_px": 554,
+      "eye_min_px": 75,
+      "tear_eye_overlap_max_px": 0,
+      "breath_eye_px": 1928,
+      "breath_tear_px": 0,
+      "poster_tear_32px": 10
+    }
+  }
+}

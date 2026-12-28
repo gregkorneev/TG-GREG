@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Laugh",
+    "bytes": 21753,
+    "sha256": "070c5bc29d2e2007bc24713da0f17cf091c78eb74fe6191ee574187b865e0ef2",
+    "frames": 180,
+    "rate": 60,
+    "layers": 33,
+    "paths": 234,
+    "animated_paths": 7,
+    "gradients": 79,
+    "minimum_margin": 20,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.5736455334557428,
+    "largest_cross_difference": 0.6099100112915039,
+    "seam": 0.5863056182861328,
+    "p95_delta": 4.694189357757568
+  }
+]

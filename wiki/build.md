@@ -40,12 +40,13 @@ python3 -B Poses/Standing/Source/illustrator.py
 python3 -B Poses/Standing/Source/player.py
 ~~~
 
-**Остальные сцены.** Экспортёры [Tree](../Poses/Tree/Source/export.py), [MacBook](../Poses/MacBook/Source/export.py), [Shrug](../Poses/Shrug/Source/export.py), [Heart](../Poses/Heart/Source/export.py), [Casual](../Poses/Casual/Source/export.py), [Tablet](../Poses/Tablet/Source/export.py), [Like](../Poses/Like/Source/export.py), [Seated](../Poses/Seated/Source/export.py) и [Holiday](../Poses/Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Poses/Standing/Source`. Отдельный архив содержит их копию в `Source/Base`. Для MacBook туда же включён [reader.py](../Poses/Tablet/Source/reader.py) из Tablet. В Tree также входят `cap.py`, `winter.py`, `popper.py` и `confetti.py` из Holiday и `motion.py` из Heart. Дополнительные модули для архива и временной пересборки перечислены в `EXTRA_SOURCES` в [tools/check.py](../tools/check.py).
+**Остальные сцены.** Экспортёры [Laugh](../Poses/Laugh/Source/export.py), [Tree](../Poses/Tree/Source/export.py), [MacBook](../Poses/MacBook/Source/export.py), [Shrug](../Poses/Shrug/Source/export.py), [Heart](../Poses/Heart/Source/export.py), [Casual](../Poses/Casual/Source/export.py), [Tablet](../Poses/Tablet/Source/export.py), [Like](../Poses/Like/Source/export.py), [Seated](../Poses/Seated/Source/export.py) и [Holiday](../Poses/Holiday/Source/export.py) выполняют все шаги векторной сборки. В репозитории они читают общие модули из `Poses/Standing/Source`. Отдельный архив содержит их копию в `Source/Base`. Для MacBook туда же включён [reader.py](../Poses/Tablet/Source/reader.py) из Tablet. В Tree также входят `cap.py`, `winter.py`, `popper.py` и `confetti.py` из Holiday и `motion.py` из Heart. В Laugh входят `knit.py` из Casual и `reader.py` из Tablet. Дополнительные модули для архива и временной пересборки перечислены в `EXTRA_SOURCES` в [tools/check.py](../tools/check.py).
 
 ~~~sh
 python3 -B Poses/Seated/Source/export.py
 python3 -B Poses/Holiday/Source/export.py
 python3 -B Poses/Tree/Source/export.py
+python3 -B Poses/Laugh/Source/export.py
 python3 -B Poses/Like/Source/export.py
 python3 -B Poses/Tablet/Source/export.py
 python3 -B Poses/Casual/Source/export.py
@@ -89,6 +90,9 @@ python3 -B Poses/Casual/Source/export.py --adobe --render --compare
 # Tablet
 python3 -B Poses/Tablet/Source/export.py --adobe --render --compare
 
+# Laugh
+python3 -B Poses/Laugh/Source/export.py --adobe --render --compare
+
 # Tree
 python3 -B Poses/Tree/Source/export.py --adobe --render --compare
 
@@ -97,6 +101,8 @@ python3 -B Poses/Holiday/Source/export.py --adobe --render --compare
 ~~~
 
 Порог размера в проекте составляет 65 536 байт. [Проверка анимации](../Poses/Standing/Source/preview.py) контролирует отсутствие пустых кадров, поля и плавность стыка. [Сверка с AE](../Poses/Standing/Source/after_effects_check.py) сохраняет результаты по каждому кадру. Для каждого кадра `make check` требует совпадение силуэтов (IoU) от 0,99 и среднюю абсолютную ошибку RGB меньше 1 на шкале 0–255.
+
+В Laugh опция `--render` запускает [check_laugh.py](../Poses/Laugh/Source/check_laugh.py). В [отчёте](../Poses/Laugh/Tests/Laugh.json) проверь различимость улыбки и слёз, раскрытие глаз на вдохе, перекрытие запястий манжетами и смещение головы на стыке петли.
 
 В Tree опция `--render` запускает [check_tree.py](../Poses/Tree/Source/check_tree.py). В [отчёте](../Poses/Tree/Tests/Tree.json) проверь захват звезды и хлопушки, стык движения варежки, видимость глаз, порядок зажигания огней и силуэты ёлки и звезды при 32 пикселях.
 
@@ -109,6 +115,6 @@ python3 -B Poses/Holiday/Source/export.py --adobe --render --compare
 ## Перед выпуском
 
 1. Сравни результаты с референсом и предыдущей версией. Если отчёт устарел, пересоздай его. Проверь, что обязательные файлы перечислены в `Tests/SHA256SUMS` каждой изменённой позы. После проверки обнови суммы только для намеренных изменений, включая изменённые исходники.
-2. Для ZIP версий Tree, MacBook, Shrug, Heart, Casual, Seated, Like, Tablet и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
-3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Poses/Standing/Tests/), [отчёты Tree](../Poses/Tree/Tests/), [отчёты MacBook](../Poses/MacBook/Tests/), [отчёты Shrug](../Poses/Shrug/Tests/), [отчёты Heart](../Poses/Heart/Tests/), [отчёты Casual](../Poses/Casual/Tests/), [отчёты Like](../Poses/Like/Tests/), [отчёты Seated](../Poses/Seated/Tests/), [отчёты Tablet](../Poses/Tablet/Tests/) и [отчёты Holiday](../Poses/Holiday/Tests/) до исправления.
+2. Для ZIP версий Laugh, Tree, MacBook, Shrug, Heart, Casual, Seated, Like, Tablet и Holiday [упаковщик](../tools/package_seated.py) принимает следующий свободный номер и обновляет манифест. Например, `python3 -B tools/package_seated.py 3 --pose Holiday` создаёт `Holiday-v3.zip`. По умолчанию выбрана Seated. Для Standing отдельного упаковщика в репозитории пока нет. В каталог автоматически попадают архивы с именами вида `Seated-v2.zip`. Проверь сборку распакованного ZIP отдельно.
+3. Обнови страницы, выполни `make wiki`, затем `make check`. Если каталог устарел, сравни исходный TGS, [отчёты Standing](../Poses/Standing/Tests/), [отчёты Laugh](../Poses/Laugh/Tests/), [отчёты Tree](../Poses/Tree/Tests/), [отчёты MacBook](../Poses/MacBook/Tests/), [отчёты Shrug](../Poses/Shrug/Tests/), [отчёты Heart](../Poses/Heart/Tests/), [отчёты Casual](../Poses/Casual/Tests/), [отчёты Like](../Poses/Like/Tests/), [отчёты Seated](../Poses/Seated/Tests/), [отчёты Tablet](../Poses/Tablet/Tests/) и [отчёты Holiday](../Poses/Holiday/Tests/) до исправления.
 4. Проверь `git diff --cached --check` и список файлов. Порядок слияния и отправки описан в [AGENTS.md](../AGENTS.md). `make publish` отправляет коммиты в GitHub. Публикация в Telegram в эту команду не входит.

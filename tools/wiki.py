@@ -106,6 +106,8 @@ def markdown(models):
             lines[-1] += f" · [Крышка, мимика и наушники](../{tests}/MacBook.json)"
         if pose == "Shrug":
             lines[-1] += f" · [Плечи, кисти и манжеты](../{tests}/Shrug.json)"
+        if pose == "Laugh":
+            lines[-1] += f" · [Смех, слёзы и руки](../{tests}/Laugh.json)"
         if pose == "Tree":
             lines[-1] += f" · [Звезда и гирлянда](../{tests}/Tree.json)"
         if pose == "Heart":

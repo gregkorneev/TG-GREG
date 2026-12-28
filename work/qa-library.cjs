@@ -37,6 +37,8 @@ async function check() {
     const poseOf = id => data.poses.find(pose => pose.variants.includes(id))
     assert.deepEqual(data.poses.flatMap(pose => pose.variants).sort(),data.skins.map(skin => skin.id).sort())
     assert.ok(poseOf('Standing').variants.includes('Casual'))
+    assert.deepEqual(poseOf('Laugh').variants, ['Laugh'])
+    assert.ok(data.skins.find(skin => skin.id === 'Laugh').categories.includes('Крупный план'))
     assert.equal(await at('#picks [data-pose="Standing"] .stack').innerText(),
       String(poseOf('Standing').variants.length))
     assert.equal(await at('#tiles button').count(), total)

@@ -205,3 +205,23 @@ SHA-256 TGS `9c8e3726d26f1410405eb803274a954a40dec12f9ed466d784cb508aa24127c6`
 SHA-256 TGS `1ac5e1a568da2d911f120072244109415d1c63123739396d21914da682461623`
 
 [Воспроизведение](../Poses/Tree/Tests/playback.json) · [After Effects](../Poses/Tree/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Tree/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Tree/Tests/SHA256SUMS) · [Звезда и гирлянда](../Poses/Tree/Tests/Tree.json)
+
+## Laugh
+
+**[Poses/Laugh/Laugh.tgs](../Poses/Laugh/Laugh.tgs)** · 21753 Б
+
+[After Effects](../Poses/Laugh/Laugh.aep) · [SVG](../Poses/Laugh/Design/Laugh.svg) · [JSON](../Poses/Laugh/Design/Laugh.json) · [PNG](../Poses/Laugh/Design/Laugh.png) · [WebP](../Poses/Laugh/Preview/Laugh.webp) · [Плеер](../Poses/Laugh/index.html) · [Laugh-v1.zip](../releases/Laugh-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 33 |
+| Контуров | 234 |
+| Минимальное поле | 20 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,86201% |
+| Максимальная средняя ошибка RGB | 0,68450 из 255 |
+
+SHA-256 TGS `070c5bc29d2e2007bc24713da0f17cf091c78eb74fe6191ee574187b865e0ef2`
+
+[Воспроизведение](../Poses/Laugh/Tests/playback.json) · [After Effects](../Poses/Laugh/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Laugh/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Laugh/Tests/SHA256SUMS) · [Смех, слёзы и руки](../Poses/Laugh/Tests/Laugh.json)
