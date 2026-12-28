@@ -1,10 +1,10 @@
 # TG-GREG
 
-[Библиотека анимаций](index.html) · [Каталог файлов](wiki/catalog.md) · [Статичные стикеры](stickers/) · [Вики](wiki/README.md)
+[Библиотека анимаций](index.html) · [Каталог файлов](wiki/catalog.md) · [Статичный стикер](Poses/PoloHeart/) · [Вики](wiki/README.md)
 
 ## Статичные стикеры
 
-[Грег в белом поло с сердцем](stickers/GREG%20Polo%20Heart/Greg-Polo-Heart-512.png) — прозрачный PNG 512 × 512. [Оригинал и промпт](stickers/GREG%20Polo%20Heart/) лежат рядом.
+[Грег в белом поло с сердцем](Poses/PoloHeart/Greg-Polo-Heart-512.png) — прозрачный PNG 512 × 512. [Оригинал и промпт](Poses/PoloHeart/) лежат рядом.
 
 ## Просмотр анимаций
 
