@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Together",
+    "bytes": 56675,
+    "sha256": "b6483444829819f4058576e524b80b94f55b5ce21c366a5ac9280619e671c873",
+    "frames": 180,
+    "rate": 60,
+    "layers": 84,
+    "paths": 706,
+    "animated_paths": 46,
+    "gradients": 216,
+    "minimum_margin": 28,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.5774362670050727,
+    "largest_cross_difference": 0.6285305023193359,
+    "seam": 0.4123830795288086,
+    "p95_delta": 2.095773792266846
+  }
+]

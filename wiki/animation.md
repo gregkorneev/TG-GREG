@@ -11,6 +11,7 @@
 | Задача | Исходник и точка входа | Что проверить |
 | --- | --- | --- |
 | Пропорции, кривые, градиенты, родительские слои | [rig.py](../Poses/Standing/Source/rig.py) · `pt`, `bez`, `Scene.layer`, `Scene.paint`, `Scene.movie` | Все сцены, силуэт, порядок перекрытия |
+| Грег и Ксения · Украшаем ёлку | [build.py](../Poses/Together/Source/build.py) · `tree`, `greg`, `ksenia`, [gesture.py](../Poses/Together/Source/gesture.py) · `MARKS`, [winterwear.py](../Poses/Together/Source/winterwear.py) · `legs`, `skirt`, `raised_cap` | Оба персонажа в полный рост, Грег без бороды. Звезда не перекрывает глаза. На кадре 33 пятка Ксении приподнята, на 54 звезда на макушке. |
 | Ксения · Приветствие | [build.py](../Poses/KseniaWave/Source/build.py) · `wave`, `resting_arm`, `dress`, `head`, `hair`, `expression` | Поясной портрет в алом платье, раскрытая ладонь, сгиб кисти, подмигивание и искра в кадре 56. Запястья и шея свободны |
 | GREG · Лицо, волосы, взгляд и улыбка | [portrait.py](../Poses/Standing/Source/portrait.py) · `face`, `hair`, `eyes`, `features` | Профиль, поворот, моргание и подмигивание во всех сценах |
 | Палитра Navy и детали одежды | [wardrobe.json](../Poses/Standing/Source/wardrobe.json), [tailoring.py](../Poses/Standing/Source/tailoring.py) | Пиджак, лацканы, галстук, красный платок |
