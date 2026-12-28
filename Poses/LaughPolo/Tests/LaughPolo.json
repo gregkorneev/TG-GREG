@@ -1,0 +1,18 @@
+{
+  "sha256": "53660fa8998cdc025d0e956a0ec712778ed4dbe0fc7c773aad00cbc3df84663b",
+  "frames": 180,
+  "arms": {
+    "L": {
+      "elbow_min_px": 2950,
+      "wrist_min_px": 752
+    },
+    "R": {
+      "elbow_min_px": 3024,
+      "wrist_min_px": 898
+    }
+  },
+  "neck_min_px": 2282,
+  "collar_min_px": 3898,
+  "visible_buttons_min_px": 114,
+  "hand_face_max_px": 0
+}

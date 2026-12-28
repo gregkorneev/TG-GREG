@@ -12,7 +12,9 @@ SOURCE = ROOT / "library"
 OUTPUT = ROOT / "index.html"
 
 # Only shared poses need an entry. The first scene is the default outfit.
-POSE_STACKS = {"Стоя": ("Standing", "Casual")}
+POSE_STACKS = {"Стоя": ("Standing", "Casual"), "Хохот": ("LaughPolo", "Laugh")}
+# The original Laugh player uses the action as its heading.
+OUTFIT_TITLES = {"Laugh": "Бордовый джемпер"}
 
 
 def group_poses(skins):
@@ -82,7 +84,7 @@ def entry(number, pose, item):
         "id": pose,
         "number": number,
         "name": name,
-        "title": player_text(page, r"<h1\b[^>]*>(.*?)</h1>", name),
+        "title": OUTFIT_TITLES.get(pose) or player_text(page, r"<h1\b[^>]*>(.*?)</h1>", name),
         "action": player_text(page, r"<h2\b[^>]*>(.*?)</h2>"),
         "description": player_text(page, r'<p class="sub">(.*?)</p>', name),
         "categories": categories({layer["nm"] for layer in layers}),
