@@ -208,20 +208,20 @@ SHA-256 TGS `1ac5e1a568da2d911f120072244109415d1c63123739396d21914da682461623`
 
 ## Laugh
 
-**[Poses/Laugh/Laugh.tgs](../Poses/Laugh/Laugh.tgs)** · 21753 Б
+**[Poses/Laugh/Laugh.tgs](../Poses/Laugh/Laugh.tgs)** · 20696 Б
 
-[After Effects](../Poses/Laugh/Laugh.aep) · [SVG](../Poses/Laugh/Design/Laugh.svg) · [JSON](../Poses/Laugh/Design/Laugh.json) · [PNG](../Poses/Laugh/Design/Laugh.png) · [WebP](../Poses/Laugh/Preview/Laugh.webp) · [Плеер](../Poses/Laugh/index.html) · [Laugh-v1.zip](../releases/Laugh-v1.zip)
+[After Effects](../Poses/Laugh/Laugh.aep) · [SVG](../Poses/Laugh/Design/Laugh.svg) · [JSON](../Poses/Laugh/Design/Laugh.json) · [PNG](../Poses/Laugh/Design/Laugh.png) · [WebP](../Poses/Laugh/Preview/Laugh.webp) · [Плеер](../Poses/Laugh/index.html) · [Laugh-v1.zip](../releases/Laugh-v1.zip) · [Laugh-v2.zip](../releases/Laugh-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |
 | Холст | 512 × 512 |
 | Цикл | 180 кадров · 60 кадров/с · 3 с |
-| Слоёв | 33 |
-| Контуров | 234 |
+| Слоёв | 29 |
+| Контуров | 218 |
 | Минимальное поле | 20 пикселей |
-| Минимальный IoU силуэтов в AE и tlottie | 99,86201% |
-| Максимальная средняя ошибка RGB | 0,68450 из 255 |
+| Минимальный IoU силуэтов в AE и tlottie | 99,88789% |
+| Максимальная средняя ошибка RGB | 0,67753 из 255 |
 
-SHA-256 TGS `070c5bc29d2e2007bc24713da0f17cf091c78eb74fe6191ee574187b865e0ef2`
+SHA-256 TGS `d726a96af104da58014c9887b989e17c196ba5d245311fa6ea8ed5ed24328640`
 
-[Воспроизведение](../Poses/Laugh/Tests/playback.json) · [After Effects](../Poses/Laugh/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Laugh/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Laugh/Tests/SHA256SUMS) · [Смех, слёзы и руки](../Poses/Laugh/Tests/Laugh.json)
+[Воспроизведение](../Poses/Laugh/Tests/playback.json) · [After Effects](../Poses/Laugh/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Laugh/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Laugh/Tests/SHA256SUMS) · [Прищур, улыбка и руки](../Poses/Laugh/Tests/Laugh.json)

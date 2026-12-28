@@ -24,11 +24,6 @@ BEATS = [
 SQUINT = [(0, 100), (90, 100), (92, 0), (122, 0), (124, 100), (180, 100)]
 
 
-def delayed(rows, lag):
-    """Stagger opposite sides but keep a single, exact loop boundary."""
-    return [(t+lag if 0 < t < 180 else t, *values) for t, *values in rows]
-
-
 def eyes(s, layers, side):
     left = side == "L"
     sign = -1 if left else 1
@@ -46,12 +41,14 @@ def eyes(s, layers, side):
                       for t, *_, jaw in BEATS])
     brow["r"] = keys([(t, round(sign*(jaw*.022+9), 2)) for t, *_, jaw in BEATS])
     # Rounded squeezed eyelids. The inner corners rise as the cheeks lift.
-    arc = [(0, 100, 414), (83, 96, 414), (90, 20, 421), (124, 20, 421),
-           (130, 87, 414), (144, 104, 414), (161, 89, 414), (180, 100, 414)]
+    arc = [(0, 108, 411), (14, 86, 417), (28, 106, 411), (41, 84, 418),
+           (55, 107, 411), (69, 91, 416), (78, 96, 414), (90, 20, 421),
+           (124, 20, 421), (131, 86, 417), (146, 108, 411), (161, 83, 418),
+           (180, 108, 411)]
     p = s.layer("Laugh lid " + side, "Orbit joy", (0, 0),
                 at=[(t, (x, y)) for t, _, y in arc],
                 scale=[(t, (78+.22*h, h)) for t, h, _ in arc],
-                opacity=SQUINT, turn=sign*5)
+                opacity=SQUINT, turn=sign*7)
     p("crease", "EE9252", "-39 13 C-19 -17 14 -17 41 12 C15 -2 -12 -3 -39 13")
     p("arc", line((0, -24), (0, 15), "2F140E", "120C10", "522111"),
       "-43 4 C-24 -32 20 -34 43 3 C49 14 40 19 32 12 C13 -5 -12 -5 -32 13 "
@@ -111,63 +108,21 @@ def portrait(s):
     layers["Nose"]["ks"]["p"] = keys([(t, [*pt(*front(610, 467-.50*jaw)), 0])
                                       for t, *_, jaw in BEATS])
     s.layer("Orbit joy", "Head", (610, 345), turn=-7.5)
-    p = s.layer("Cheeks", "Orbit joy", opacity=[(t, 17+.8*jaw) for t, *_, jaw in BEATS])
-    for x in (497, 723):
-        p("flush", sun((x, 460), (x+46, 460), "FF775A", "FF9672", "FFC18D"),
-          oval(x, 460, 48, 23), alpha=74)
-        p("gleam", "FFE8C0", oval(x-13, 453, 9, 3), alpha=78)
+    # Lift the cheek pads into the lower lids as the jaw opens.
+    p = s.layer("Cheeks", "Orbit joy", (610, 460),
+                at=[(t, (0, round(9-.20*jaw, 2))) for t, *_, jaw in BEATS],
+                scale=[(t, (100, 72+.28*jaw)) for t, *_, jaw in BEATS],
+                opacity=[(t, 12+.82*jaw) for t, *_, jaw in BEATS])
+    for x in (493, 727):
+        p("flush", sun((x, 460), (x+46, 460), "FF815E", "FF9B76", "FFC18D"),
+          oval(x, 460, 46, 21), alpha=68)
+        p("gleam", "FFE8C0", oval(x-12, 455, 7, 2.5), alpha=67)
     blush = s.current
     for side in ("L", "R"):
         eyes(s, layers, side)
     smile(s)
-    for sign in (-1, 1):
-        tear(s, sign)
-        spray(s, sign)
     # Paint the blush under the eyes and restore sequential IDs after replacing the wink.
     s.parts.remove(blush)
     s.parts.insert(s.parts.index(layers["Orbit L"]), blush)
     for i, layer in enumerate(s.parts, 1):
         layer["ind"] = s.ids[layer["nm"]] = i
-
-
-def tear(s, sign):
-    # A stretched bead anchored to the outer canthus. Water trails the head.
-    side = "L" if sign < 0 else "R"
-    lag = 0 if sign < 0 else 3
-    sizes = [(0, 100, 106, 53), (15, 78, 65, 41), (31, 100, 104, 57),
-             (44, 85, 72, 42), (57, 97, 104, 52), (71, 78, 78, 38),
-             (86, 53, 47, 26), (94, 5, 3, 17), (121, 5, 3, 17),
-             (131, 63, 56, 38), (148, 100, 110, 59), (163, 78, 70, 40),
-             (180, 100, 106, 53)]
-    times = delayed(sizes, lag)
-    p = s.layer("Tear " + side, "Orbit joy", (0, 0), at=(610+sign*125, 417),
-                turn=[(t, -sign*a) for t, _, _, a in times],
-                scale=[(t, (w, h)) for t, w, h, _ in times],
-                opacity=[(0, 100), (88, 100), (95, 0), (120, 0), (131, 100), (180, 100)])
-    p("blue rim", line((0, 0), (0, 98), "1F9EE4", "087CCF", "0953B3"),
-      "-4 0 C0 -6 5 -3 6 3 C14 28 33 49 33 70 C33 114 -33 114 -33 70 C-33 48 -12 22 -4 0")
-    p("water", sun((-8, 45), (4, 101), "A2F7FF", "4FDCFF", "16A1FF", "0074EA"),
-      "0 7 C4 26 28 51 28 69 C29 106 -28 107 -28 69 C-28 52 -7 28 0 7")
-    p("reflection", "B2F6FF", "22 62 C27 85 5 96 -10 89 C6 91 18 81 22 62")
-    p("window", "FFFFFF", "-18 57 C-9 39 -2 46 -6 54 C-11 62 -12 76 -19 72 C-23 70 -21 63 -18 57")
-    p("pin light", "ECFDFF", oval(-10, 80, 4, 3))
-
-
-def spray(s, sign):
-    # A single smaller bead separates from each outer corner on each big laugh.
-    side = "L" if sign < 0 else "R"
-    lag = 0 if sign < 0 else 4
-    cycle = [(0, 259, 420, 88), (11, 269, 458, 62), (21, 277, 502, 2),
-             (40, 154, 439, 2), (55, 257, 429, 88), (68, 266, 455, 62),
-             (80, 272, 500, 2), (130, 154, 439, 2), (144, 257, 426, 89),
-             (156, 272, 450, 61), (164, 277, 493, 2), (166, 154, 439, 2),
-             (180, 259, 420, 88)]
-    cycle = delayed(cycle, lag)
-    p = s.layer("Spray " + side, "Orbit joy", (0, 0),
-                at=[(t, (610+sign*x, y)) for t, x, y, _ in cycle],
-                scale=[(t, (k, k)) for t, _, _, k in cycle],
-                turn=-sign*68, opacity=[(t, 0 if k < 5 else 100) for t, _, _, k in cycle])
-    p("edge", "106DD4", "0 -25 C5 -17 16 -2 16 6 C16 27 -16 27 -16 6 C-16 -3 -5 -17 0 -25")
-    p("water", sun((-4, -1), (5, 17), "93F8FF", "20B6FF", "1286EE"),
-      "0 -18 C4 -10 12 -2 12 6 C12 21 -12 21 -12 6 C-12 0 -4 -11 0 -18")
-    p("glint", "FFFFFF", oval(-5, 1, 3, 6))

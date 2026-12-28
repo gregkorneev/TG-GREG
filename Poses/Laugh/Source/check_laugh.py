@@ -37,18 +37,15 @@ def inspect():
         for side in ("L", "R"):
             hand = select("Hand " + side)
             cuff = select("Forearm " + side)
-            tear = select("Tear " + side)
             eye = select("Eye " + side)
             lid = select("Laugh lid " + side)
-            wrist, blink, overlap = [], [], []
+            wrist, blink = [], []
             for f in range(frames):
                 wrist.append((hand(f) & cuff(f)).sum())
                 blink.append((eye(f) | lid(f)).sum())
-                overlap.append((tear(f) & eye(f)).sum())
             sides[side] = dict(wrist_min_px=int(min(wrist)), eye_min_px=int(min(blink)),
-                               tear_eye_overlap_max_px=int(max(overlap)),
-                               breath_eye_px=int(eye(106).sum()), breath_tear_px=int(tear(106).sum()),
-                               poster_tear_32px=int(tear(0, 32).sum()))
+                               breath_eye_px=int(eye(106).sum()),
+                               poster_lid_32px=int(lid(0, 32).sum()))
         poster = {str(n): int(smile(0, n).sum()) for n in (20, 32, 100)}
     neck, outside, area = np.asarray(contacts).T
     speed = np.linalg.norm(np.diff(centers + centers[:1], axis=0), axis=1)

@@ -102,7 +102,7 @@ python3 -B Poses/Holiday/Source/export.py --adobe --render --compare
 
 Порог размера в проекте составляет 65 536 байт. [Проверка анимации](../Poses/Standing/Source/preview.py) контролирует отсутствие пустых кадров, поля и плавность стыка. [Сверка с AE](../Poses/Standing/Source/after_effects_check.py) сохраняет результаты по каждому кадру. Для каждого кадра `make check` требует совпадение силуэтов (IoU) от 0,99 и среднюю абсолютную ошибку RGB меньше 1 на шкале 0–255.
 
-В Laugh опция `--render` запускает [check_laugh.py](../Poses/Laugh/Source/check_laugh.py). В [отчёте](../Poses/Laugh/Tests/Laugh.json) проверь различимость улыбки и слёз, раскрытие глаз на вдохе, перекрытие запястий манжетами и смещение головы на стыке петли.
+В Laugh опция `--render` запускает [check_laugh.py](../Poses/Laugh/Source/check_laugh.py). В [отчёте](../Poses/Laugh/Tests/Laugh.json) проверь различимость улыбки и прищура при 32 пикселях, раскрытие глаз на вдохе, перекрытие запястий манжетами и смещение головы на стыке петли.
 
 В Tree опция `--render` запускает [check_tree.py](../Poses/Tree/Source/check_tree.py). В [отчёте](../Poses/Tree/Tests/Tree.json) проверь захват звезды и хлопушки, стык движения варежки, видимость глаз, порядок зажигания огней и силуэты ёлки и звезды при 32 пикселях.
 
