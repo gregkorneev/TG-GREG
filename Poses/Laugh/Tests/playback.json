@@ -1,20 +1,20 @@
 [
   {
     "name": "Laugh",
-    "bytes": 21753,
-    "sha256": "070c5bc29d2e2007bc24713da0f17cf091c78eb74fe6191ee574187b865e0ef2",
+    "bytes": 20696,
+    "sha256": "d726a96af104da58014c9887b989e17c196ba5d245311fa6ea8ed5ed24328640",
     "frames": 180,
     "rate": 60,
-    "layers": 33,
-    "paths": 234,
+    "layers": 29,
+    "paths": 218,
     "animated_paths": 7,
-    "gradients": 79,
+    "gradients": 73,
     "minimum_margin": 20,
     "blank": 0,
     "distinct_frames": 180,
-    "cross_mean": 0.5736455334557428,
-    "largest_cross_difference": 0.6099100112915039,
-    "seam": 0.5863056182861328,
-    "p95_delta": 4.694189357757568
+    "cross_mean": 0.5695014158884685,
+    "largest_cross_difference": 0.5825977325439453,
+    "seam": 0.45963096618652344,
+    "p95_delta": 4.405109882354736
   }
 ]

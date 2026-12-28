@@ -126,7 +126,9 @@ def verify_laugh_rig(movie, report, digest):
     for side in ("L", "R"):
         parents.update({"Shoulder " + side: "Pullover", "Orbit elbow " + side: "Shoulder " + side,
                         "Hand " + side: "Orbit elbow " + side, "Forearm " + side: "Orbit elbow " + side,
-                        "Tear " + side: "Orbit joy", "Laugh lid " + side: "Orbit joy"})
+                        "Laugh lid " + side: "Orbit joy"})
+    if any(name.startswith(("Tear ", "Spray ")) for name in layers):
+        raise ValueError("Keep the Laugh expression free of tears and spray")
     verify_parents(layers, parents)
     if report["sha256"] != digest or report["frames"] != movie["op"]:
         raise ValueError("Refresh the Laugh report with --render")
@@ -137,9 +139,9 @@ def verify_laugh_rig(movie, report, digest):
         raise ValueError("Check the laugh, breathing pose and loop")
     for side in ("L", "R"):
         row = report["sides"][side]
-        if (min(row["wrist_min_px"], row["eye_min_px"]) < 1 or row["tear_eye_overlap_max_px"]
-                or row["breath_tear_px"] or row["breath_eye_px"] < 1000 or row["poster_tear_32px"] < 6):
-            raise ValueError(f"Check the Laugh cuff, eyelid and tears on side {side}")
+        if (min(row["wrist_min_px"], row["eye_min_px"]) < 1
+                or row["breath_eye_px"] < 1000 or row["poster_lid_32px"] < 2):
+            raise ValueError(f"Check the Laugh cuff and eyelid on side {side}")
 
 
 def verify_tree_rig(movie, report, digest):

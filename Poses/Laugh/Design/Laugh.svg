@@ -292,14 +292,14 @@
       <stop offset="0.0" stop-color="#E78940" />
       <stop offset="1.0" stop-color="#F7A155" />
     </linearGradient>
-    <radialGradient id="grad_Cheeks_0" gradientUnits="userSpaceOnUse" cx="171.93" cy="264.93" r="34.22">
-      <stop offset="0.0" stop-color="#FF775A" />
-      <stop offset="0.5" stop-color="#FF9672" />
+    <radialGradient id="grad_Cheeks_0" gradientUnits="userSpaceOnUse" cx="168.95" cy="264.93" r="34.23000000000002">
+      <stop offset="0.0" stop-color="#FF815E" />
+      <stop offset="0.5" stop-color="#FF9B76" />
       <stop offset="1.0" stop-color="#FFC18D" />
     </radialGradient>
-    <radialGradient id="grad_Cheeks_2" gradientUnits="userSpaceOnUse" cx="340.07" cy="264.93" r="34.23000000000002">
-      <stop offset="0.0" stop-color="#FF775A" />
-      <stop offset="0.5" stop-color="#FF9672" />
+    <radialGradient id="grad_Cheeks_2" gradientUnits="userSpaceOnUse" cx="343.05" cy="264.93" r="34.21999999999997">
+      <stop offset="0.0" stop-color="#FF815E" />
+      <stop offset="0.5" stop-color="#FF9B76" />
       <stop offset="1.0" stop-color="#FFC18D" />
     </radialGradient>
     <linearGradient id="grad_Brow_L_0" gradientUnits="userSpaceOnUse" x1="138.82" y1="219.54" x2="188.67" y2="217.31">
@@ -353,40 +353,8 @@
       <stop offset="0.75" stop-color="#FFFDF7" />
       <stop offset="1.0" stop-color="#E4BFAA" />
     </linearGradient>
-    <linearGradient id="grad_Tear_L_0" gradientUnits="userSpaceOnUse" x1="-197.84" y1="-77.31" x2="-197.84" y2="-4.4">
-      <stop offset="0.0" stop-color="#1F9EE4" />
-      <stop offset="0.5" stop-color="#087CCF" />
-      <stop offset="1.0" stop-color="#0953B3" />
-    </linearGradient>
-    <radialGradient id="grad_Tear_L_1" gradientUnits="userSpaceOnUse" cx="-203.79" cy="-43.83" r="42.60634342442448">
-      <stop offset="0.0" stop-color="#A2F7FF" />
-      <stop offset="0.333" stop-color="#4FDCFF" />
-      <stop offset="0.667" stop-color="#16A1FF" />
-      <stop offset="1.0" stop-color="#0074EA" />
-    </radialGradient>
-    <radialGradient id="grad_Spray_L_1" gradientUnits="userSpaceOnUse" cx="-200.82" cy="-78.06" r="14.98165544924859">
-      <stop offset="0.0" stop-color="#93F8FF" />
-      <stop offset="0.5" stop-color="#20B6FF" />
-      <stop offset="1.0" stop-color="#1286EE" />
-    </radialGradient>
-    <linearGradient id="grad_Tear_R_0" gradientUnits="userSpaceOnUse" x1="-197.84" y1="-77.31" x2="-197.84" y2="-4.4">
-      <stop offset="0.0" stop-color="#1F9EE4" />
-      <stop offset="0.5" stop-color="#087CCF" />
-      <stop offset="1.0" stop-color="#0953B3" />
-    </linearGradient>
-    <radialGradient id="grad_Tear_R_1" gradientUnits="userSpaceOnUse" cx="-203.79" cy="-43.83" r="42.60634342442448">
-      <stop offset="0.0" stop-color="#A2F7FF" />
-      <stop offset="0.333" stop-color="#4FDCFF" />
-      <stop offset="0.667" stop-color="#16A1FF" />
-      <stop offset="1.0" stop-color="#0074EA" />
-    </radialGradient>
-    <radialGradient id="grad_Spray_R_1" gradientUnits="userSpaceOnUse" cx="-200.82" cy="-78.06" r="14.98165544924859">
-      <stop offset="0.0" stop-color="#93F8FF" />
-      <stop offset="0.5" stop-color="#20B6FF" />
-      <stop offset="1.0" stop-color="#1286EE" />
-    </radialGradient>
   </defs>
-  <g id="Pullover" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37)">
+  <g id="Pullover" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37)">
     <title>Pullover</title>
     <path id="Pullover_0_outline" d="M186.06 328.91 C207.64 313.29 231.45 297.66 267.16 288.74 C290.97 287.25 334.86 308.08 351.98 327.42 L349 401.08 C347.51 428.61 340.82 446.46 341.56 466.55 C340.82 494.08 194.99 487.38 171.18 462.09 L170.44 444.23 C162.26 427.86 171.18 382.48 171.18 358.67 C171.18 345.28 175.65 334.86 186.06 328.91 Z" fill="#250C16" />
     <path id="Pullover_1_knit" d="M188.3 332.63 C215.82 313.29 254.51 289.48 278.32 294.69 L345.28 330.4 L343.05 395.87 C336.35 423.4 329.66 440.51 335.61 461.34 C314.78 481.43 214.34 482.92 177.14 457.62 C178.62 440.51 168.21 433.07 175.65 385.46 C179.37 360.16 171.93 343.79 188.3 332.63 Z" fill="url(#grad_Pullover_1)" />
@@ -436,7 +404,7 @@
     <path id="Pullover_45_waist_rib" d="M325.94 449.64 L327.42 450.09 L326.68 467.96 L325.49 467.96 L325.94 449.64 Z" fill="#250C16" opacity="0.44" />
     <path id="Pullover_46_waist_rib" d="M331.14 448.12 L332.63 448.57 L331.89 466.62 L330.7 466.62 L331.14 448.12 Z" fill="#250C16" opacity="0.44" />
   </g>
-  <g id="White_crew_neck" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37) translate(240.38 309.57) rotate(0) scale(1.0 0.83) translate(-240.38 -309.57)">
+  <g id="White_crew_neck" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37) translate(240.38 309.57) rotate(0) scale(1.0 0.83) translate(-240.38 -309.57)">
     <title>White crew neck</title>
     <path id="White_crew_neck_0_shadow" d="M191.27 322.22 C210.62 302.13 272.37 288.74 290.22 301.38 L303.62 334.86 C282.78 359.42 253.77 357.18 238.14 386.94 C224.75 357.93 201.69 353.46 190.53 347.51 L191.27 322.22 Z" fill="#380E1C" />
     <path id="White_crew_neck_1_neck" d="M206.9 290.22 L285.02 285.76 L277.58 321.47 C264.18 342.3 224.01 337.84 215.82 323.7 L206.9 290.22 Z" fill="#BD631D" />
@@ -448,7 +416,7 @@
     <path id="White_crew_neck_7_zip_left" d="M206.15 323.7 C211.36 340.82 233.68 355.7 237.4 374.3 C232.19 357.18 210.62 343.05 206.15 323.7 Z" fill="url(#grad_White_crew_neck_7)" />
     <path id="White_crew_neck_8_zip_right" d="M240.38 371.32 C246.33 347.51 267.9 337.1 278.32 317.01 C271.62 334.86 248.56 351.23 240.38 371.32 Z" fill="url(#grad_White_crew_neck_8)" />
   </g>
-  <g id="Polo_collar" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37)">
+  <g id="Polo_collar" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37)">
     <title>Polo collar</title>
     <path id="Polo_collar_0_far_edge" d="M212.1 302.13 C209.87 322.96 222.52 338.58 229.22 351.23 L204.66 341.56 L188.3 351.23 L191.27 327.42 L212.1 302.13 Z" fill="#250C16" />
     <path id="Polo_collar_1_far_fold" d="M208.38 305.85 C206.9 319.24 215.08 334.86 222.52 345.28 L204.66 337.1 L192.02 345.28 L194.99 326.68 L208.38 305.85 Z" fill="url(#grad_Polo_collar_1)" />
@@ -458,7 +426,7 @@
     <path id="Polo_collar_5_turned_edge" d="M263.44 337.84 C273.11 325.94 280.55 312.54 282.78 304.36 L287.25 304.36 C282.78 317.01 272.37 331.89 263.44 337.84 Z" fill="#A44950" />
     <path id="Polo_collar_6_seam" d="M273.11 331.14 C280.55 334.86 290.97 343.05 294.69 341.56 L311.8 331.14 C305.85 337.84 296.18 343.79 290.22 343.79 L273.11 331.14 Z" fill="#72303B" />
   </g>
-  <g id="Zipper_pull" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37) translate(238.14 364.62) rotate(6) scale(1.0 1.0) translate(-238.14 -375.78)">
+  <g id="Zipper_pull" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37) translate(238.14 364.62) rotate(6) scale(1.0 1.0) translate(-238.14 -375.78)">
     <title>Zipper pull</title>
     <path id="Zipper_pull_0_shadow" d="M232.19 376.53 L242.61 375.04 L243.35 401.08 L235.17 403.31 L232.19 376.53 Z" fill="#380E1C" />
     <path id="Zipper_pull_1_slider" d="M232.94 372.81 L243.35 372.06 L242.61 380.25 L233.68 381.74 L232.94 372.81 Z" fill="#23171D" />
@@ -467,7 +435,7 @@
     <path id="Zipper_pull_4_tab" d="M235.91 380.25 L239.63 380.25 L239.63 394.38 L235.17 394.38 L235.91 380.25 Z" fill="url(#grad_Zipper_pull_4)" />
     <path id="Zipper_pull_5_slot" d="M237.4 381.29 C237.98 381.29 238.44 382.16 238.44 383.22 C238.44 384.29 237.98 385.16 237.4 385.16 C236.82 385.16 236.36 384.29 236.36 383.22 C236.36 382.16 236.82 381.29 237.4 381.29 Z" fill="#352029" />
   </g>
-  <g id="Shoulder_L" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37) translate(177.14 343.79) rotate(-2.24) scale(1.0 1.0) translate(-177.14 -343.79)">
+  <g id="Shoulder_L" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37) translate(177.14 343.79) rotate(-2.8000000000000003) scale(1.0 1.0) translate(-177.14 -343.79)">
     <title>Shoulder L</title>
     <path id="Shoulder_L_0_edge" d="M192.76 321.47 C148.12 300.64 124.31 353.46 113.15 410.01 C103.48 462.83 167.46 482.18 186.06 439.77 C195.74 412.24 216.57 336.35 192.76 321.47 Z" fill="#250C16" />
     <path id="Shoulder_L_1_sleeve" d="M188.3 325.94 C151.1 306.59 126.54 369.83 119.1 410.01 C108.69 457.62 163.74 473.25 180.86 436.79 C189.78 411.5 209.13 335.61 188.3 325.94 Z" fill="url(#grad_Shoulder_L_1)" />
@@ -476,7 +444,7 @@
     <path id="Shoulder_L_4_fold" d="M191.27 375.04 C183.09 392.15 165.23 383.22 144.4 404.8 C157.05 396.62 169.7 403.31 183.83 395.87 L191.27 375.04 Z" fill="#380E1C" />
     <path id="Shoulder_L_5_nap" d="M186.06 384.71 C176.39 395.87 156.3 385.46 136.22 409.26 C160.02 392.15 179.37 398.1 186.06 384.71 Z" fill="#72303B" />
   </g>
-  <g id="Hand_L" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37) translate(177.14 343.79) rotate(-2.24) scale(1.0 1.0) translate(-177.14 -343.79) translate(149.61 423.4) rotate(9.24) scale(1.0 1.0) translate(-149.61 -423.4) translate(233.68 423.4) rotate(1.92) scale(0.89 0.85) translate(-233.68 -423.4)">
+  <g id="Hand_L" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37) translate(177.14 343.79) rotate(-2.8000000000000003) scale(1.0 1.0) translate(-177.14 -343.79) translate(149.61 423.4) rotate(8.8) scale(1.0 1.0) translate(-149.61 -423.4) translate(233.68 423.4) rotate(2.4) scale(0.89 0.85) translate(-233.68 -423.4)">
     <title>Hand L</title>
     <path id="Hand_L_0_outline" d="M218.8 403.31 C242.61 398.85 248.56 378.02 264.18 378.76 C275.34 379.5 276.83 388.43 266.42 396.62 L304.36 394.38 C316.26 393.64 321.47 400.34 317.75 409.26 C328.91 412.98 328.17 425.63 317.75 428.61 C321.47 437.54 314.03 444.98 303.62 444.23 C300.64 456.88 264.18 451.67 244.1 445.72 L218.8 444.98 L218.8 403.31 Z" fill="#923F11" />
     <path id="Hand_L_1_palm" d="M226.24 407.03 C246.33 401.82 252.28 379.5 264.93 383.97 C274.6 386.94 264.18 395.13 254.51 401.82 L305.1 398.85 C317.01 398.1 317.75 407.03 311.8 411.5 C322.96 412.98 324.45 424.89 310.31 425.63 C318.5 430.84 311.8 439.77 300.64 439.02 C294.69 452.42 267.16 446.46 243.35 441.26 L225.5 440.51 L226.24 407.03 Z" fill="url(#grad_Hand_L_1)" />
@@ -487,7 +455,7 @@
     <path id="Hand_L_6_index" d="M313.29 404.06 C311.8 396.62 290.97 401.82 279.81 404.06 C292.46 404.06 306.59 401.08 313.29 404.06 Z" fill="#FFEEBF" />
     <path id="Hand_L_7_cuff_shadow" d="M244.84 401.82 L221.03 406.29 L223.26 439.77 L249.3 442.74 C243.35 433.07 241.86 417.45 244.84 401.82 Z" fill="#D2742B" opacity="0.65" />
   </g>
-  <g id="Forearm_L" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37) translate(177.14 343.79) rotate(-2.24) scale(1.0 1.0) translate(-177.14 -343.79) translate(149.61 423.4) rotate(9.24) scale(1.0 1.0) translate(-149.61 -423.4)">
+  <g id="Forearm_L" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37) translate(177.14 343.79) rotate(-2.8000000000000003) scale(1.0 1.0) translate(-177.14 -343.79) translate(149.61 423.4) rotate(8.8) scale(1.0 1.0) translate(-149.61 -423.4)">
     <title>Forearm L</title>
     <path id="Forearm_L_0_edge" d="M225.5 392.9 C186.81 390.66 159.28 380.25 132.5 389.18 C97.53 401.08 103.48 454.65 143.66 460.6 C167.46 465.06 197.97 457.62 228.47 454.65 L225.5 392.9 Z" fill="#250C16" />
     <path id="Forearm_L_1_wool" d="M221.78 398.1 C186.81 396.62 158.54 385.46 133.98 395.13 C106.46 405.54 107.94 448.7 145.14 454.65 C170.44 458.37 195.74 451.67 222.52 449.44 L221.78 398.1 Z" fill="url(#grad_Forearm_L_1)" />
@@ -507,7 +475,7 @@
     <path id="Forearm_L_15_rib" d="M228.23 441.26 L204.42 440.51 L204.42 442 L228.23 442.74 L228.23 441.26 Z" fill="#380E1C" opacity="0.65" />
     <path id="Forearm_L_16_rib" d="M229.15 446.46 L205.34 445.72 L205.34 447.21 L229.15 447.95 L229.15 446.46 Z" fill="#380E1C" opacity="0.65" />
   </g>
-  <g id="Shoulder_R" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37) translate(334.86 343.79) rotate(2.24) scale(1.0 1.0) translate(-334.86 -343.79)">
+  <g id="Shoulder_R" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37) translate(334.86 343.79) rotate(2.8000000000000003) scale(1.0 1.0) translate(-334.86 -343.79)">
     <title>Shoulder R</title>
     <path id="Shoulder_R_0_edge" d="M319.24 321.47 C363.88 300.64 387.69 353.46 398.85 410.01 C408.52 462.83 344.54 482.18 325.94 439.77 C316.26 412.24 295.43 336.35 319.24 321.47 Z" fill="#250C16" />
     <path id="Shoulder_R_1_sleeve" d="M323.7 325.94 C360.9 306.59 385.46 369.83 392.9 410.01 C403.31 457.62 348.26 473.25 331.14 436.79 C322.22 411.5 302.87 335.61 323.7 325.94 Z" fill="url(#grad_Shoulder_R_1)" />
@@ -516,7 +484,7 @@
     <path id="Shoulder_R_4_fold" d="M320.73 375.04 C328.91 392.15 346.77 383.22 367.6 404.8 C354.95 396.62 342.3 403.31 328.17 395.87 L320.73 375.04 Z" fill="#380E1C" />
     <path id="Shoulder_R_5_nap" d="M325.94 384.71 C335.61 395.87 355.7 385.46 375.78 409.26 C351.98 392.15 332.63 398.1 325.94 384.71 Z" fill="#72303B" />
   </g>
-  <g id="Hand_R" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37) translate(334.86 343.79) rotate(2.24) scale(1.0 1.0) translate(-334.86 -343.79) translate(362.39 423.4) rotate(5.88) scale(1.0 1.0) translate(-362.39 -423.4) translate(278.32 423.4) rotate(-1.92) scale(0.98 0.96) translate(-278.32 -423.4)">
+  <g id="Hand_R" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37) translate(334.86 343.79) rotate(2.8000000000000003) scale(1.0 1.0) translate(-334.86 -343.79) translate(362.39 423.4) rotate(6.6) scale(1.0 1.0) translate(-362.39 -423.4) translate(278.32 423.4) rotate(-2.4) scale(0.98 0.96) translate(-278.32 -423.4)">
     <title>Hand R</title>
     <path id="Hand_R_0_outline" d="M293.2 403.31 C269.39 398.85 263.44 378.02 247.82 378.76 C236.66 379.5 235.17 388.43 245.58 396.62 L207.64 394.38 C195.74 393.64 190.53 400.34 194.25 409.26 C183.09 412.98 183.83 425.63 194.25 428.61 C190.53 437.54 197.97 444.98 208.38 444.23 C211.36 456.88 247.82 451.67 267.9 445.72 L293.2 444.98 L293.2 403.31 Z" fill="#923F11" />
     <path id="Hand_R_1_palm" d="M285.76 407.03 C265.67 401.82 259.72 379.5 247.07 383.97 C237.4 386.94 247.82 395.13 257.49 401.82 L206.9 398.85 C194.99 398.1 194.25 407.03 200.2 411.5 C189.04 412.98 187.55 424.89 201.69 425.63 C193.5 430.84 200.2 439.77 211.36 439.02 C217.31 452.42 244.84 446.46 268.65 441.26 L286.5 440.51 L285.76 407.03 Z" fill="url(#grad_Hand_R_1)" />
@@ -527,7 +495,7 @@
     <path id="Hand_R_6_index" d="M198.71 404.06 C200.2 396.62 221.03 401.82 232.19 404.06 C219.54 404.06 205.41 401.08 198.71 404.06 Z" fill="#FFEEBF" />
     <path id="Hand_R_7_cuff_shadow" d="M267.16 401.82 L290.97 406.29 L288.74 439.77 L262.7 442.74 C268.65 433.07 270.14 417.45 267.16 401.82 Z" fill="#D2742B" opacity="0.65" />
   </g>
-  <g id="Forearm_R" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.04) translate(-252.28 -458.37) translate(334.86 343.79) rotate(2.24) scale(1.0 1.0) translate(-334.86 -343.79) translate(362.39 423.4) rotate(5.88) scale(1.0 1.0) translate(-362.39 -423.4)">
+  <g id="Forearm_R" transform="translate(252.28 458.37) rotate(-3) scale(1.0 1.05) translate(-252.28 -458.37) translate(334.86 343.79) rotate(2.8000000000000003) scale(1.0 1.0) translate(-334.86 -343.79) translate(362.39 423.4) rotate(6.6) scale(1.0 1.0) translate(-362.39 -423.4)">
     <title>Forearm R</title>
     <path id="Forearm_R_0_edge" d="M286.5 392.9 C325.19 390.66 352.72 380.25 379.5 389.18 C414.47 401.08 408.52 454.65 368.34 460.6 C344.54 465.06 314.03 457.62 283.53 454.65 L286.5 392.9 Z" fill="#250C16" />
     <path id="Forearm_R_1_wool" d="M290.22 398.1 C325.19 396.62 353.46 385.46 378.02 395.13 C405.54 405.54 404.06 448.7 366.86 454.65 C341.56 458.37 316.26 451.67 289.48 449.44 L290.22 398.1 Z" fill="url(#grad_Forearm_R_1)" />
@@ -612,12 +580,12 @@
     <path id="Ear_near_3_inner_shell" d="M378.76 242.61 C376.53 232.19 375.04 215.82 380.25 206.9 C383.97 200.2 391.41 198.71 393.64 206.9 C388.43 203.92 384.71 209.87 383.22 215.08 C391.41 223.26 378.76 227.73 378.76 242.61 Z" fill="url(#grad_Ear_near_3)" />
     <path id="Ear_near_4_lower_rim" d="M402.57 214.34 C407.78 226.98 398.1 247.07 387.69 251.54 C398.85 242.61 402.57 228.47 402.57 214.34 Z" fill="#FFD193" opacity="0.76" />
   </g>
-  <g id="Cheeks" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37)">
+  <g id="Cheeks" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37) translate(256.0 256.74) rotate(0) scale(1.0 1.0) translate(-256.0 -264.93)">
     <title>Cheeks</title>
-    <path id="Cheeks_0_flush" d="M171.93 247.82 C191.65 247.82 207.64 255.48 207.64 264.93 C207.64 274.38 191.65 282.04 171.93 282.04 C152.2 282.04 136.22 274.38 136.22 264.93 C136.22 255.48 152.2 247.82 171.93 247.82 Z" fill="url(#grad_Cheeks_0)" opacity="0.74" />
-    <path id="Cheeks_1_gleam" d="M162.26 257.49 C165.95 257.49 168.95 258.49 168.95 259.72 C168.95 260.95 165.95 261.95 162.26 261.95 C158.56 261.95 155.56 260.95 155.56 259.72 C155.56 258.49 158.56 257.49 162.26 257.49 Z" fill="#FFE8C0" opacity="0.78" />
-    <path id="Cheeks_2_flush" d="M340.07 247.82 C359.8 247.82 375.78 255.48 375.78 264.93 C375.78 274.38 359.8 282.04 340.07 282.04 C320.35 282.04 304.36 274.38 304.36 264.93 C304.36 255.48 320.35 247.82 340.07 247.82 Z" fill="url(#grad_Cheeks_2)" opacity="0.74" />
-    <path id="Cheeks_3_gleam" d="M330.4 257.49 C334.1 257.49 337.1 258.49 337.1 259.72 C337.1 260.95 334.1 261.95 330.4 261.95 C326.7 261.95 323.7 260.95 323.7 259.72 C323.7 258.49 326.7 257.49 330.4 257.49 Z" fill="#FFE8C0" opacity="0.78" />
+    <path id="Cheeks_0_flush" d="M168.95 249.3 C187.85 249.3 203.18 256.3 203.18 264.93 C203.18 273.56 187.85 280.55 168.95 280.55 C150.05 280.55 134.73 273.56 134.73 264.93 C134.73 256.3 150.05 249.3 168.95 249.3 Z" fill="url(#grad_Cheeks_0)" opacity="0.68" />
+    <path id="Cheeks_1_gleam" d="M160.02 259.35 C162.9 259.35 165.23 260.18 165.23 261.21 C165.23 262.24 162.9 263.07 160.02 263.07 C157.15 263.07 154.82 262.24 154.82 261.21 C154.82 260.18 157.15 259.35 160.02 259.35 Z" fill="#FFE8C0" opacity="0.67" />
+    <path id="Cheeks_2_flush" d="M343.05 249.3 C361.95 249.3 377.27 256.3 377.27 264.93 C377.27 273.56 361.95 280.55 343.05 280.55 C324.15 280.55 308.82 273.56 308.82 264.93 C308.82 256.3 324.15 249.3 343.05 249.3 Z" fill="url(#grad_Cheeks_2)" opacity="0.68" />
+    <path id="Cheeks_3_gleam" d="M334.12 259.35 C337 259.35 339.33 260.18 339.33 261.21 C339.33 262.24 337 263.07 334.12 263.07 C331.24 263.07 328.91 262.24 328.91 261.21 C328.91 260.18 331.24 259.35 334.12 259.35 Z" fill="#FFE8C0" opacity="0.67" />
   </g>
   <g id="Brow_L" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(196.02 236.79) rotate(-3) scale(1.14 1.08) translate(-165.6 -250.79) translate(165.6 206.16) rotate(-11.2) scale(0.94 1.0) translate(-165.6 -214.34)">
     <title>Brow L</title>
@@ -634,13 +602,13 @@
     <path id="Nose_2_edge" d="M215.08 250.05 L216.57 256 L212.85 270.14 L211.36 270.14 L215.08 250.05 Z" fill="#FFF4D0" />
     <path id="Nose_3_bounce" d="M208.38 275.34 C210.62 279.81 218.8 281.3 221.78 276.83 C218.06 278.32 212.1 278.32 208.38 275.34 Z" fill="#FFD4AA" />
   </g>
-  <g id="Laugh_lid_L" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37) translate(189.04 230.7) rotate(-5) scale(1.0 1.0) translate(197.84 77.31)">
+  <g id="Laugh_lid_L" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37) translate(189.04 228.47) rotate(-7) scale(1.0176 1.08) translate(197.84 77.31)">
     <title>Laugh lid L</title>
     <path id="Laugh_lid_L_0_crease" d="M-226.86 -67.64 C-211.98 -89.96 -187.42 -89.96 -167.34 -68.38 C-186.68 -78.8 -206.77 -79.54 -226.86 -67.64 Z" fill="#EE9252" />
     <path id="Laugh_lid_L_1_arc" d="M-229.83 -74.34 C-215.7 -101.12 -182.96 -102.61 -165.85 -75.08 C-161.38 -66.9 -168.08 -63.18 -174.03 -68.38 C-188.17 -81.03 -206.77 -81.03 -221.65 -67.64 C-229.09 -62.43 -234.3 -66.9 -229.83 -74.34 Z" fill="url(#grad_Laugh_lid_L_1)" />
     <path id="Laugh_lid_L_2_soft_edge" d="M-220.9 -81.78 C-210.49 -95.17 -188.91 -98.89 -177.01 -84.75 C-188.91 -93.68 -205.28 -93.68 -220.9 -81.78 Z" fill="#623123" />
   </g>
-  <g id="Laugh_lid_R" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37) translate(322.96 230.7) rotate(5) scale(1.0 1.0) translate(197.84 77.31)">
+  <g id="Laugh_lid_R" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37) translate(322.96 228.47) rotate(7) scale(1.0176 1.08) translate(197.84 77.31)">
     <title>Laugh lid R</title>
     <path id="Laugh_lid_R_0_crease" d="M-226.86 -67.64 C-211.98 -89.96 -187.42 -89.96 -167.34 -68.38 C-186.68 -78.8 -206.77 -79.54 -226.86 -67.64 Z" fill="#EE9252" />
     <path id="Laugh_lid_R_1_arc" d="M-229.83 -74.34 C-215.7 -101.12 -182.96 -102.61 -165.85 -75.08 C-161.38 -66.9 -168.08 -63.18 -174.03 -68.38 C-188.17 -81.03 -206.77 -81.03 -221.65 -67.64 C-229.09 -62.43 -234.3 -66.9 -229.83 -74.34 Z" fill="url(#grad_Laugh_lid_R_1)" />
@@ -655,33 +623,5 @@
     <path id="Smile_4_tongue_light" d="M-220.9 -43.83 C-215.7 -48.3 -205.28 -49.04 -202.3 -46.06 C-206.77 -46.06 -213.46 -43.09 -220.9 -43.83 Z" fill="#FF9B96" />
     <path id="Smile_5_enamel" d="M-246.2 -75.08 C-223.88 -69.13 -171.8 -69.13 -149.48 -75.08 C-151.71 -69.87 -154.69 -64.66 -158.41 -61.69 C-180.73 -55.74 -214.21 -55.74 -237.27 -61.69 C-240.99 -65.41 -243.97 -69.87 -246.2 -75.08 Z" fill="url(#grad_Smile_5)" />
     <path id="Smile_6_glaze" d="M-235.04 -71.36 C-216.44 -68.38 -180.73 -68.38 -160.64 -71.36 C-177.75 -64.66 -218.67 -64.66 -235.04 -71.36 Z" fill="#FFFFFF" />
-  </g>
-  <g id="Tear_L" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37) translate(163.0 232.94) rotate(53) scale(1.0 1.06) translate(197.84 77.31)">
-    <title>Tear L</title>
-    <path id="Tear_L_0_blue_rim" d="M-200.82 -77.31 C-197.84 -81.78 -194.12 -79.54 -193.38 -75.08 C-187.42 -56.48 -173.29 -40.86 -173.29 -25.23 C-173.29 7.5 -222.39 7.5 -222.39 -25.23 C-222.39 -41.6 -206.77 -60.94 -200.82 -77.31 Z" fill="url(#grad_Tear_L_0)" />
-    <path id="Tear_L_1_water" d="M-197.84 -72.1 C-194.86 -57.97 -177.01 -39.37 -177.01 -25.98 C-176.26 1.55 -218.67 2.3 -218.67 -25.98 C-218.67 -38.62 -203.05 -56.48 -197.84 -72.1 Z" fill="url(#grad_Tear_L_1)" />
-    <path id="Tear_L_2_reflection" d="M-181.47 -31.18 C-177.75 -14.07 -194.12 -5.89 -205.28 -11.1 C-193.38 -9.61 -184.45 -17.05 -181.47 -31.18 Z" fill="#B2F6FF" />
-    <path id="Tear_L_3_window" d="M-211.23 -34.9 C-204.54 -48.3 -199.33 -43.09 -202.3 -37.14 C-206.02 -31.18 -206.77 -20.77 -211.98 -23.74 C-214.95 -25.23 -213.46 -30.44 -211.23 -34.9 Z" fill="#FFFFFF" />
-    <path id="Tear_L_4_pin_light" d="M-205.28 -20.02 C-203.64 -20.02 -202.3 -19.02 -202.3 -17.79 C-202.3 -16.56 -203.64 -15.56 -205.28 -15.56 C-206.92 -15.56 -208.26 -16.56 -208.26 -17.79 C-208.26 -19.02 -206.92 -20.02 -205.28 -20.02 Z" fill="#ECFDFF" />
-  </g>
-  <g id="Spray_L" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37) translate(63.3 235.17) rotate(68) scale(0.88 0.88) translate(197.84 77.31)">
-    <title>Spray L</title>
-    <path id="Spray_L_0_edge" d="M-197.84 -95.91 C-194.12 -89.96 -185.94 -78.8 -185.94 -72.85 C-185.94 -57.22 -209.74 -57.22 -209.74 -72.85 C-209.74 -79.54 -201.56 -89.96 -197.84 -95.91 Z" fill="#106DD4" />
-    <path id="Spray_L_1_water" d="M-197.84 -90.7 C-194.86 -84.75 -188.91 -78.8 -188.91 -72.85 C-188.91 -61.69 -206.77 -61.69 -206.77 -72.85 C-206.77 -77.31 -200.82 -85.5 -197.84 -90.7 Z" fill="url(#grad_Spray_L_1)" />
-    <path id="Spray_L_2_glint" d="M-201.56 -81.03 C-200.33 -81.03 -199.33 -79.03 -199.33 -76.57 C-199.33 -74.1 -200.33 -72.1 -201.56 -72.1 C-202.79 -72.1 -203.79 -74.1 -203.79 -76.57 C-203.79 -79.03 -202.79 -81.03 -201.56 -81.03 Z" fill="#FFFFFF" />
-  </g>
-  <g id="Tear_R" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37) translate(349.0 232.94) rotate(-53) scale(1.0 1.06) translate(197.84 77.31)">
-    <title>Tear R</title>
-    <path id="Tear_R_0_blue_rim" d="M-200.82 -77.31 C-197.84 -81.78 -194.12 -79.54 -193.38 -75.08 C-187.42 -56.48 -173.29 -40.86 -173.29 -25.23 C-173.29 7.5 -222.39 7.5 -222.39 -25.23 C-222.39 -41.6 -206.77 -60.94 -200.82 -77.31 Z" fill="url(#grad_Tear_R_0)" />
-    <path id="Tear_R_1_water" d="M-197.84 -72.1 C-194.86 -57.97 -177.01 -39.37 -177.01 -25.98 C-176.26 1.55 -218.67 2.3 -218.67 -25.98 C-218.67 -38.62 -203.05 -56.48 -197.84 -72.1 Z" fill="url(#grad_Tear_R_1)" />
-    <path id="Tear_R_2_reflection" d="M-181.47 -31.18 C-177.75 -14.07 -194.12 -5.89 -205.28 -11.1 C-193.38 -9.61 -184.45 -17.05 -181.47 -31.18 Z" fill="#B2F6FF" />
-    <path id="Tear_R_3_window" d="M-211.23 -34.9 C-204.54 -48.3 -199.33 -43.09 -202.3 -37.14 C-206.02 -31.18 -206.77 -20.77 -211.98 -23.74 C-214.95 -25.23 -213.46 -30.44 -211.23 -34.9 Z" fill="#FFFFFF" />
-    <path id="Tear_R_4_pin_light" d="M-205.28 -20.02 C-203.64 -20.02 -202.3 -19.02 -202.3 -17.79 C-202.3 -16.56 -203.64 -15.56 -205.28 -15.56 C-206.92 -15.56 -208.26 -16.56 -208.26 -17.79 C-208.26 -19.02 -206.92 -20.02 -205.28 -20.02 Z" fill="#ECFDFF" />
-  </g>
-  <g id="Spray_R" transform="translate(247.07 167.46) rotate(-1.5) scale(1.0 1.01) translate(-256.0 -179.37) translate(256.0 179.37) rotate(-7.5) scale(1.0 1.0) translate(-256.0 -179.37) translate(448.7 235.17) rotate(-68) scale(0.88 0.88) translate(197.84 77.31)">
-    <title>Spray R</title>
-    <path id="Spray_R_0_edge" d="M-197.84 -95.91 C-194.12 -89.96 -185.94 -78.8 -185.94 -72.85 C-185.94 -57.22 -209.74 -57.22 -209.74 -72.85 C-209.74 -79.54 -201.56 -89.96 -197.84 -95.91 Z" fill="#106DD4" />
-    <path id="Spray_R_1_water" d="M-197.84 -90.7 C-194.86 -84.75 -188.91 -78.8 -188.91 -72.85 C-188.91 -61.69 -206.77 -61.69 -206.77 -72.85 C-206.77 -77.31 -200.82 -85.5 -197.84 -90.7 Z" fill="url(#grad_Spray_R_1)" />
-    <path id="Spray_R_2_glint" d="M-201.56 -81.03 C-200.33 -81.03 -199.33 -79.03 -199.33 -76.57 C-199.33 -74.1 -200.33 -72.1 -201.56 -72.1 C-202.79 -72.1 -203.79 -74.1 -203.79 -76.57 C-203.79 -79.03 -202.79 -81.03 -201.56 -81.03 Z" fill="#FFFFFF" />
   </g>
 </svg>
