@@ -220,21 +220,29 @@ def verify_shrug_rig(movie, report, digest):
     if {"Trousers", "Oxford L", "Oxford R"} & layers.keys():
         raise ValueError("Shrug is framed at the torso")
     verify_parents(layers, {"Tie": "Jacket", "Pocket square": "Jacket", "Lapels": "Jacket"})
+    order = {layer["nm"]: i for i, layer in enumerate(movie["layers"])}
     for side in (" L", " R"):
         elbow, axis = "Orbit elbow" + side, "Orbit forearm" + side
         palm, cuff = "Palm" + side, "Cuff" + side
         verify_parents(layers, {
             "Orbit arm" + side: "Jacket", elbow: "Orbit arm" + side,
-            "Shoulder" + side: elbow, axis: elbow, "Forearm" + side: axis,
+            "Shoulder" + side: "Orbit arm" + side, axis: elbow, "Forearm" + side: axis,
             palm: axis, cuff: axis, "Thumb" + side: palm,
         })
         if layers[palm]["ks"]["p"] != layers[cuff]["ks"]["p"]:
             raise ValueError("Shrug palm and cuff must share a wrist")
+        if not order[cuff] < order["Forearm" + side] < order["Thumb" + side] < order[palm]:
+            raise ValueError("The sleeve and cuff must cover the wrist")
         arm = report["arms"][side.strip()]
         if (arm["shoulder_rise_px"] < 12 or arm["hand_rise_px"] < 90
                 or arm["max_buffer_overlap_px"] or arm["min_cuff_overlap_px"] < 100
-                or arm["poster_pixels"]["32"] < 10):
-            raise ValueError("Check shoulder lift, wrist contact, face clearance and palm size")
+                or arm["min_elbow_overlap_px"] < 100 or arm["poster_pixels"]["32"] < 10):
+            raise ValueError("Check shoulder lift, sleeve contact, face clearance and palm size")
+        # Test the rendered trajectories, independent of how many keys the rig uses.
+        if (arm["inward_travel_px"] < 40 or arm["max_hand_step_px"] > 9
+                or arm["loop_step_px"] > 1 or arm["release_lead_frames"] < 3
+                or arm["lift_lead_frames"] < 3):
+            raise ValueError("Check the hand arc, frame steps and shoulder lead")
     if report["arms"]["L"]["highest_frame"] >= report["arms"]["R"]["highest_frame"]:
         raise ValueError("Keep the slight delay between the two hands")
 

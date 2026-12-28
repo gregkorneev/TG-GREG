@@ -21,6 +21,28 @@ def mask(player, frame, size=512):
     return player.pixels(frame, size)[:, :, 3] >= 128
 
 
+def motion_stats(x, y, shoulder):
+    """Compare the halfway points on the rendered, screen-space trajectories."""
+    def halfway(track, start, end):
+        mid = (track[start] + track[end]) / 2
+        span = track[start:end+1]
+        crossed = span >= mid if track[start] < track[end] else span <= mid
+        return start + int(np.flatnonzero(crossed)[0])
+
+    peak = int(y.argmin())
+    if peak <= 90:
+        raise ValueError("The shrug should peak after the relaxed pose")
+    # Include the step from 179 back to the poster in the speed limit.
+    step = np.hypot(np.roll(x, -1) - x, np.roll(y, -1) - y)
+    return dict(
+        highest_frame=peak,
+        inward_travel_px=round(float(x[90] - x[0]), 2),
+        max_hand_step_px=round(float(step.max()), 2),
+        loop_step_px=round(float(step[-1]), 2),
+        release_lead_frames=halfway(y, 0, 90) - halfway(shoulder, 0, 90),
+        lift_lead_frames=halfway(y, 90, peak) - halfway(shoulder, 90, peak))
+
+
 def inspect():
     raw = (ROOT / (NAME + ".tgs")).read_bytes()
     movie = json.loads(gzip.decompress(raw))
@@ -33,6 +55,7 @@ def inspect():
         hands = see("Palm L", "Thumb L", "Palm R", "Thumb R")
         cuffs = see("Cuff L", "Cuff R")
         shoulders = see("Shoulder L", "Shoulder R")
+        forearms = see("Forearm L", "Forearm R")
         samples = {"L": [], "R": []}
         for frame in range(movie["op"]):
             head = mask(face, frame)
@@ -42,28 +65,34 @@ def inspect():
                 padded = np.logical_or.reduce([np.roll(padded, d, axis) for d in range(-4, 5)])
             palms = mask(hands, frame)
             sleeves = mask(shoulders, frame)
+            elbows = sleeves & mask(forearms, frame)
             joint = palms & mask(cuffs, frame)
             for side, region in (("L", slice(None, 256)), ("R", slice(256, None))):
                 hand = palms[:, region]
-                y = np.nonzero(hand)[0]
+                y, x = np.nonzero(hand)
                 top = np.nonzero(sleeves[:, region])[0].min()
                 overlap = np.count_nonzero(padded[:, region] & hand)
                 contact = np.count_nonzero(joint[:, region])
-                samples[side].append((float(y.mean()), int(top), int(overlap), int(contact)))
+                bend = np.count_nonzero(elbows[:, region])
+                # Measure from the outer edge toward the jacket on both sides.
+                inward = x.mean() if side == "L" else hand.shape[1] - 1 - x.mean()
+                samples[side].append((inward, y.mean(), top, overlap, contact, bend))
         for side, data in samples.items():
-            center, top, overlap, contact = np.array(data).T
+            x, y, top, overlap, contact, bend = np.array(data).T
             poster = {}
             for n in (20, 32, 64, 100):
                 split = np.hsplit(mask(hands, 0, n), 2)
                 poster[str(n)] = int(split[0 if side == "L" else 1].sum())
             report["arms"][side] = dict(
-                hand_rise_px=round(float(center[90] - center[0]), 2),
+                hand_rise_px=round(float(y[90] - y[0]), 2),
                 shoulder_rise_px=int(top[90] - top[0]),
-                highest_frame=int(center.argmin()),
+                **motion_stats(x, y, top),
+                min_elbow_overlap_px=int(bend.min()),
                 max_buffer_overlap_px=int(overlap.max()),
                 min_cuff_overlap_px=int(contact.min()),
                 poster_pixels=poster)
     for arm in report["arms"].values():
-        if arm["max_buffer_overlap_px"] or arm["min_cuff_overlap_px"] < 100:
-            raise ValueError("Check the thumb clearance and cuff contact")
+        if (arm["max_buffer_overlap_px"] or arm["min_cuff_overlap_px"] < 100
+                or arm["min_elbow_overlap_px"] < 100):
+            raise ValueError("Check the thumb clearance, sleeve and cuff contact")
     return report
