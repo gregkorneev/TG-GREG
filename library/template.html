@@ -61,18 +61,19 @@
         <h2 id="title"></h2>
         <p id="description"></p>
       </div>
+      <div id="outfits" role="group" aria-label="Одежда" hidden></div>
       <div id="facts" class="facts"></div>
       <div id="check" class="status"><img src="{{Check}}" alt=""><span></span></div>
       <div class="links" id="links" role="group" aria-label="Файлы скина"></div>
-      <div class="picks" id="picks" role="group" aria-label="Быстрый выбор скина"></div>
+      <div class="picks" id="picks" role="group" aria-label="Быстрый выбор позы"></div>
     </div>
   </section>
   <p class="note">Пробел запускает анимацию и ставит её на паузу. Стрелки влево и вправо переключают кадры.</p>
   <section class="block" id="collection" aria-labelledby="catalog-title">
     <div class="kicker">01 &nbsp; / &nbsp; Каталог</div>
-    <h2 id="catalog-title">Все скины</h2>
+    <h2 id="catalog-title">Все позы</h2>
     <div class="toolbar search">
-      <label><img src="{{Search}}" alt=""><input id="query" type="search" placeholder="Название, действие или номер" aria-label="Поиск по каталогу"></label>
+      <label><img src="{{Search}}" alt=""><input id="query" type="search" placeholder="Поза, одежда, действие или номер" aria-label="Поиск по каталогу"></label>
       <select id="filter" aria-label="Фильтр по образу"><option value="">Все образы</option></select>
       <output id="total" aria-live="polite"></output>
     </div>

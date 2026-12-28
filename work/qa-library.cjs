@@ -33,12 +33,17 @@ async function check() {
     await ready()
     assert.deepEqual(errors, [])
     await shot('desktop')
-    const total = data.skins.length
+    const total = data.poses.length
+    const poseOf = id => data.poses.find(pose => pose.variants.includes(id))
+    assert.deepEqual(data.poses.flatMap(pose => pose.variants).sort(),data.skins.map(skin => skin.id).sort())
+    assert.ok(poseOf('Standing').variants.includes('Casual'))
+    assert.equal(await at('#picks [data-pose="Standing"] .stack').innerText(),
+      String(poseOf('Standing').variants.length))
     assert.equal(await at('#tiles button').count(), total)
     assert.equal(await at('#picks button').count(), total)
     assert.equal(await at('#samples canvas').count(), 8)
     assert.ok(await at('img').evaluateAll(items => items.every(img => img.naturalWidth > 0)))
-    assert.equal(await at('#title').innerText(), data.skins[0].title)
+    assert.equal(await at('#title').innerText(), data.poses[0].title)
     await assertFrame(0)
     await at('#prev').click()
     await assertFrame(data.skins[0].frames - 1)
@@ -54,15 +59,22 @@ async function check() {
     await assertFrame(1)
     for (const skin of data.skins) {
       const key = '[data-skin="'+skin.id+'"]'
-      await at('#picks '+key).click()
+      const pose = poseOf(skin.id)
+      await at('#picks [data-pose="'+pose.variants[0]+'"]').click()
       await ready()
+      assert.equal(await at('#outfits').isVisible(),pose.variants.length > 1)
+      if (pose.variants.length > 1) {
+        await at('#outfits '+key).click()
+        await ready()
+        assert.equal(await at('#outfits '+key).getAttribute('aria-pressed'),'true')
+      }
       for (const tone of ['grid', 'light', 'dark']) {
         await at('button[data-bg='+tone+']').click()
         assert.equal(await at('#stage').getAttribute('data-bg'),tone)
       }
       await frame(30)
       await assertFrame(30)
-      assert.equal(await at('#title').innerText(),skin.title)
+      assert.equal(await at('#title').innerText(),pose.title)
       assert.equal(await at('#tiles '+key).getAttribute('aria-pressed'),'true')
       assert.equal(await at('#image').isVisible(),true)
       assert.equal(await at('#warning').isVisible(),false)
@@ -86,7 +98,7 @@ async function check() {
     await at('#picks button').evaluateAll(buttons => buttons.slice().reverse().forEach(b => b.click()))
     await ready()
     await frame(0)
-    assert.equal(await at('#title').innerText(),data.skins[0].title)
+    assert.equal(await at('#title').innerText(),data.poses[0].title)
     await at('#speed').selectOption('1')
     await at('#collection').evaluate(section => section.scrollIntoView({block:'start'}))
     await shot('catalog')
@@ -95,6 +107,7 @@ async function check() {
     for (const skin of data.skins) {
       await search.fill('№ ' + String(skin.number).padStart(3,'0'))
       assert.equal(await count(),1)
+      assert.equal(await at('#tiles button:visible').getAttribute('data-skin'),skin.id)
       await search.fill(skin.name.toUpperCase())
       assert.ok(await at('#tiles [data-skin="'+skin.id+'"]').isVisible())
     }
@@ -104,12 +117,42 @@ async function check() {
     assert.equal(await count(),total)
     for (const category of new Set(data.skins.flatMap(skin => skin.categories))) {
       await at('#filter').selectOption(category)
-      assert.equal(await count(),data.skins.filter(skin => skin.categories.includes(category)).length)
+      assert.equal(await count(),new Set(data.skins
+        .filter(skin => skin.categories.includes(category)).map(skin => poseOf(skin.id))).size)
     }
     await at('#filter').selectOption('')
+    await search.fill('стоя')
+    assert.equal(await at('#tiles [data-pose="Standing"]:visible').count(),1)
+    await search.fill('джемпер')
+    const tile = at('#tiles [data-pose="Standing"]')
+    assert.equal(await tile.getAttribute('data-skin'),'Casual')
+    await at('#filter').selectOption('В костюме')
+    assert.equal(await count(),0)
+    await at('#filter').selectOption('')
+    await tile.click()
+    await ready()
+    assert.equal(await at('#download').getAttribute('download'),'Burgundy.tgs')
+    assert.equal(await at('#play').getAttribute('aria-label'),'Пауза')
+    const wear = async id => {
+      await at('#outfits [data-skin="'+id+'"]').click()
+      await ready()
+      assert.equal(await at('#picks [aria-pressed=true]').getAttribute('data-skin'), id)
+    }
+    await wear('Standing')
+    assert.equal(await at('#play').getAttribute('aria-label'),'Пауза')
+    await frame(91)
+    await wear('Casual')
+    await assertFrame(91)
+    await wear('Standing')
+    await assertFrame(91)
+    assert.equal(await at('#play').getAttribute('aria-label'),'Воспроизвести')
+    assert.equal(await at('#download').getAttribute('download'),'Navy.tgs')
+    assert.equal(await tile.getAttribute('data-skin'),'Casual')
+    await search.fill('')
+    assert.equal(await tile.getAttribute('data-skin'),'Standing')
     await at('#tiles button').last().click()
     await ready()
-    assert.equal(await at('#title').innerText(),data.skins.at(-1).title)
+    assert.equal(await at('#title').innerText(),data.poses.at(-1).title)
     await frame(0)
     await at('#sizes').scrollIntoViewIfNeeded()
     await at('#motion').click()
@@ -122,18 +165,27 @@ async function check() {
     await at('#picks button').first().click()
     await ready()
     assert.equal(await at('#play').getAttribute('aria-label'), 'Воспроизвести')
+    await at('#picks [data-pose="Standing"]').click()
+    await ready()
+    await wear('Casual')
+    await at('#picks [data-pose="Heart"]').click()
+    await ready()
+    await at('#picks [data-pose="Standing"]').click()
+    await ready()
+    assert.equal(await at('#download').getAttribute('download'),'Burgundy.tgs')
     await page.evaluate(() => window.scrollTo(0,0))
+    await shot('stack')
     for (const width of [320,390,480,768,826,1024,1280,1512]) {
       await page.setViewportSize({width,height:844})
       const overflows = await page.evaluate(() => {
-        const elements = [document.documentElement, ...document.querySelectorAll('.stage,.info,.controls,.samples,nav')]
+        const elements = [document.documentElement, ...document.querySelectorAll('.stage,.info,.controls,.samples,#outfits,nav')]
         return elements.filter(el => el.scrollWidth > el.clientWidth+1).map(el => el.tagName + '.' + el.className)
       })
       assert.deepEqual(overflows, [], 'overflow at '+width+': '+overflows)
       if (width === 390) await shot('mobile')
     }
     assert.deepEqual(errors, [])
-    console.log('Verified offline playback, controls, files, filters and responsive layout for',total,'skins.')
+    console.log('Verified offline playback, controls, files, filters and responsive layout for',total,'poses and',data.skins.length,'skins.')
   } finally {
     await browser.close()
   }

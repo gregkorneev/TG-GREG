@@ -1,6 +1,6 @@
 'use strict'
 const $ = id => document.getElementById(id)
-const {skins, wasm} = JSON.parse($('catalog').textContent)
+const {skins, poses, wasm} = JSON.parse($('catalog').textContent)
 const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0))
 const format = value => value.toLocaleString('ru-RU')
 const poster = skin => 'data:image/png;base64,' + skin.poster
@@ -9,6 +9,11 @@ const normal = text => text.toLocaleLowerCase('ru').replaceAll('ё', 'е')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const canvas = $('image'), ctx = canvas.getContext('2d')
 const samples = []
+const byId = new Map(skins.map(skin => [skin.id, skin]))
+const rows = poses.map(pose => {
+  const variants = pose.variants.map(id => byId.get(id))
+  return {title: pose.title, variants, selected: variants[0]}
+})
 let active, engine, movie, request = 0, frame = 0, running = false, raf
 let visible = true, resume = false, wasmReady
 
@@ -53,7 +58,10 @@ function paintSamples(source) {
 }
 
 function describe(skin) {
-  $('title').textContent = skin.title
+  const row = rows.find(item => item.variants.includes(skin))
+  row.selected = skin
+  $('title').textContent = row.title
+  showOutfits(row)
   $('label').textContent = '№ ' + number(skin) + '   /   ' + skin.id
   $('description').textContent = skin.description
   $('badge').textContent = 'TGS · ' + skin.width + ' × ' + skin.height
@@ -88,24 +96,27 @@ function describe(skin) {
     link(key === 'webp' ? 'WebP' : key.toUpperCase(), skin.files[key])
   }
   for (const path of skin.archives) link('ZIP ' + path.match(/v\d+/)[0], path)
-  for (const button of document.querySelectorAll('[data-skin]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.skin === skin.id))
-  }
+  for (const item of rows) displayCard(item, item.pick, item.selected)
+  filterCatalog()
   const strip = $('picks')
   const selected = strip.querySelector('[aria-pressed=true]')
   strip.scrollLeft = selected.offsetLeft - strip.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2
 }
 
+function setFrame(n) {
+  frame = n
+  $('timeline').value = n
+  $('counter').textContent = n + ' / ' + (active.frames - 1)
+}
+
 function draw(n) {
-  frame = (n + active.frames) % active.frames
+  setFrame((n + active.frames) % active.frames)
   const size = canvas.width
   const ptr = engine.tlottie_render(movie, frame, size, size, 1)
   if (!ptr) throw Error('Ошибка рендера TGS')
   const pixels = new Uint8ClampedArray(engine.memory.buffer, ptr, size * size * 4)
   ctx.putImageData(new ImageData(pixels, size, size), 0, 0)
   if (visible) paintSamples(canvas)
-  $('timeline').value = frame
-  $('counter').textContent = frame + ' / ' + (active.frames - 1)
 }
 
 function play(enabled) {
@@ -156,28 +167,30 @@ function release() {
   movie = null
 }
 
-async function choose(skin, autoplay) {
+async function choose(skin, autoplay, keepFrame = false) {
   const ticket = ++request
+  const start = keepFrame ? Math.min(frame, skin.frames - 1) : 0
+  // Keep the old frame visible until the matching frame in the new outfit is ready.
+  const hold = keepFrame && !canvas.hidden
   release()
   active = skin
   describe(skin)
-  canvas.hidden = true
+  canvas.hidden = !hold
   $('fallback').onerror = null
   $('fallback').src = poster(skin)
   $('fallback').alt = skin.title
-  $('fallback').hidden = false
+  $('fallback').hidden = hold
   $('warning').hidden = true
   $('transport').hidden = false
   $('timeline').max = skin.frames - 1
-  $('timeline').value = 0
-  $('counter').textContent = '0 / ' + (skin.frames - 1)
+  setFrame(start)
   const controls = document.querySelectorAll('#transport button, #transport input, #speed, #motion')
   controls.forEach(control => { control.disabled = true })
   try {
     await openMovie(skin, ticket)
     if (ticket !== request) return
     canvas.width = canvas.height = Math.round(skin.width * (devicePixelRatio > 1.2 ? 1.5 : 1))
-    draw(0)
+    draw(start)
     canvas.hidden = false
     $('fallback').hidden = true
     controls.forEach(control => { control.disabled = false })
@@ -185,6 +198,8 @@ async function choose(skin, autoplay) {
   } catch {
     if (ticket !== request) return
     release()
+    canvas.hidden = true
+    $('fallback').hidden = false
     $('transport').hidden = true
     $('warning').hidden = false
     $('warning').textContent = reduced.matches ? 'Показан первый кадр. Уменьшение движения включено.'
@@ -201,20 +216,68 @@ async function choose(skin, autoplay) {
   }
 }
 
-function pick(skin, large) {
-  const button = element('button')
+function showOutfits(row) {
+  const group = $('outfits')
+  const id = row.variants[0].id
+  group.hidden = row.variants.length === 1
+  if (group.dataset.pose !== id) {
+    group.dataset.pose = id
+    group.replaceChildren()
+    if (group.hidden) return
+    for (const skin of row.variants) {
+      const button = element('button', skin.title)
+      const image = element('img')
+      image.src = poster(skin)
+      image.alt = ''
+      button.prepend(image)
+      button.dataset.skin = skin.id
+      button.onclick = () => {
+        if (skin !== active) choose(skin, running, true)
+      }
+      group.append(button)
+    }
+  }
+  for (const button of group.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.skin === active.id))
+  }
+}
+
+function plural(n, one, few, many) {
+  if (n % 100 >= 11 && n % 100 <= 14) return many
+  const last = n % 10
+  return last === 1 ? one : last >= 2 && last <= 4 ? few : many
+}
+
+function displayCard(row, button, skin) {
+  button.setAttribute('aria-pressed', String(active === skin))
+  if (button.dataset.skin === skin.id) return
   button.dataset.skin = skin.id
-  button.title = skin.title
-  button.setAttribute('aria-label', '№ ' + number(skin) + ' · ' + skin.title)
+  const n = row.variants.length
+  const label = '№ ' + number(skin)
+  const caption = n > 1 ? row.title + ' · ' + skin.title + ' · ' +
+    n + ' ' + plural(n, 'образ', 'образа', 'образов') : row.title
+  button.title = caption
+  button.setAttribute('aria-label', label + ' · ' + caption)
+  button.querySelector('img').src = poster(skin)
+  const detail = button.querySelector('small')
+  if (detail) detail.textContent = label
+}
+
+function pick(row, large) {
+  const button = element('button')
+  button.dataset.pose = row.variants[0].id
   const img = element('img')
-  img.src = poster(skin)
   img.alt = ''
   button.append(img)
-  if (large) {
-    button.append(element('small', '№ ' + number(skin)), element('span', skin.title))
+  if (row.variants.length > 1) {
+    const count = element('b', row.variants.length)
+    count.className = 'stack'
+    count.setAttribute('aria-hidden', 'true')
+    button.append(count)
   }
+  if (large) button.append(element('small'), element('span', row.title))
   button.onclick = () => {
-    choose(skin, !reduced.matches)
+    choose(byId.get(button.dataset.skin), !reduced.matches)
     if (large) {
       $('view').scrollIntoView({block: 'start', behavior: reduced.matches ? 'instant' : 'smooth'})
       $('picks').querySelector('[aria-pressed=true]').focus({preventScroll:true})
@@ -223,37 +286,46 @@ function pick(skin, large) {
   return button
 }
 
+function filterCatalog() {
+  const words = normal($('query').value).replace(/№/g, '').trim().split(/\s+/)
+  const category = $('filter').value
+  let count = 0, matches = 0
+  for (const row of rows) {
+    const found = row.variants.filter(skin =>
+      (!category || skin.categories.includes(category)) &&
+      words.every(word => row.text.get(skin).includes(word)))
+    row.tile.hidden = !found.length
+    if (!found.length) continue
+    // Search opens the matching outfit without disturbing the player or quick strip.
+    displayCard(row, row.tile, found.includes(row.selected) ? row.selected : found[0])
+    matches += found.length
+    count++
+  }
+  $('total').textContent = count + ' ' + plural(count, 'поза', 'позы', 'поз') +
+    ' · ' + matches + ' ' + plural(matches, 'скин', 'скина', 'скинов')
+  $('empty').hidden = count > 0
+}
+
 function makeCatalog() {
-  const rows = skins.map(skin => {
-    const tile = pick(skin, true)
-    $('picks').append(pick(skin, false))
-    $('tiles').append(tile)
-    const text = normal([skin.name, skin.id, skin.title, skin.description, skin.action,
-                         ...skin.categories, number(skin)].join(' '))
-    return {tile, text, skin}
-  })
+  for (const row of rows) {
+    row.pick = pick(row, false)
+    row.tile = pick(row, true)
+    $('picks').append(row.pick)
+    $('tiles').append(row.tile)
+    row.text = new Map(row.variants.map(skin => [skin, normal([
+      row.title, skin.name, skin.id, skin.title, skin.description, skin.action,
+      ...skin.categories, number(skin),
+    ].join(' '))]))
+  }
   for (const category of new Set(skins.flatMap(skin => skin.categories))) {
     $('filter').append(new Option(category, category))
   }
-  function filter() {
-    const words = normal($('query').value).replace(/№/g, '').trim().split(/\s+/)
-    const category = $('filter').value
-    let count = 0
-    for (const {tile, text, skin} of rows) {
-      tile.hidden = !words.every(word => text.includes(word)) ||
-                    Boolean(category && !skin.categories.includes(category))
-      if (!tile.hidden) count++
-    }
-    $('total').textContent = count + ' из ' + skins.length
-    $('empty').hidden = count > 0
-  }
-  $('query').oninput = $('filter').onchange = filter
+  $('query').oninput = $('filter').onchange = filterCatalog
   $('clear').onclick = () => {
     $('query').value = $('filter').value = ''
-    filter()
+    filterCatalog()
     $('query').focus()
   }
-  filter()
 }
 
 $('play').onclick = $('motion').onclick = () => play(!running)
