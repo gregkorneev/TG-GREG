@@ -4,7 +4,8 @@ import json
 from base import NAME, ROOT, drawing
 from rig import Scene, fixed, keys, line
 from winterwear import legs, holly, raised_cap, skirt, snow
-from gesture import elbows, hands, place_star
+import greg_arms
+import gesture
 
 
 def read_layers(folder, name):
@@ -46,7 +47,7 @@ def ksenia(scene):
 
 def greg(scene, layers):
     raised_cap(layers)
-    scene.layer("Orbit GREG", pivot=(0, 0), at=(74, 21), scale=(95, 95))
+    scene.layer("Orbit GREG", pivot=(0, 0), at=greg_arms.ORIGIN, scale=(greg_arms.SCALE*100,)*2)
     include(scene, layers, ["Oxford L", "Oxford R", "Boot tops", "Sleeves", "Jacket", "Belt",
                             "Ear far", "Head", "Hair undershave",
                             "Chestnut quiff", "Ear near", "Orbit L", "Eye L", "Lid L", "Brow L",
@@ -79,14 +80,17 @@ def build():
     scene.layer("Orbit legs", pivot=(0, 0), at=(-16, 0))
     for layer in scene.parts[first_leg:-1]:
         layer.setdefault("parent", "Orbit legs")
-    elbows(scene)
+    arms = greg_arms.prepare(layers, gesture.star_heights())
+    greg_arms.upper_arm(scene, arms)
+    gesture.upper_arm(scene)
     ksenia(scene)
     skirt(scene)
     holly(scene)
     greg(scene, layers)
     tree(scene, layers)
-    place_star(scene, layers)
-    hands(scene)
+    gesture.place_star(scene, layers)
+    greg_arms.forearm(scene, arms)
+    gesture.forearm(scene)
     for layer in scene.parts[first:]:
         layer.setdefault("parent", "Orbit stage")
     return scene.movie()

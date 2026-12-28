@@ -306,21 +306,21 @@ SHA-256 TGS `4279ec4d02da37941770d74866c8cdd1131901ad7ed0813e26bccd41066b217f`
 
 ## Together
 
-GREG и Ксения · **[Poses/Together/Together.tgs](../Poses/Together/Together.tgs)** · 56675 Б
+GREG и Ксения · **[Poses/Together/Together.tgs](../Poses/Together/Together.tgs)** · 56994 Б
 
-[After Effects](../Poses/Together/Together.aep) · [SVG](../Poses/Together/Design/Together.svg) · [JSON](../Poses/Together/Design/Together.json) · [PNG](../Poses/Together/Design/Together.png) · [WebP](../Poses/Together/Preview/Together.webp) · [Плеер](../Poses/Together/index.html) · [Together-v1.zip](../releases/Together-v1.zip)
+[After Effects](../Poses/Together/Together.aep) · [SVG](../Poses/Together/Design/Together.svg) · [JSON](../Poses/Together/Design/Together.json) · [PNG](../Poses/Together/Design/Together.png) · [WebP](../Poses/Together/Preview/Together.webp) · [Плеер](../Poses/Together/index.html) · [Together-v1.zip](../releases/Together-v1.zip) · [Together-v2.zip](../releases/Together-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |
 | Холст | 512 × 512 |
 | Цикл | 180 кадров · 60 кадров/с · 3 с |
-| Слоёв | 84 |
+| Слоёв | 85 |
 | Контуров | 706 |
 | Минимальное поле | 28 пикселей |
-| Минимальный IoU силуэтов в AE и tlottie | 99,72193% |
-| Максимальная средняя ошибка RGB | 0,95354 из 255 |
+| Минимальный IoU силуэтов в AE и tlottie | 99,71458% |
+| Максимальная средняя ошибка RGB | 0,95700 из 255 |
 
-SHA-256 TGS `b6483444829819f4058576e524b80b94f55b5ce21c366a5ac9280619e671c873`
+SHA-256 TGS `ea911fbb8c11efe18a0ffcb7a0f816bfdbcdc964886159f5ae7b9e1a8780a87a`
 
 [Воспроизведение](../Poses/Together/Tests/playback.json) · [After Effects](../Poses/Together/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Together/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Together/Tests/SHA256SUMS) · [Обе руки, звезда и огни](../Poses/Together/Tests/Together.json)
 

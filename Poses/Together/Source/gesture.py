@@ -1,24 +1,24 @@
-"""Two independent elbows follow one pair of contact points on the star."""
+"""Shared star trajectory and Ksenia's arm."""
 from math import atan2, degrees, hypot
 
 from motion import sample, smooth
-from rig import line, sun
+from rig import line
 
-# Frame, star height, left/right hand withdrawal, left and right elbow positions.
+# Frame, star height, Ksenia's hand withdrawal and elbow position.
 MARKS = [
-    (  0, 177,  0,  0, 181, 301, 344, 302),
-    ( 12, 184,  0,  0, 179, 307, 343, 306),
-    ( 33, 166,  0,  0, 185, 288, 348, 290),
-    ( 54, 219,  0,  0, 185, 331, 341, 332),
-    ( 60, 212,  0,  0, 184, 326, 339, 328),
-    ( 66, 215,  0,  0, 184, 328, 340, 329),
-    ( 82, 215, 22, 30, 176, 339, 347, 344),
-    (102, 215, 33, 35, 184, 339, 375, 358),
-    (123, 215, 31, 33, 182, 337, 376, 356),
-    (142, 215, 20, 16, 176, 340, 347, 342),
-    (156, 215,  0,  0, 184, 328, 340, 329),
-    (163, 219,  0,  0, 185, 331, 341, 332),
-    (180, 177,  0,  0, 181, 301, 344, 302),
+    (  0, 177,  0, 181, 301),
+    ( 12, 184,  0, 179, 307),
+    ( 33, 166,  0, 185, 288),
+    ( 54, 219,  0, 185, 331),
+    ( 60, 212,  0, 184, 326),
+    ( 66, 215,  0, 184, 328),
+    ( 82, 215, 22, 176, 339),
+    (102, 215, 33, 184, 339),
+    (123, 215, 31, 182, 337),
+    (142, 215, 20, 176, 340),
+    (156, 215,  0, 184, 328),
+    (163, 219,  0, 185, 331),
+    (180, 177,  0, 181, 301),
 ]
 TIMES = sorted(set(range(0, 181, 3)) | {row[0] for row in MARKS})
 POSES = [(t, sample(MARKS, t)) for t in TIMES]
@@ -26,6 +26,12 @@ POSES = [(t, sample(MARKS, t)) for t in TIMES]
 
 def track(fn):
     return [(t, fn(*pose)) for t, pose in POSES]
+
+
+def star_heights():
+    # Extra samples for the turn of the forearm while the star is stationary.
+    times = sorted(set(TIMES) | set(range(66, 156, 2)))
+    return [(t, sample(MARKS, t)[0]) for t in times]
 
 
 def place_star(scene, layers):
@@ -57,14 +63,6 @@ def segment(scene, name, joints, paint):
     paint(p)
 
 
-def sleeve(p):
-    p("rim", "681329", "-3 -22 C20 -26 49 -23 71 -21 C100 -19 100 21 69 22 C46 24 21 26 -3 22 C-31 19 -31 -19 -3 -22")
-    p("velvet", line((20, -22), (24, 21), "FF6552", "FA302D", "D6132A", "960C26"),
-      "-3 -19 C23 -22 47 -20 70 -18 C95 -17 94 18 69 19 C47 21 18 22 -3 19 C-27 17 -27 -16 -3 -19")
-    p("crease", "A7112C", "9 -3 C24 8 35 1 48 6 C31 6 29 11 36 15 C21 13 15 9 9 -3")
-    p("gloss", "FF9D7F", "-13 -6 C-9 -22 13 -18 34 -17 C11 -14 0 -16 -13 -6")
-
-
 def arm(p):
     p("contour", "92320B", "-1 -13 C18 -14 56 -11 71 -9 C82 -8 82 9 71 9 C47 10 25 17 -3 14 C-20 11 -18 -12 -1 -13")
     p("skin", line((35, -11), (35, 13), "FFD295", "FFA562", "F3843C"),
@@ -72,31 +70,13 @@ def arm(p):
     p("glow", "FFD397", "-9 -4 C-6 -14 19 -9 38 -8 C16 -7 0 -8 -9 -4")
 
 
-def elbows(scene):
-    segment(scene, "GREG upper sleeve", track(lambda y, l, r, a, b, x, z: ((373, 290), (x, z))), sleeve)
-    segment(scene, "Ksenia upper arm", track(lambda y, l, r, x, z, *_: ((174, 277), (x, z))), arm)
+def upper_arm(scene):
+    segment(scene, "Ksenia upper arm", track(lambda y, l, x, z: ((174, 277), (x, z))), arm)
 
 
-def hands(scene):
-    left = track(lambda y, l, r, a, b, x, z: ((a, b), (212-l, y+42+l*.5)))
-    right = track(lambda y, l, r, a, b, x, z: ((x, z), (307+r, y+42+r*.5)))
-    segment(scene, "GREG forearm", right, sleeve)
+def forearm(scene):
+    left = track(lambda y, l, a, b: ((a, b), (212-l, y+42+l*.5)))
     segment(scene, "Ksenia forearm", left, arm)
-    p = scene.layer("Mitten", pivot=(0, 0), at=[(t, end) for t, (_, end) in right],
-                    turn=track(lambda y, l, r, *_: -r*.58 or 0))
-    smooth(scene.current, "p", "r")
-    p("edge", "74162D", "-13 11 C-22 0 -38 -3 -41 -16 C-43 -26 -36 -36 -24 -36 C-9 -36 3 -23 11 -12 L17 0")
-    p("mitten", sun((-24, -25), (-7, 0), "FF6350", "F32234", "A6112C"),
-      "-10 9 C-18 0 -35 -5 -38 -16 C-40 -27 -32 -33 -24 -33 C-8 -33 1 -20 9 -11 L15 0")
-    p("thumb rim", "7F0E29", "-10 -18 C-23 -30 -36 -26 -37 -17 C-38 -7 -24 -4 -15 -4")
-    p("thumb", line((-22, -24), (-22, -5), "FF6551", "F53036", "AF1028"),
-      "-10 -15 C-22 -28 -34 -22 -34 -16 C-34 -10 -23 -6 -13 -6")
-    p("highlight", "FFAB81", "-32 -16 C-30 -23 -23 -21 -19 -19 C-26 -20 -28 -17 -32 -16")
-    p("trim", "455C78", "-24 8 C-22 -5 -8 -19 6 -23 C11 -25 24 -14 24 -8 C24 -1 1 22 -6 23 C-12 24 -24 15 -24 8")
-    p("fur", line((-11, -7), (4, 12), "99B2C4", "FFFFFF", "D1E6F2", "9FB6D0"),
-      "-21 8 C-18 -4 -5 -17 6 -20 C11 -21 21 -11 21 -8 C21 -4 0 18 -6 20 C-11 20 -21 12 -21 8")
-    p("snow", "FFFFFF", "-17 8 C-12 -4 1 -16 7 -16 L10 -13 C1 -9 -12 4 -14 12")
-
     p = scene.layer("Palm", pivot=(0, 0), at=[(t, end) for t, (_, end) in left],
                     turn=track(lambda y, l, *_: l*.36))
     smooth(scene.current, "p", "r")

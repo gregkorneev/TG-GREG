@@ -1051,11 +1051,6 @@
       <stop offset="0.667" stop-color="#D6132A" />
       <stop offset="1.0" stop-color="#960C26" />
     </linearGradient>
-    <linearGradient id="grad_Ksenia_forearm_1" gradientUnits="userSpaceOnUse" x1="35" y1="-11" x2="35" y2="13">
-      <stop offset="0.0" stop-color="#FFD295" />
-      <stop offset="0.5" stop-color="#FFA562" />
-      <stop offset="1.0" stop-color="#F3843C" />
-    </linearGradient>
     <radialGradient id="grad_Mitten_1" gradientUnits="userSpaceOnUse" cx="-24" cy="-25" r="30.23243291566195">
       <stop offset="0.0" stop-color="#FF6350" />
       <stop offset="0.5" stop-color="#F32234" />
@@ -1071,6 +1066,11 @@
       <stop offset="0.333" stop-color="#FFFFFF" />
       <stop offset="0.667" stop-color="#D1E6F2" />
       <stop offset="1.0" stop-color="#9FB6D0" />
+    </linearGradient>
+    <linearGradient id="grad_Ksenia_forearm_1" gradientUnits="userSpaceOnUse" x1="35" y1="-11" x2="35" y2="13">
+      <stop offset="0.0" stop-color="#FFD295" />
+      <stop offset="0.5" stop-color="#FFA562" />
+      <stop offset="1.0" stop-color="#F3843C" />
     </linearGradient>
     <linearGradient id="grad_Palm_1" gradientUnits="userSpaceOnUse" x1="-6" y1="-25" x2="13" y2="6">
       <stop offset="0.0" stop-color="#FFCE96" />
@@ -1188,7 +1188,7 @@
     <path id="Front_boot_8_stud" d="M-7 -11 C-4.24 -11 -2 -8.76 -2 -6 C-2 -3.24 -4.24 -1 -7 -1 C-9.76 -1 -12 -3.24 -12 -6 C-12 -8.76 -9.76 -11 -7 -11 Z" fill="#70251A" />
     <path id="Front_boot_9_button" d="M-7 -10 C-4.79 -10 -3 -8.21 -3 -6 C-3 -3.79 -4.79 -2 -7 -2 C-9.21 -2 -11 -3.79 -11 -6 C-11 -8.21 -9.21 -10 -7 -10 Z" fill="url(#grad_Front_boot_9)" />
   </g>
-  <g id="GREG_upper_sleeve" transform="translate(256 261) rotate(0) scale(0.84 0.84) translate(-256 -266) translate(373 290) rotate(157.52) scale(0.4484 1.0) translate(0 0)">
+  <g id="GREG_upper_sleeve" transform="translate(256 261) rotate(0) scale(0.84 0.84) translate(-256 -266) translate(74 21) rotate(0) scale(0.95 0.95) translate(0 0) translate(309 246) rotate(147.793) scale(1.0 1.0) translate(0 0)">
     <title>GREG upper sleeve</title>
     <path id="GREG_upper_sleeve_0_rim" d="M-3 -22 C20 -26 49 -23 71 -21 C100 -19 100 21 69 22 C46 24 21 26 -3 22 C-31 19 -31 -19 -3 -22 Z" fill="#681329" />
     <path id="GREG_upper_sleeve_1_velvet" d="M-3 -19 C23 -22 47 -20 70 -18 C95 -17 94 18 69 19 C47 21 18 22 -3 19 C-27 17 -27 -16 -3 -19 Z" fill="url(#grad_GREG_upper_sleeve_1)" />
@@ -1901,20 +1901,14 @@
     <path id="Gold_star_11_cut" d="M46.49 -38.09 L55.1 -56.13 L55.1 -26.24 L46.49 -38.09 Z" fill="#FFCC12" />
     <path id="Gold_star_12_glint" d="M54.12 -53.68 L56.57 -30.65 L65.88 -26.24 L57.06 -25.26 L52.65 -18.4 L52.16 -24.28 L41.38 -27.71 L52.16 -29.67 L54.12 -53.68 Z" fill="#FFFFEF" opacity="0.79" />
   </g>
-  <g id="GREG_forearm" transform="translate(256 261) rotate(0) scale(0.84 0.84) translate(-256 -266) translate(344 302) rotate(-114.03) scale(1.2982 1.0) translate(0 0)">
+  <g id="GREG_forearm" transform="translate(256 261) rotate(0) scale(0.84 0.84) translate(-256 -266) translate(74 21) rotate(0) scale(0.95 0.95) translate(0 0) translate(309 246) rotate(147.793) scale(1.0 1.0) translate(0 0) translate(70 0) rotate(111.756) scale(1.0 1.0) translate(0 0)">
     <title>GREG forearm</title>
     <path id="GREG_forearm_0_rim" d="M-3 -22 C20 -26 49 -23 71 -21 C100 -19 100 21 69 22 C46 24 21 26 -3 22 C-31 19 -31 -19 -3 -22 Z" fill="#681329" />
     <path id="GREG_forearm_1_velvet" d="M-3 -19 C23 -22 47 -20 70 -18 C95 -17 94 18 69 19 C47 21 18 22 -3 19 C-27 17 -27 -16 -3 -19 Z" fill="url(#grad_GREG_forearm_1)" />
     <path id="GREG_forearm_2_crease" d="M9 -3 C24 8 35 1 48 6 C31 6 29 11 36 15 C21 13 15 9 9 -3 Z" fill="#A7112C" />
     <path id="GREG_forearm_3_gloss" d="M-13 -6 C-9 -22 13 -18 34 -17 C11 -14 0 -16 -13 -6 Z" fill="#FF9D7F" />
   </g>
-  <g id="Ksenia_forearm" transform="translate(256 261) rotate(0) scale(0.84 0.84) translate(-256 -266) translate(181 301) rotate(-69.29) scale(1.2523 1.0) translate(0 0)">
-    <title>Ksenia forearm</title>
-    <path id="Ksenia_forearm_0_contour" d="M-1 -13 C18 -14 56 -11 71 -9 C82 -8 82 9 71 9 C47 10 25 17 -3 14 C-20 11 -18 -12 -1 -13 Z" fill="#92320B" />
-    <path id="Ksenia_forearm_1_skin" d="M0 -11 C17 -12 57 -9 71 -7 C79 -6 79 7 71 7 C46 8 25 14 -2 12 C-17 10 -15 -10 0 -11 Z" fill="url(#grad_Ksenia_forearm_1)" />
-    <path id="Ksenia_forearm_2_glow" d="M-9 -4 C-6 -14 19 -9 38 -8 C16 -7 0 -8 -9 -4 Z" fill="#FFD397" />
-  </g>
-  <g id="Mitten" transform="translate(256 261) rotate(0) scale(0.84 0.84) translate(-256 -266) translate(307 219.0) rotate(0) scale(1.0 1.0) translate(0 0)">
+  <g id="Mitten" transform="translate(256 261) rotate(0) scale(0.84 0.84) translate(-256 -266) translate(74 21) rotate(0) scale(0.95 0.95) translate(0 0) translate(309 246) rotate(147.793) scale(1.0 1.0) translate(0 0) translate(70 0) rotate(111.756) scale(1.0 1.0) translate(0 0) translate(70 0) rotate(117.55) scale(1.0 1.0) translate(0 0)">
     <title>Mitten</title>
     <path id="Mitten_0_edge" d="M-13 11 C-22 0 -38 -3 -41 -16 C-43 -26 -36 -36 -24 -36 C-9 -36 3 -23 11 -12 L17 0 L-13 11 Z" fill="#74162D" />
     <path id="Mitten_1_mitten" d="M-10 9 C-18 0 -35 -5 -38 -16 C-40 -27 -32 -33 -24 -33 C-8 -33 1 -20 9 -11 L15 0 L-10 9 Z" fill="url(#grad_Mitten_1)" />
@@ -1924,6 +1918,12 @@
     <path id="Mitten_5_trim" d="M-24 8 C-22 -5 -8 -19 6 -23 C11 -25 24 -14 24 -8 C24 -1 1 22 -6 23 C-12 24 -24 15 -24 8 Z" fill="#455C78" />
     <path id="Mitten_6_fur" d="M-21 8 C-18 -4 -5 -17 6 -20 C11 -21 21 -11 21 -8 C21 -4 0 18 -6 20 C-11 20 -21 12 -21 8 Z" fill="url(#grad_Mitten_6)" />
     <path id="Mitten_7_snow" d="M-17 8 C-12 -4 1 -16 7 -16 L10 -13 C1 -9 -12 4 -14 12 L-17 8 Z" fill="#FFFFFF" />
+  </g>
+  <g id="Ksenia_forearm" transform="translate(256 261) rotate(0) scale(0.84 0.84) translate(-256 -266) translate(181 301) rotate(-69.29) scale(1.2523 1.0) translate(0 0)">
+    <title>Ksenia forearm</title>
+    <path id="Ksenia_forearm_0_contour" d="M-1 -13 C18 -14 56 -11 71 -9 C82 -8 82 9 71 9 C47 10 25 17 -3 14 C-20 11 -18 -12 -1 -13 Z" fill="#92320B" />
+    <path id="Ksenia_forearm_1_skin" d="M0 -11 C17 -12 57 -9 71 -7 C79 -6 79 7 71 7 C46 8 25 14 -2 12 C-17 10 -15 -10 0 -11 Z" fill="url(#grad_Ksenia_forearm_1)" />
+    <path id="Ksenia_forearm_2_glow" d="M-9 -4 C-6 -14 19 -9 38 -8 C16 -7 0 -8 -9 -4 Z" fill="#FFD397" />
   </g>
   <g id="Palm" transform="translate(256 261) rotate(0) scale(0.84 0.84) translate(-256 -266) translate(212 219.0) rotate(0.0) scale(1.0 1.0) translate(0 0)">
     <title>Palm</title>
