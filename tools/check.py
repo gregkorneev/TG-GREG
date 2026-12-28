@@ -15,11 +15,12 @@ SHARED = POSES_DIR / "Standing/Source"
 MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
           ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
-          ("MacBook", "MacBookProSilver"), ("Tree", "Tree"))
+          ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"))
 
 # These pose-specific helpers are included alongside Standing in standalone builds.
 EXTRA_SOURCES = {
     "MacBook": (POSES_DIR / "Tablet/Source/reader.py",),
+    "Laugh": (POSES_DIR / "Casual/Source/knit.py", POSES_DIR / "Tablet/Source/reader.py"),
     "Tree": (POSES_DIR / "Heart/Source/motion.py",
              *(POSES_DIR / "Holiday/Source" / name
                for name in ("winter.py", "cap.py", "popper.py", "confetti.py"))),
@@ -116,6 +117,29 @@ def verify_holiday_rig(movie):
         visibility = layer["ks"]["o"]["k"]
         if visibility[0]["s"] != [0] or visibility[-1]["s"] != [0] or visibility[-1]["t"] >= movie["op"]:
             raise ValueError("Confetti must disappear before the loop repeats")
+
+
+def verify_laugh_rig(movie, report, digest):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    parents = {"Orbit joy": "Head", "Smile": "Orbit joy", "Cheeks": "Orbit joy",
+               "Polo collar": "Pullover", "White crew neck": "Pullover", "Zipper pull": "Pullover"}
+    for side in ("L", "R"):
+        parents.update({"Shoulder " + side: "Pullover", "Orbit elbow " + side: "Shoulder " + side,
+                        "Hand " + side: "Orbit elbow " + side, "Forearm " + side: "Orbit elbow " + side,
+                        "Tear " + side: "Orbit joy", "Laugh lid " + side: "Orbit joy"})
+    verify_parents(layers, parents)
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the Laugh report with --render")
+    if (report["neck_min_px"] < 1 or report["mouth_outside_max_px"]
+            or report["seam_head_step"] > 1 or report["max_head_step"] > 5
+            or report["mouth_open_px"] < 3 * report["mouth_rest_px"]
+            or report["poster_smile_px"]["32"] < 10):
+        raise ValueError("Check the laugh, breathing pose and loop")
+    for side in ("L", "R"):
+        row = report["sides"][side]
+        if (min(row["wrist_min_px"], row["eye_min_px"]) < 1 or row["tear_eye_overlap_max_px"]
+                or row["breath_tear_px"] or row["breath_eye_px"] < 1000 or row["poster_tear_32px"] < 6):
+            raise ValueError(f"Check the Laugh cuff, eyelid and tears on side {side}")
 
 
 def verify_tree_rig(movie, report, digest):
@@ -345,6 +369,8 @@ def verify_model(folder, name):
         verify_seated_rig(movie)
     elif folder.name == "Holiday":
         verify_holiday_rig(movie)
+    elif folder.name == "Laugh":
+        verify_laugh_rig(movie, json.loads(read("Tests/Laugh.json")), playback["sha256"])
     elif folder.name == "Tree":
         verify_tree_rig(movie, json.loads(read("Tests/Tree.json")), playback["sha256"])
     elif folder.name == "Like":
