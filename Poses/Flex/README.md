@@ -15,10 +15,10 @@
 
 ## Правка и сборка
 
-В [flex.py](Source/flex.py) таблица `POSES` задаёт углы руки и напряжение бицепса. В версии 2 плечо короче, а предплечье и кулак уменьшены вместе. `UPPER_SCALE` масштабирует бицепс от края рукава и сдвигает локоть. `FOREARM_SCALE` задаёт пропорции предплечья и кисти. [outfit.py](Source/outfit.py) отвечает за поло, корпус и вторую руку. [performance.py](Source/performance.py) управляет головой и мимикой.
+В [flex.py](Source/flex.py) таблица `POSES` управляет поднятой рукой, а `HIP` — рукой на поясе. В версии 3 у рук общая ширина плеча `UPPER_WIDTH`, одинаковые предплечья и кулаки. `UPPER_LENGTH` учитывает ракурс каждой руки. Сгиб локтя и поворот кисти меняются независимо. Рельеф бицепса обозначен мягким бликом. [outfit.py](Source/outfit.py) отвечает за поло и корпус. [performance.py](Source/performance.py) управляет головой и мимикой.
 
 Из этой папки запустите `python3 -B Source/export.py` с установленным Node.js. Команда обновит TGS, JSON, SVG и плеер. В репозитории общие модули берутся из соседних сцен, в ZIP они собраны в `Source/Base`.
 
-Для выпуска выполните `python3 -B Source/export.py --adobe --render --compare`. Понадобятся py-aep, NumPy, Pillow, модуль render из DurovLab/tools с tlottie и rlottie в пути импорта Python, а также After Effects с aerender. [Проверка жеста](Source/check_flex.py) сравнивает площади силуэтов рук в первом кадре и измеряет перекрытие контуров, расстояние от кулака до головы и перемещение кулака на стыке цикла.
+Для выпуска выполните `python3 -B Source/export.py --adobe --render --compare`. Понадобятся py-aep, NumPy, Pillow, модуль render из DurovLab/tools с tlottie и rlottie в пути импорта Python, а также After Effects с aerender. [Проверка жеста](Source/check_flex.py) сравнивает площади силуэтов рук, предплечий и кулаков по всему циклу и измеряет перекрытие контуров, расстояние от кулака до головы и перемещение кулака на стыке цикла.
 
 [Жест](Tests/Flex.json) · [Bodymovin-TG](Tests/Bodymovin-TG.json) · [Воспроизведение](Tests/playback.json) · [Сверка с After Effects](Tests/AfterEffects.json) · [Контрольные суммы](Tests/SHA256SUMS)
