@@ -39,6 +39,23 @@ def verify_archive(path):
             raise ValueError(f"Unexpected file in {label}")
 
 
+def verify_releases(pose, name):
+    releases = ROOT / "releases"
+    archives = sorted(releases.glob(f"{pose}-v[0-9]*.zip"))
+    if pose == "Shrug":
+        if len(archives) != 1:
+            raise ValueError("Keep only the current Shrug release")
+        current, = archives
+        with ZipFile(current) as archive:
+            packed = archive.read(f"{current.stem}/{name}.tgs")
+            if packed != (ROOT / pose / f"{name}.tgs").read_bytes():
+                raise ValueError("Shrug archive differs from the current animation")
+    elif (releases / f"{pose}-v1.zip") not in archives:
+        raise ValueError(f"Missing first release for {pose}")
+    for path in archives:
+        verify_archive(path)
+
+
 def verify_seated_rig(movie):
     layers = {layer["nm"]: layer for layer in movie["layers"]}
     for name in ("Chair base", "Oxford planted", "MacBook base", "MacBook lid"):
@@ -345,9 +362,5 @@ if __name__ == "__main__":
         raise ValueError("Keep the Navy wardrobe")
     for pose, movie in MODELS:
         verify_model(ROOT / pose, movie)
-        releases = ROOT / "releases"
-        archives = set(releases.glob(f"{pose}-v[0-9]*.zip"))
-        archives.add(releases / f"{pose}-v1.zip")  # Every pose has a sealed first release.
-        for path in sorted(archives):
-            verify_archive(path)
+        verify_releases(pose, movie)
         rebuild(ROOT / pose, movie)
