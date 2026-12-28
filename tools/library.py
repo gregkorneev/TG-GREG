@@ -11,6 +11,31 @@ from check import ROOT
 SOURCE = ROOT / "library"
 OUTPUT = ROOT / "index.html"
 
+# Only shared poses need an entry. The first scene is the default outfit.
+POSE_STACKS = {"Стоя": ("Standing", "Casual")}
+
+
+def group_poses(skins):
+    """Keep each pose at its newest variant's position without renumbering exports."""
+    available = {skin["id"] for skin in skins}
+    groups = {}
+    for title, variants in POSE_STACKS.items():
+        for scene in variants:
+            if scene not in available or scene in groups:
+                raise ValueError(f"Неизвестный или повторный скин в стопке «{title}» — {scene}")
+            groups[scene] = (title, variants)
+
+    poses = []
+    seen = set()
+    for skin in skins:
+        scene = skin["id"]
+        if scene in seen:
+            continue
+        title, variants = groups.get(scene, (skin["title"], (scene,)))
+        poses.append({"title": title, "variants": variants})
+        seen.update(variants)
+    return poses
+
 
 def encoded(raw):
     return base64.b64encode(raw).decode("ascii")
@@ -74,8 +99,10 @@ def render(models):
     skins = [entry(i, pose, data) for i, (pose, data) in enumerate(models.items(), 1)]
     core = ROOT / "Standing/Source"
     icons = SOURCE / "icons"
+    skins.reverse()
     bundle = {
-        "skins": skins[::-1],
+        "skins": skins,
+        "poses": group_poses(skins),
         "wasm": encoded((core / "tlottie.nosimd.wasm").read_bytes()),
     }
     # All preview assets are local even when Safari disallows fetch on file://.
