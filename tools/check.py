@@ -390,6 +390,10 @@ def verify_shrug_rig(movie, report, digest):
         raise ValueError("Refresh the Shrug clearance report with --render")
     if {"Trousers", "Oxford L", "Oxford R"} & layers.keys():
         raise ValueError("Shrug is framed at the torso")
+    chest_min, chest_max = report["jacket"]["chest_width_px"]
+    waist_min, waist_max = report["jacket"]["waist_width_px"]
+    if not 0 < waist_min <= waist_max < chest_min <= chest_max:
+        raise ValueError("Check the jacket taper in Shrug")
     verify_parents(layers, {"Tie": "Jacket", "Pocket square": "Jacket", "Lapels": "Jacket"})
     order = {layer["nm"]: i for i, layer in enumerate(movie["layers"])}
     for side in (" L", " R"):
