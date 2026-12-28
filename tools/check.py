@@ -12,7 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
-          ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"))
+          ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"))
 
 
 def verify_manifest(manifest, read_bytes):
@@ -209,6 +209,32 @@ def verify_heart_rig(movie, report, digest):
         raise ValueError("Check the hand, silk, face clearance and small Heart preview")
 
 
+def verify_shrug_rig(movie, report, digest):
+    layers = {layer["nm"]: layer for layer in movie["layers"]}
+    if report["sha256"] != digest or report["frames"] != movie["op"]:
+        raise ValueError("Refresh the Shrug clearance report with --render")
+    if {"Trousers", "Oxford L", "Oxford R"} & layers.keys():
+        raise ValueError("Shrug is framed at the torso")
+    verify_parents(layers, {"Tie": "Jacket", "Pocket square": "Jacket", "Lapels": "Jacket"})
+    for side in (" L", " R"):
+        elbow, axis = "Orbit elbow" + side, "Orbit forearm" + side
+        palm, cuff = "Palm" + side, "Cuff" + side
+        verify_parents(layers, {
+            "Orbit arm" + side: "Jacket", elbow: "Orbit arm" + side,
+            "Shoulder" + side: elbow, axis: elbow, "Forearm" + side: axis,
+            palm: axis, cuff: axis, "Thumb" + side: palm,
+        })
+        if layers[palm]["ks"]["p"] != layers[cuff]["ks"]["p"]:
+            raise ValueError("Shrug palm and cuff must share a wrist")
+        arm = report["arms"][side.strip()]
+        if (arm["shoulder_rise_px"] < 12 or arm["hand_rise_px"] < 90
+                or arm["max_buffer_overlap_px"] or arm["min_cuff_overlap_px"] < 100
+                or arm["poster_pixels"]["32"] < 10):
+            raise ValueError("Check shoulder lift, wrist contact, face clearance and palm size")
+    if report["arms"]["L"]["highest_frame"] >= report["arms"]["R"]["highest_frame"]:
+        raise ValueError("Keep the slight delay between the two hands")
+
+
 def verify_model(folder, name):
     def read(path):
         return (folder / path).read_bytes()
@@ -243,6 +269,8 @@ def verify_model(folder, name):
         verify_casual_rig(movie)
     elif folder.name == "Heart":
         verify_heart_rig(movie, json.loads(read("Tests/Heart.json")), playback["sha256"])
+    elif folder.name == "Shrug":
+        verify_shrug_rig(movie, json.loads(read("Tests/Shrug.json")), playback["sha256"])
     print(f"{folder.name}: {count} checksums, {len(frames)} frames, {len(raw)} bytes.", flush=True)
 
 

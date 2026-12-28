@@ -145,3 +145,23 @@ SHA-256 TGS `7793fd426aeca7b4eab0b025069498d9987d85af3c3035683a9ad367dd25f3e9`
 SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 
 [Воспроизведение](../Heart/Tests/playback.json) · [After Effects](../Heart/Tests/AfterEffects.json) · [Bodymovin-TG](../Heart/Tests/Bodymovin-TG.json) · [Суммы файлов](../Heart/Tests/SHA256SUMS) · [Жест и читаемость сердца](../Heart/Tests/Heart.json)
+
+## Shrug
+
+**[Shrug/Shrug.tgs](../Shrug/Shrug.tgs)** · 22159 Б
+
+[After Effects](../Shrug/Shrug.aep) · [SVG](../Shrug/Design/Shrug.svg) · [JSON](../Shrug/Design/Shrug.json) · [PNG](../Shrug/Design/Shrug.png) · [WebP](../Shrug/Preview/Shrug.webp) · [Плеер](../Shrug/index.html) · [Shrug-v1.zip](../releases/Shrug-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 37 |
+| Контуров | 215 |
+| Минимальное поле | 12 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,87212% |
+| Максимальная средняя ошибка RGB | 0,71033 из 255 |
+
+SHA-256 TGS `b99832c4ad4f73b54d788fd345caa6ed973cbae63d74fe28386d4123c8ef86cb`
+
+[Воспроизведение](../Shrug/Tests/playback.json) · [After Effects](../Shrug/Tests/AfterEffects.json) · [Bodymovin-TG](../Shrug/Tests/Bodymovin-TG.json) · [Суммы файлов](../Shrug/Tests/SHA256SUMS) · [Плечи, кисти и манжеты](../Shrug/Tests/Shrug.json)
