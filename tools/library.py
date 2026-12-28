@@ -1,0 +1,103 @@
+"""Build the offline GREG library from the same verified exports as wiki/catalog.md."""
+import base64
+import gzip
+import json
+from html import unescape
+from pathlib import Path
+import re
+
+from check import ROOT
+
+SOURCE = ROOT / "library"
+OUTPUT = ROOT / "index.html"
+
+
+def encoded(raw):
+    return base64.b64encode(raw).decode("ascii")
+
+
+def player_text(page, pattern, fallback=""):
+    match = re.search(pattern, page, re.S)
+    if not match:
+        return fallback
+    text = unescape(re.sub(r"<[^>]+>", "", match[1]))
+    return " ".join(text.split()) or fallback
+
+
+def categories(layers):
+    rules = {
+        "В полный рост": {"Oxford L"} <= layers and "Knee in front" not in layers,
+        "В костюме": {"Tie", "Jacket"} <= layers,
+        "За работой": bool({"MacBook lid", "iPad Air"} & layers),
+        "Жесты": "Palm" in layers,
+    }
+    return [title for title, matches in rules.items() if matches]
+
+
+def entry(number, pose, item):
+    folder = ROOT / pose
+    files = item["files"]
+    name = item["name"]
+    archives = sorted(item["archives"], key=lambda path: int(Path(path).stem.rsplit("-v", 1)[1]),
+                      reverse=True)
+    for path in [*files.values(), *archives]:
+        if not (ROOT / path).is_file():
+            raise FileNotFoundError(path)
+    raw = (ROOT / files["tgs"]).read_bytes()
+    layers = json.loads(gzip.decompress(raw))["layers"]
+    page = (ROOT / files["player"]).read_text(encoding="utf-8").split("<script>", 1)[0]
+    bodymovin, = json.loads((folder / "Tests/Bodymovin-TG.json").read_bytes())
+    playback, = json.loads((folder / "Tests/playback.json").read_bytes())
+    passed = (bodymovin["passed_layer_checks"] and bodymovin["official_compressor_bytes"] == len(raw)
+              and not playback["blank"] and item["min_margin_px"] > 0
+              and item["min_alpha_iou"] >= .99 and item["max_rgb_mae"] < 1)
+    poster = folder / "Tests" / f"TGS-{name}-000.png"
+    return {
+        "id": pose,
+        "number": number,
+        "name": name,
+        "title": player_text(page, r"<h1\b[^>]*>(.*?)</h1>", name),
+        "action": player_text(page, r"<h2\b[^>]*>(.*?)</h2>"),
+        "description": player_text(page, r'<p class="sub">(.*?)</p>', name),
+        "categories": categories({layer["nm"] for layer in layers}),
+        "files": files,
+        "archives": archives,
+        "passed": passed,
+        "gradients": playback["gradients"],
+        **{key: item[key] for key in ("width", "height", "frames", "fps", "layers", "paths", "bytes")},
+        "data": encoded(raw),
+        "poster": encoded(poster.read_bytes()),
+    }
+
+
+def render(models):
+    skins = [entry(i, pose, data) for i, (pose, data) in enumerate(models.items(), 1)]
+    core = ROOT / "Standing/Source"
+    icons = SOURCE / "icons"
+    bundle = {
+        "skins": skins[::-1],
+        "wasm": encoded((core / "tlottie.nosimd.wasm").read_bytes()),
+    }
+    # All preview assets are local even when Safari disallows fetch on file://.
+    template = (SOURCE / "template.html").read_text(encoding="utf-8")
+    values = {
+        "base": (ROOT / "DurovLab/report/style.css").read_text(encoding="utf-8"),
+        "css": (SOURCE / "style.css").read_text(encoding="utf-8"),
+        "js": (SOURCE / "player.js").read_text(encoding="utf-8"),
+        "catalog": json.dumps(bundle, ensure_ascii=False, indent=1).replace("<", "\\u003c"),
+        "licenses": "\n".join(p.read_text(encoding="utf-8") for p in
+                              (core / "LICENSE-tlottie", icons / "LICENSE")),
+    }
+    for icon in sorted(icons.glob("*.svg")):
+        values[icon.stem] = "data:image/svg+xml;base64," + encoded(icon.read_bytes())
+    return re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], template)
+
+
+def sync(models, write):
+    expected = render(models).encode("utf-8")
+    if OUTPUT.is_file() and OUTPUT.read_bytes() == expected:
+        return
+    if not write:
+        raise ValueError("Библиотека скинов устарела. Запустите make library.")
+    OUTPUT.write_bytes(expected)
+    print(f"Библиотека обновлена. Скинов — {len(models)}.")

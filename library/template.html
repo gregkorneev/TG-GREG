@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self' file:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>Библиотека скинов · TG-GREG</title>
+<style>
+{{base}}
+{{css}}
+</style>
+</head>
+<body id="top">
+<header>
+  <nav class="wrap" aria-label="Навигация">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>TG-GREG</a>
+    <a href="#view">Просмотр</a>
+    <a href="#collection">Каталог</a>
+    <a href="#sizes">Масштаб</a>
+    <a id="download" class="major" download>Скачать TGS <img src="{{Download}}" alt=""></a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div class="kicker">Локальная коллекция &nbsp; / &nbsp; Telegram Custom Emoji</div>
+    <h1>Библиотека скинов</h1>
+    <p>Выберите образ GREG, чтобы посмотреть анимацию по кадрам, проверить её на разных фонах и скачать TGS для Telegram.</p>
+  </div>
+  <noscript>Для просмотра библиотеки включите JavaScript в браузере.</noscript>
+  <section class="viewer" id="view" aria-label="Просмотр скина">
+    <div class="screen">
+      <div class="stage" id="stage" data-bg="dark">
+        <span class="kicker" id="badge"></span>
+        <div class="surface" role="group" aria-label="Фон">
+          <button data-bg="dark" aria-label="Тёмный фон" title="Тёмный фон" aria-pressed="true"></button>
+          <button data-bg="light" aria-label="Светлый фон" title="Светлый фон" aria-pressed="false"></button>
+          <button data-bg="grid" aria-label="Прозрачность" title="Прозрачность" aria-pressed="false"></button>
+        </div>
+        <canvas id="image" width="512" height="512" hidden></canvas>
+        <img id="fallback" alt="">
+      </div>
+      <div class="controls" id="transport">
+        <button id="play" aria-label="Воспроизвести" title="Воспроизвести" disabled>
+          <img id="start" src="{{Play}}" alt=""><img id="pause" src="{{Pause}}" alt="" hidden>
+        </button>
+        <button id="prev" aria-label="Кадр назад" title="Кадр назад" disabled><img src="{{ChevronLeft}}" alt=""></button>
+        <input id="timeline" type="range" aria-label="Кадр" min="0" max="179" value="0" disabled>
+        <button id="next" aria-label="Кадр вперёд" title="Кадр вперёд" disabled><img src="{{ChevronRight}}" alt=""></button>
+        <output id="counter" for="timeline" aria-live="off"></output>
+        <select id="speed" aria-label="Скорость" disabled>
+          <option value=".25">¼×</option><option value=".5">½×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+      </div>
+      <p id="warning" role="status" hidden></p>
+    </div>
+    <div class="info">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="kicker blue" id="label"></div>
+        <h2 id="title"></h2>
+        <p id="description"></p>
+      </div>
+      <div id="facts" class="facts"></div>
+      <div id="check" class="status"><img src="{{Check}}" alt=""><span></span></div>
+      <div class="links" id="links" role="group" aria-label="Файлы скина"></div>
+      <div class="picks" id="picks" role="group" aria-label="Быстрый выбор скина"></div>
+    </div>
+  </section>
+  <p class="note">Пробел запускает анимацию и ставит её на паузу. Стрелки влево и вправо переключают кадры.</p>
+  <section class="block" id="collection" aria-labelledby="catalog-title">
+    <div class="kicker">01 &nbsp; / &nbsp; Каталог</div>
+    <h2 id="catalog-title">Все скины</h2>
+    <div class="toolbar search">
+      <label><img src="{{Search}}" alt=""><input id="query" type="search" placeholder="Название, действие или номер" aria-label="Поиск по каталогу"></label>
+      <select id="filter" aria-label="Фильтр по образу"><option value="">Все образы</option></select>
+      <output id="total" aria-live="polite"></output>
+    </div>
+    <div id="tiles" class="tiles" role="group" aria-label="Миниатюры"></div>
+    <div id="empty" hidden>Скинов по этому запросу нет. <button id="clear">Сбросить фильтры</button></div>
+  </section>
+  <section class="block" id="sizes" aria-labelledby="sizes-title">
+    <div class="kicker">02 &nbsp; / &nbsp; Масштаб</div>
+    <h2 id="sizes-title">Размер эмодзи</h2>
+    <div class="size-bar"><p id="size-name"></p><button id="motion" disabled>Воспроизвести</button></div>
+    <div id="samples" class="samples"></div>
+  </section>
+</main>
+<footer class="wrap"><a href="#top">Наверх <img src="{{ArrowUp}}" alt=""></a>Локальный просмотр через <a href="Standing/Source/LICENSE-tlottie">tlottie WASM</a></footer>
+<script type="application/json" id="catalog">
+{{catalog}}
+</script>
+<script>
+{{js}}
+</script>
+<!--
+{{licenses}}
+-->
+</body>
+</html>
