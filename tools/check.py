@@ -170,6 +170,8 @@ def verify_flex_rig(movie, report, digest):
     overlaps = report["min_overlap_px"]
     if any(overlaps[j] < 1 for j in ("wrist", "elbow", "sleeve", "hip_arm", "neck")):
         raise ValueError("Disconnected joint in Flex")
+    if report["poster_arm_area_ratio"] > 2.2:
+        raise ValueError("Raised arm too large relative to the resting arm in Flex")
     if report["fist_gap_min_px"] < 8 or report["poster_fist_px_at_32"] < 16:
         raise ValueError("Check the fist silhouette and clearance in Flex")
     if report["fist_travel_y_px"] < 90 or report["max_step_px"] > 16 or report["seam_step_px"] > 1:

@@ -13,5 +13,5 @@ import rig
 
 rig.OUT = ROOT
 rig.UNIT = .682
-rig.CX, rig.CY = 713, 449
+rig.CX, rig.CY = 688, 449
 NAME = "Flex"

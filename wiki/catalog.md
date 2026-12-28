@@ -248,9 +248,9 @@ SHA-256 TGS `53660fa8998cdc025d0e956a0ec712778ed4dbe0fc7c773aad00cbc3df84663b`
 
 ## Flex
 
-**[Poses/Flex/Flex.tgs](../Poses/Flex/Flex.tgs)** · 21624 Б
+**[Poses/Flex/Flex.tgs](../Poses/Flex/Flex.tgs)** · 21699 Б
 
-[After Effects](../Poses/Flex/Flex.aep) · [SVG](../Poses/Flex/Design/Flex.svg) · [JSON](../Poses/Flex/Design/Flex.json) · [PNG](../Poses/Flex/Design/Flex.png) · [WebP](../Poses/Flex/Preview/Flex.webp) · [Плеер](../Poses/Flex/index.html) · [Flex-v1.zip](../releases/Flex-v1.zip)
+[After Effects](../Poses/Flex/Flex.aep) · [SVG](../Poses/Flex/Design/Flex.svg) · [JSON](../Poses/Flex/Design/Flex.json) · [PNG](../Poses/Flex/Design/Flex.png) · [WebP](../Poses/Flex/Preview/Flex.webp) · [Плеер](../Poses/Flex/index.html) · [Flex-v1.zip](../releases/Flex-v1.zip) · [Flex-v2.zip](../releases/Flex-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -258,10 +258,10 @@ SHA-256 TGS `53660fa8998cdc025d0e956a0ec712778ed4dbe0fc7c773aad00cbc3df84663b`
 | Цикл | 180 кадров · 60 кадров/с · 3 с |
 | Слоёв | 25 |
 | Контуров | 161 |
-| Минимальное поле | 27 пикселей |
-| Минимальный IoU силуэтов в AE и tlottie | 99,86170% |
-| Максимальная средняя ошибка RGB | 0,75561 из 255 |
+| Минимальное поле | 42 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,85378% |
+| Максимальная средняя ошибка RGB | 0,68085 из 255 |
 
-SHA-256 TGS `e70e5246df6137ff3ccfcd2599aea3bc595a8e516d6a1b6cba7ce0a50c2a9ba7`
+SHA-256 TGS `31f95af0ddb219ac21175e9becaafbcb2a2b71db0f99d678952558eda277cd6f`
 
 [Воспроизведение](../Poses/Flex/Tests/playback.json) · [After Effects](../Poses/Flex/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Flex/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Flex/Tests/SHA256SUMS) · [Кулак и бицепс](../Poses/Flex/Tests/Flex.json)

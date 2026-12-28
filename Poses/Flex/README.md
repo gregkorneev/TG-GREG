@@ -15,10 +15,10 @@
 
 ## Правка и сборка
 
-[flex.py](Source/flex.py) задаёт углы плеча, предплечья и кисти и форму бицепса. [outfit.py](Source/outfit.py) отвечает за поло, корпус и вторую руку. [performance.py](Source/performance.py) управляет головой и мимикой.
+В [flex.py](Source/flex.py) таблица `POSES` задаёт углы руки и напряжение бицепса. В версии 2 плечо короче, а предплечье и кулак уменьшены вместе. `UPPER_SCALE` масштабирует бицепс от края рукава и сдвигает локоть. `FOREARM_SCALE` задаёт пропорции предплечья и кисти. [outfit.py](Source/outfit.py) отвечает за поло, корпус и вторую руку. [performance.py](Source/performance.py) управляет головой и мимикой.
 
 Из этой папки запустите `python3 -B Source/export.py` с установленным Node.js. Команда обновит TGS, JSON, SVG и плеер. В репозитории общие модули берутся из соседних сцен, в ZIP они собраны в `Source/Base`.
 
-Для выпуска выполните `python3 -B Source/export.py --adobe --render --compare`. Понадобятся py-aep, NumPy, Pillow, модуль render из DurovLab/tools с tlottie и rlottie в пути импорта Python, а также After Effects с aerender. [Проверка жеста](Source/check_flex.py) измеряет перекрытие контуров, расстояние от кулака до головы и перемещение кулака на стыке цикла.
+Для выпуска выполните `python3 -B Source/export.py --adobe --render --compare`. Понадобятся py-aep, NumPy, Pillow, модуль render из DurovLab/tools с tlottie и rlottie в пути импорта Python, а также After Effects с aerender. [Проверка жеста](Source/check_flex.py) сравнивает площади силуэтов рук в первом кадре и измеряет перекрытие контуров, расстояние от кулака до головы и перемещение кулака на стыке цикла.
 
 [Жест](Tests/Flex.json) · [Bodymovin-TG](Tests/Bodymovin-TG.json) · [Воспроизведение](Tests/playback.json) · [Сверка с After Effects](Tests/AfterEffects.json) · [Контрольные суммы](Tests/SHA256SUMS)
