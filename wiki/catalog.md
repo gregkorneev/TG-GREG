@@ -125,3 +125,23 @@ SHA-256 TGS `e8571de4ff46e4ce52a8a26ee86bb1380f41f38307295eac95f8593e40fb2d0c`
 SHA-256 TGS `7793fd426aeca7b4eab0b025069498d9987d85af3c3035683a9ad367dd25f3e9`
 
 [Воспроизведение](../Casual/Tests/playback.json) · [After Effects](../Casual/Tests/AfterEffects.json) · [Bodymovin-TG](../Casual/Tests/Bodymovin-TG.json) · [Суммы файлов](../Casual/Tests/SHA256SUMS)
+
+## Heart
+
+**[Heart/Heart.tgs](../Heart/Heart.tgs)** · 40668 Б
+
+[After Effects](../Heart/Heart.aep) · [SVG](../Heart/Design/Heart.svg) · [JSON](../Heart/Design/Heart.json) · [PNG](../Heart/Design/Heart.png) · [WebP](../Heart/Preview/Heart.webp) · [Плеер](../Heart/index.html) · [Heart-v1.zip](../releases/Heart-v1.zip)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 40 |
+| Контуров | 258 |
+| Минимальное поле | 12 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,81246% |
+| Максимальная средняя ошибка RGB | 0,56032 из 255 |
+
+SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
+
+[Воспроизведение](../Heart/Tests/playback.json) · [After Effects](../Heart/Tests/AfterEffects.json) · [Bodymovin-TG](../Heart/Tests/Bodymovin-TG.json) · [Суммы файлов](../Heart/Tests/SHA256SUMS) · [Жест и читаемость сердца](../Heart/Tests/Heart.json)

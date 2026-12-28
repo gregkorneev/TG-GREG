@@ -5,6 +5,7 @@ Holiday/** -text
 Like/** -text
 Tablet/** -text
 Casual/** -text
+Heart/** -text
 DurovLab/** -text
 *.aep binary
 *.tgs binary
@@ -25,6 +26,7 @@ Holiday/index.html whitespace=-blank-at-eof
 Like/index.html whitespace=-blank-at-eof
 Tablet/index.html whitespace=-blank-at-eof
 Casual/index.html whitespace=-blank-at-eof
+Heart/index.html whitespace=-blank-at-eof
 Standing/Source/telegram/** -whitespace
 DurovLab/sources/validator/** -whitespace
 DurovLab/sources/COPYING-rlottie -whitespace

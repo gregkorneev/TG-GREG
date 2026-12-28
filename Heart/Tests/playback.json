@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Heart",
+    "bytes": 40668,
+    "sha256": "8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8",
+    "frames": 180,
+    "rate": 60,
+    "layers": 40,
+    "paths": 258,
+    "animated_paths": 72,
+    "gradients": 110,
+    "minimum_margin": 12,
+    "blank": 0,
+    "distinct_frames": 180,
+    "cross_mean": 0.38917990260654023,
+    "largest_cross_difference": 0.4496002197265625,
+    "seam": 0.11726570129394531,
+    "p95_delta": 2.0138054847717273
+  }
+]

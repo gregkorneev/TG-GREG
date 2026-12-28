@@ -75,7 +75,7 @@ def markdown(models):
         error = f"{data['max_rgb_mae']:.5f}".replace(".", ",")
         lines.extend([
             "",
-            f"## {pose} · {data['name']}",
+            f"## {pose}" if pose == data["name"] else f"## {pose} · {data['name']}",
             "",
             f"**[{tgs}](../{tgs})** · {data['bytes']} Б",
             "",
@@ -99,6 +99,8 @@ def markdown(models):
             f"[Bodymovin-TG](../{pose}/Tests/Bodymovin-TG.json) · "
             f"[Суммы файлов](../{pose}/Tests/SHA256SUMS)",
         ])
+        if pose == "Heart":
+            lines[-1] += " · [Жест и читаемость сердца](../Heart/Tests/Heart.json)"
     return "\n".join(lines) + "\n"
 
 

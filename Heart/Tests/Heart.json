@@ -1,0 +1,31 @@
+{
+  "sha256": "8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8",
+  "frames": 180,
+  "poster": {
+    "32": {
+      "width": 8,
+      "height": 7,
+      "red_pixels": 38
+    },
+    "64": {
+      "width": 15,
+      "height": 13,
+      "red_pixels": 143
+    },
+    "100": {
+      "width": 24,
+      "height": 22,
+      "red_pixels": 347
+    },
+    "512": {
+      "width": 123,
+      "height": 111,
+      "red_pixels": 9021
+    }
+  },
+  "min_hover_gap_px": 6,
+  "min_grip_overlap_px": 69,
+  "min_visible_pocket_px": 102,
+  "max_face_overlap_px": 0,
+  "max_alpha_outside_silk": 1
+}
