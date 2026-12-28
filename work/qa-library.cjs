@@ -84,6 +84,8 @@ async function check() {
       }))
       const paths = await at('#links a').evaluateAll(links => links.map(a => a.getAttribute('href')))
       const {player, ...assets} = skin.files
+      assert.equal(player, 'Poses/' + skin.id + '/index.html')
+      assert.ok(Object.values(skin.files).every(file => file.startsWith('Poses/' + skin.id + '/')))
       assert.deepEqual(paths.sort(), [...Object.values(assets), ...skin.archives].sort())
       assert.ok(paths.every(name => fs.existsSync(path.join(root,name))))
       const raw = fs.readFileSync(path.join(root, skin.files.tgs))

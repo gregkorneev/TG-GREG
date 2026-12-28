@@ -10,13 +10,15 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+POSES_DIR = ROOT / "Poses"
+SHARED = POSES_DIR / "Standing/Source"
 MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
           ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
           ("MacBook", "MacBookProSilver"))
 
 # These pose-specific helpers are included alongside Standing in standalone builds.
-EXTRA_SOURCES = {"MacBook": (ROOT / "Tablet/Source/reader.py",)}
+EXTRA_SOURCES = {"MacBook": (POSES_DIR / "Tablet/Source/reader.py",)}
 
 
 def verify_manifest(manifest, read_bytes):
@@ -48,7 +50,7 @@ def verify_releases(pose, name):
         current, = archives
         with ZipFile(current) as archive:
             packed = archive.read(f"{current.stem}/{name}.tgs")
-            if packed != (ROOT / pose / f"{name}.tgs").read_bytes():
+            if packed != (POSES_DIR / pose / f"{name}.tgs").read_bytes():
                 raise ValueError("Shrug archive differs from the current animation")
     elif (releases / f"{pose}-v1.zip") not in archives:
         raise ValueError(f"Missing first release for {pose}")
@@ -340,7 +342,7 @@ def rebuild(folder, name):
         for subdir in ("Design", "Tests"):
             (dest / subdir).mkdir()
         if (folder / "Source/export.py").is_file():
-            shutil.copytree(ROOT / "Standing/Source", dest / "Source/Base")
+            shutil.copytree(SHARED, dest / "Source/Base")
             for source in EXTRA_SOURCES.get(folder.name, ()):
                 shutil.copyfile(source, dest / "Source/Base" / source.name)
             scripts = ("export.py",)
@@ -357,10 +359,11 @@ def rebuild(folder, name):
 
 
 if __name__ == "__main__":
-    wardrobe = json.loads((ROOT / "Standing/Source/wardrobe.json").read_bytes())
+    wardrobe = json.loads((SHARED / "wardrobe.json").read_bytes())
     if set(wardrobe) != {"Navy"}:
         raise ValueError("Keep the Navy wardrobe")
     for pose, movie in MODELS:
-        verify_model(ROOT / pose, movie)
+        folder = POSES_DIR / pose
+        verify_model(folder, movie)
         verify_releases(pose, movie)
-        rebuild(ROOT / pose, movie)
+        rebuild(folder, movie)

@@ -8,9 +8,9 @@
 
 ## Standing · Navy
 
-**[Standing/Navy.tgs](../Standing/Navy.tgs)** · 23359 Б
+**[Poses/Standing/Navy.tgs](../Poses/Standing/Navy.tgs)** · 23359 Б
 
-[After Effects](../Standing/Standing.aep) · [SVG](../Standing/Design/Navy.svg) · [JSON](../Standing/Design/Navy.json) · [PNG](../Standing/Design/Navy.png) · [WebP](../Standing/Preview/Navy.webp) · [Плеер](../Standing/index.html) · [Standing-v1.zip](../releases/Standing-v1.zip)
+[After Effects](../Poses/Standing/Standing.aep) · [SVG](../Poses/Standing/Design/Navy.svg) · [JSON](../Poses/Standing/Design/Navy.json) · [PNG](../Poses/Standing/Design/Navy.png) · [WebP](../Poses/Standing/Preview/Navy.webp) · [Плеер](../Poses/Standing/index.html) · [Standing-v1.zip](../releases/Standing-v1.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -24,13 +24,13 @@
 
 SHA-256 TGS `0c7c58bb13c0494904bbf3e69e883eacd999e234a9a0b2197fc645f6d40a1903`
 
-[Воспроизведение](../Standing/Tests/playback.json) · [After Effects](../Standing/Tests/AfterEffects.json) · [Bodymovin-TG](../Standing/Tests/Bodymovin-TG.json) · [Суммы файлов](../Standing/Tests/SHA256SUMS)
+[Воспроизведение](../Poses/Standing/Tests/playback.json) · [After Effects](../Poses/Standing/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Standing/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Standing/Tests/SHA256SUMS)
 
 ## Seated · Laptop
 
-**[Seated/Laptop.tgs](../Seated/Laptop.tgs)** · 34321 Б
+**[Poses/Seated/Laptop.tgs](../Poses/Seated/Laptop.tgs)** · 34321 Б
 
-[After Effects](../Seated/Seated.aep) · [SVG](../Seated/Design/Laptop.svg) · [JSON](../Seated/Design/Laptop.json) · [PNG](../Seated/Design/Laptop.png) · [WebP](../Seated/Preview/Laptop.webp) · [Плеер](../Seated/index.html) · [Seated-v1.zip](../releases/Seated-v1.zip)
+[After Effects](../Poses/Seated/Seated.aep) · [SVG](../Poses/Seated/Design/Laptop.svg) · [JSON](../Poses/Seated/Design/Laptop.json) · [PNG](../Poses/Seated/Design/Laptop.png) · [WebP](../Poses/Seated/Preview/Laptop.webp) · [Плеер](../Poses/Seated/index.html) · [Seated-v1.zip](../releases/Seated-v1.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -44,13 +44,13 @@ SHA-256 TGS `0c7c58bb13c0494904bbf3e69e883eacd999e234a9a0b2197fc645f6d40a1903`
 
 SHA-256 TGS `19bcf10ea35230ff8124b418f684a66da4e6e3d948a04d2b5833fcbc1bb398f0`
 
-[Воспроизведение](../Seated/Tests/playback.json) · [After Effects](../Seated/Tests/AfterEffects.json) · [Bodymovin-TG](../Seated/Tests/Bodymovin-TG.json) · [Суммы файлов](../Seated/Tests/SHA256SUMS)
+[Воспроизведение](../Poses/Seated/Tests/playback.json) · [After Effects](../Poses/Seated/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Seated/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Seated/Tests/SHA256SUMS)
 
 ## Holiday · Santa
 
-**[Holiday/Santa.tgs](../Holiday/Santa.tgs)** · 30704 Б
+**[Poses/Holiday/Santa.tgs](../Poses/Holiday/Santa.tgs)** · 30704 Б
 
-[After Effects](../Holiday/Holiday.aep) · [SVG](../Holiday/Design/Santa.svg) · [JSON](../Holiday/Design/Santa.json) · [PNG](../Holiday/Design/Santa.png) · [WebP](../Holiday/Preview/Santa.webp) · [Плеер](../Holiday/index.html) · [Holiday-v1.zip](../releases/Holiday-v1.zip) · [Holiday-v2.zip](../releases/Holiday-v2.zip)
+[After Effects](../Poses/Holiday/Holiday.aep) · [SVG](../Poses/Holiday/Design/Santa.svg) · [JSON](../Poses/Holiday/Design/Santa.json) · [PNG](../Poses/Holiday/Design/Santa.png) · [WebP](../Poses/Holiday/Preview/Santa.webp) · [Плеер](../Poses/Holiday/index.html) · [Holiday-v1.zip](../releases/Holiday-v1.zip) · [Holiday-v2.zip](../releases/Holiday-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -64,13 +64,13 @@ SHA-256 TGS `19bcf10ea35230ff8124b418f684a66da4e6e3d948a04d2b5833fcbc1bb398f0`
 
 SHA-256 TGS `9f24cd66de1ab551d5b63bbbe2fdf928860e0a8065845c5eb58cf8bed8e5c957`
 
-[Воспроизведение](../Holiday/Tests/playback.json) · [After Effects](../Holiday/Tests/AfterEffects.json) · [Bodymovin-TG](../Holiday/Tests/Bodymovin-TG.json) · [Суммы файлов](../Holiday/Tests/SHA256SUMS)
+[Воспроизведение](../Poses/Holiday/Tests/playback.json) · [After Effects](../Poses/Holiday/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Holiday/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Holiday/Tests/SHA256SUMS)
 
 ## Like · ThumbsUp
 
-**[Like/ThumbsUp.tgs](../Like/ThumbsUp.tgs)** · 29731 Б
+**[Poses/Like/ThumbsUp.tgs](../Poses/Like/ThumbsUp.tgs)** · 29731 Б
 
-[After Effects](../Like/Like.aep) · [SVG](../Like/Design/ThumbsUp.svg) · [JSON](../Like/Design/ThumbsUp.json) · [PNG](../Like/Design/ThumbsUp.png) · [WebP](../Like/Preview/ThumbsUp.webp) · [Плеер](../Like/index.html) · [Like-v1.zip](../releases/Like-v1.zip)
+[After Effects](../Poses/Like/Like.aep) · [SVG](../Poses/Like/Design/ThumbsUp.svg) · [JSON](../Poses/Like/Design/ThumbsUp.json) · [PNG](../Poses/Like/Design/ThumbsUp.png) · [WebP](../Poses/Like/Preview/ThumbsUp.webp) · [Плеер](../Poses/Like/index.html) · [Like-v1.zip](../releases/Like-v1.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -84,13 +84,13 @@ SHA-256 TGS `9f24cd66de1ab551d5b63bbbe2fdf928860e0a8065845c5eb58cf8bed8e5c957`
 
 SHA-256 TGS `d42a73bcd087fb5e3e9fdc9916a40b66e111740f9094d36a9191961ee86a3252`
 
-[Воспроизведение](../Like/Tests/playback.json) · [After Effects](../Like/Tests/AfterEffects.json) · [Bodymovin-TG](../Like/Tests/Bodymovin-TG.json) · [Суммы файлов](../Like/Tests/SHA256SUMS)
+[Воспроизведение](../Poses/Like/Tests/playback.json) · [After Effects](../Poses/Like/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Like/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Like/Tests/SHA256SUMS)
 
 ## Tablet · iPadAir
 
-**[Tablet/iPadAir.tgs](../Tablet/iPadAir.tgs)** · 19172 Б
+**[Poses/Tablet/iPadAir.tgs](../Poses/Tablet/iPadAir.tgs)** · 19172 Б
 
-[After Effects](../Tablet/Tablet.aep) · [SVG](../Tablet/Design/iPadAir.svg) · [JSON](../Tablet/Design/iPadAir.json) · [PNG](../Tablet/Design/iPadAir.png) · [WebP](../Tablet/Preview/iPadAir.webp) · [Плеер](../Tablet/index.html) · [Tablet-v1.zip](../releases/Tablet-v1.zip)
+[After Effects](../Poses/Tablet/Tablet.aep) · [SVG](../Poses/Tablet/Design/iPadAir.svg) · [JSON](../Poses/Tablet/Design/iPadAir.json) · [PNG](../Poses/Tablet/Design/iPadAir.png) · [WebP](../Poses/Tablet/Preview/iPadAir.webp) · [Плеер](../Poses/Tablet/index.html) · [Tablet-v1.zip](../releases/Tablet-v1.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -104,13 +104,13 @@ SHA-256 TGS `d42a73bcd087fb5e3e9fdc9916a40b66e111740f9094d36a9191961ee86a3252`
 
 SHA-256 TGS `e8571de4ff46e4ce52a8a26ee86bb1380f41f38307295eac95f8593e40fb2d0c`
 
-[Воспроизведение](../Tablet/Tests/playback.json) · [After Effects](../Tablet/Tests/AfterEffects.json) · [Bodymovin-TG](../Tablet/Tests/Bodymovin-TG.json) · [Суммы файлов](../Tablet/Tests/SHA256SUMS)
+[Воспроизведение](../Poses/Tablet/Tests/playback.json) · [After Effects](../Poses/Tablet/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Tablet/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Tablet/Tests/SHA256SUMS)
 
 ## Casual · Burgundy
 
-**[Casual/Burgundy.tgs](../Casual/Burgundy.tgs)** · 24953 Б
+**[Poses/Casual/Burgundy.tgs](../Poses/Casual/Burgundy.tgs)** · 24953 Б
 
-[After Effects](../Casual/Casual.aep) · [SVG](../Casual/Design/Burgundy.svg) · [JSON](../Casual/Design/Burgundy.json) · [PNG](../Casual/Design/Burgundy.png) · [WebP](../Casual/Preview/Burgundy.webp) · [Плеер](../Casual/index.html) · [Casual-v1.zip](../releases/Casual-v1.zip)
+[After Effects](../Poses/Casual/Casual.aep) · [SVG](../Poses/Casual/Design/Burgundy.svg) · [JSON](../Poses/Casual/Design/Burgundy.json) · [PNG](../Poses/Casual/Design/Burgundy.png) · [WebP](../Poses/Casual/Preview/Burgundy.webp) · [Плеер](../Poses/Casual/index.html) · [Casual-v1.zip](../releases/Casual-v1.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -124,13 +124,13 @@ SHA-256 TGS `e8571de4ff46e4ce52a8a26ee86bb1380f41f38307295eac95f8593e40fb2d0c`
 
 SHA-256 TGS `7793fd426aeca7b4eab0b025069498d9987d85af3c3035683a9ad367dd25f3e9`
 
-[Воспроизведение](../Casual/Tests/playback.json) · [After Effects](../Casual/Tests/AfterEffects.json) · [Bodymovin-TG](../Casual/Tests/Bodymovin-TG.json) · [Суммы файлов](../Casual/Tests/SHA256SUMS)
+[Воспроизведение](../Poses/Casual/Tests/playback.json) · [After Effects](../Poses/Casual/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Casual/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Casual/Tests/SHA256SUMS)
 
 ## Heart
 
-**[Heart/Heart.tgs](../Heart/Heart.tgs)** · 40668 Б
+**[Poses/Heart/Heart.tgs](../Poses/Heart/Heart.tgs)** · 40668 Б
 
-[After Effects](../Heart/Heart.aep) · [SVG](../Heart/Design/Heart.svg) · [JSON](../Heart/Design/Heart.json) · [PNG](../Heart/Design/Heart.png) · [WebP](../Heart/Preview/Heart.webp) · [Плеер](../Heart/index.html) · [Heart-v1.zip](../releases/Heart-v1.zip)
+[After Effects](../Poses/Heart/Heart.aep) · [SVG](../Poses/Heart/Design/Heart.svg) · [JSON](../Poses/Heart/Design/Heart.json) · [PNG](../Poses/Heart/Design/Heart.png) · [WebP](../Poses/Heart/Preview/Heart.webp) · [Плеер](../Poses/Heart/index.html) · [Heart-v1.zip](../releases/Heart-v1.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -144,13 +144,13 @@ SHA-256 TGS `7793fd426aeca7b4eab0b025069498d9987d85af3c3035683a9ad367dd25f3e9`
 
 SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 
-[Воспроизведение](../Heart/Tests/playback.json) · [After Effects](../Heart/Tests/AfterEffects.json) · [Bodymovin-TG](../Heart/Tests/Bodymovin-TG.json) · [Суммы файлов](../Heart/Tests/SHA256SUMS) · [Жест и читаемость сердца](../Heart/Tests/Heart.json)
+[Воспроизведение](../Poses/Heart/Tests/playback.json) · [After Effects](../Poses/Heart/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Heart/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Heart/Tests/SHA256SUMS) · [Жест и читаемость сердца](../Poses/Heart/Tests/Heart.json)
 
 ## Shrug
 
-**[Shrug/Shrug.tgs](../Shrug/Shrug.tgs)** · 45418 Б
+**[Poses/Shrug/Shrug.tgs](../Poses/Shrug/Shrug.tgs)** · 45418 Б
 
-[After Effects](../Shrug/Shrug.aep) · [SVG](../Shrug/Design/Shrug.svg) · [JSON](../Shrug/Design/Shrug.json) · [PNG](../Shrug/Design/Shrug.png) · [WebP](../Shrug/Preview/Shrug.webp) · [Плеер](../Shrug/index.html) · [Shrug-v2.zip](../releases/Shrug-v2.zip)
+[After Effects](../Poses/Shrug/Shrug.aep) · [SVG](../Poses/Shrug/Design/Shrug.svg) · [JSON](../Poses/Shrug/Design/Shrug.json) · [PNG](../Poses/Shrug/Design/Shrug.png) · [WebP](../Poses/Shrug/Preview/Shrug.webp) · [Плеер](../Poses/Shrug/index.html) · [Shrug-v2.zip](../releases/Shrug-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -164,13 +164,13 @@ SHA-256 TGS `8e24657ded30fb8b9588884d868e399004083dfb424126ead9ff01a41b65c5f8`
 
 SHA-256 TGS `26192fe1e513690fce16f33d37130243cd9256b747c0aff74eb0efd9e63eb9f2`
 
-[Воспроизведение](../Shrug/Tests/playback.json) · [After Effects](../Shrug/Tests/AfterEffects.json) · [Bodymovin-TG](../Shrug/Tests/Bodymovin-TG.json) · [Суммы файлов](../Shrug/Tests/SHA256SUMS) · [Плечи, кисти и манжеты](../Shrug/Tests/Shrug.json)
+[Воспроизведение](../Poses/Shrug/Tests/playback.json) · [After Effects](../Poses/Shrug/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/Shrug/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/Shrug/Tests/SHA256SUMS) · [Плечи, кисти и манжеты](../Poses/Shrug/Tests/Shrug.json)
 
 ## MacBook · MacBookProSilver
 
-**[MacBook/MacBookProSilver.tgs](../MacBook/MacBookProSilver.tgs)** · 15746 Б
+**[Poses/MacBook/MacBookProSilver.tgs](../Poses/MacBook/MacBookProSilver.tgs)** · 15746 Б
 
-[After Effects](../MacBook/MacBook.aep) · [SVG](../MacBook/Design/MacBookProSilver.svg) · [JSON](../MacBook/Design/MacBookProSilver.json) · [PNG](../MacBook/Design/MacBookProSilver.png) · [WebP](../MacBook/Preview/MacBookProSilver.webp) · [Плеер](../MacBook/index.html) · [MacBook-v1.zip](../releases/MacBook-v1.zip)
+[After Effects](../Poses/MacBook/MacBook.aep) · [SVG](../Poses/MacBook/Design/MacBookProSilver.svg) · [JSON](../Poses/MacBook/Design/MacBookProSilver.json) · [PNG](../Poses/MacBook/Design/MacBookProSilver.png) · [WebP](../Poses/MacBook/Preview/MacBookProSilver.webp) · [Плеер](../Poses/MacBook/index.html) · [MacBook-v1.zip](../releases/MacBook-v1.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -184,4 +184,4 @@ SHA-256 TGS `26192fe1e513690fce16f33d37130243cd9256b747c0aff74eb0efd9e63eb9f2`
 
 SHA-256 TGS `9c8e3726d26f1410405eb803274a954a40dec12f9ed466d784cb508aa24127c6`
 
-[Воспроизведение](../MacBook/Tests/playback.json) · [After Effects](../MacBook/Tests/AfterEffects.json) · [Bodymovin-TG](../MacBook/Tests/Bodymovin-TG.json) · [Суммы файлов](../MacBook/Tests/SHA256SUMS) · [Крышка, мимика и наушники](../MacBook/Tests/MacBook.json)
+[Воспроизведение](../Poses/MacBook/Tests/playback.json) · [After Effects](../Poses/MacBook/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/MacBook/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/MacBook/Tests/SHA256SUMS) · [Крышка, мимика и наушники](../Poses/MacBook/Tests/MacBook.json)

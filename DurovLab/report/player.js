@@ -169,7 +169,7 @@ if (typeof study === 'undefined') {
   const note = byId('view').nextElementSibling
   note.replaceChildren(
     'Каталог и сравнение рендеров доступны с локальной коллекцией. ',
-    link('Смотреть готового персонажа', '../Standing/index.html'))
+    link('Смотреть готового персонажа', '../Poses/Standing/index.html'))
   byId('view').remove()
   byId('compare').replaceChildren(link('Данные сравнения с After Effects', 'analysis/adobe.json'))
   byId('collection').replaceChildren(link('Каталог из 112 эмодзи в CSV', 'analysis/catalog.csv'))

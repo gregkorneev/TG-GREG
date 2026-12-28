@@ -1,13 +1,5 @@
 # Preserve exact bytes of the verified exports, research tables and vendor files.
-Standing/** -text
-Seated/** -text
-Holiday/** -text
-Like/** -text
-Tablet/** -text
-Casual/** -text
-Heart/** -text
-Shrug/** -text
-MacBook/** -text
+Poses/** -text
 DurovLab/** -text
 /index.html -text -diff
 *.aep binary
@@ -23,15 +15,8 @@ DurovLab/** -text
 
 # Keep CRLF CSV rows, signed-off release file endings and upstream code verbatim.
 *.csv whitespace=cr-at-eol
-Standing/** whitespace=-blank-at-eof
-Seated/index.html whitespace=-blank-at-eof
-Holiday/index.html whitespace=-blank-at-eof
-Like/index.html whitespace=-blank-at-eof
-Tablet/index.html whitespace=-blank-at-eof
-Casual/index.html whitespace=-blank-at-eof
-Heart/index.html whitespace=-blank-at-eof
-Shrug/index.html whitespace=-blank-at-eof
-MacBook/index.html whitespace=-blank-at-eof
-Standing/Source/telegram/** -whitespace
+Poses/Standing/** whitespace=-blank-at-eof
+Poses/*/index.html whitespace=-blank-at-eof
+Poses/Standing/Source/telegram/** -whitespace
 DurovLab/sources/validator/** -whitespace
 DurovLab/sources/COPYING-rlottie -whitespace

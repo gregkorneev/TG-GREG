@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
-from check import MODELS, ROOT
+from check import MODELS, POSES_DIR, ROOT
 import library
 
 WIKI = ROOT / "wiki"
@@ -17,7 +17,8 @@ LABELS = {"aep": "After Effects", "svg": "SVG", "json": "JSON", "png": "PNG",
 
 
 def describe(pose, name):
-    folder = ROOT / pose
+    folder = POSES_DIR / pose
+    prefix = folder.relative_to(ROOT).as_posix()
     raw = (folder / f"{name}.tgs").read_bytes()
     movie = json.loads(gzip.decompress(raw))
     playback, = json.loads((folder / "Tests/playback.json").read_bytes())
@@ -31,13 +32,13 @@ def describe(pose, name):
     return {
         "name": name,
         "files": {
-            "tgs": f"{pose}/{name}.tgs",
-            "aep": f"{pose}/{pose}.aep",
-            "svg": f"{pose}/Design/{name}.svg",
-            "json": f"{pose}/Design/{name}.json",
-            "png": f"{pose}/Design/{name}.png",
-            "webp": f"{pose}/Preview/{name}.webp",
-            "player": f"{pose}/index.html",
+            "tgs": f"{prefix}/{name}.tgs",
+            "aep": f"{prefix}/{pose}.aep",
+            "svg": f"{prefix}/Design/{name}.svg",
+            "json": f"{prefix}/Design/{name}.json",
+            "png": f"{prefix}/Design/{name}.png",
+            "webp": f"{prefix}/Preview/{name}.webp",
+            "player": f"{prefix}/index.html",
         },
         "archives": [p.relative_to(ROOT).as_posix()
                      for p in sorted((ROOT / "releases").glob(f"{pose}-v[0-9]*.zip"))],
@@ -72,6 +73,7 @@ def markdown(models):
         links = [f"[{label}](../{files[key]})" for key, label in LABELS.items()]
         archives = [f"[{Path(path).name}](../{path})" for path in data["archives"]]
         tgs = files["tgs"]
+        tests = (Path(tgs).parent / "Tests").as_posix()
         overlap = f"{data['min_alpha_iou']:.5%}".replace(".", ",")
         error = f"{data['max_rgb_mae']:.5f}".replace(".", ",")
         lines.extend([
@@ -95,17 +97,17 @@ def markdown(models):
             "",
             f"SHA-256 TGS `{data['sha256']}`",
             "",
-            f"[Воспроизведение](../{pose}/Tests/playback.json) · "
-            f"[After Effects](../{pose}/Tests/AfterEffects.json) · "
-            f"[Bodymovin-TG](../{pose}/Tests/Bodymovin-TG.json) · "
-            f"[Суммы файлов](../{pose}/Tests/SHA256SUMS)",
+            f"[Воспроизведение](../{tests}/playback.json) · "
+            f"[After Effects](../{tests}/AfterEffects.json) · "
+            f"[Bodymovin-TG](../{tests}/Bodymovin-TG.json) · "
+            f"[Суммы файлов](../{tests}/SHA256SUMS)",
         ])
         if pose == "MacBook":
-            lines[-1] += " · [Крышка, мимика и наушники](../MacBook/Tests/MacBook.json)"
+            lines[-1] += f" · [Крышка, мимика и наушники](../{tests}/MacBook.json)"
         if pose == "Shrug":
-            lines[-1] += " · [Плечи, кисти и манжеты](../Shrug/Tests/Shrug.json)"
+            lines[-1] += f" · [Плечи, кисти и манжеты](../{tests}/Shrug.json)"
         if pose == "Heart":
-            lines[-1] += " · [Жест и читаемость сердца](../Heart/Tests/Heart.json)"
+            lines[-1] += f" · [Жест и читаемость сердца](../{tests}/Heart.json)"
     return "\n".join(lines) + "\n"
 
 
