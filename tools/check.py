@@ -14,7 +14,7 @@ POSES_DIR = ROOT / "Poses"
 SHARED = POSES_DIR / "Standing/Source"
 MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
-          ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
+          ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"),
           ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
           ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"),
           ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"), ("Together", "Together"),
@@ -54,9 +54,7 @@ EXTRA_SOURCES = {
              POSES_DIR / "Laugh/Source/check_laugh.py", POSES_DIR / "LaughPolo/Source/polo.py",
              POSES_DIR / "Heart/Source/motion.py"),
     "ShrugPolo": (POSES_DIR / "Casual/Source/knit.py", POSES_DIR / "Laugh/Source/sweater.py",
-                  POSES_DIR / "LaughPolo/Source/polo.py",
-                  *(POSES_DIR / "Shrug/Source" / name
-                    for name in ("motion.py", "hands.py", "expression.py", "clearance.py"))),
+                  POSES_DIR / "LaughPolo/Source/polo.py"),
     "Tree": (POSES_DIR / "Heart/Source/motion.py",
              *(POSES_DIR / "Holiday/Source" / name
                for name in ("winter.py", "cap.py", "popper.py", "confetti.py"))),
@@ -86,14 +84,14 @@ def verify_archive(path):
 def verify_releases(pose, name):
     releases = ROOT / "releases"
     archives = sorted(releases.glob(f"{pose}-v[0-9]*.zip"))
-    if pose == "Shrug":
+    if pose == "ShrugPolo":
         if len(archives) != 1:
-            raise ValueError("Keep only the current Shrug release")
+            raise ValueError("Keep only the current ShrugPolo release")
         current, = archives
         with ZipFile(current) as archive:
             packed = archive.read(f"{current.stem}/{name}.tgs")
             if packed != (POSES_DIR / pose / f"{name}.tgs").read_bytes():
-                raise ValueError("Shrug archive differs from the current animation")
+                raise ValueError("ShrugPolo archive differs from the current animation")
     elif (releases / f"{pose}-v1.zip") not in archives:
         raise ValueError(f"Missing first release for {pose}")
     for path in archives:
@@ -411,44 +409,6 @@ def verify_heart_rig(movie, report, digest):
         raise ValueError("Check the hand, silk, face clearance and small Heart preview")
 
 
-def verify_shrug_rig(movie, report, digest):
-    layers = {layer["nm"]: layer for layer in movie["layers"]}
-    if report["sha256"] != digest or report["frames"] != movie["op"]:
-        raise ValueError("Refresh the Shrug clearance report with --render")
-    if {"Trousers", "Oxford L", "Oxford R"} & layers.keys():
-        raise ValueError("Shrug is framed at the torso")
-    chest_min, chest_max = report["jacket"]["chest_width_px"]
-    waist_min, waist_max = report["jacket"]["waist_width_px"]
-    if not 0 < waist_min <= waist_max < chest_min <= chest_max:
-        raise ValueError("Check the jacket taper in Shrug")
-    verify_parents(layers, {"Tie": "Jacket", "Pocket square": "Jacket", "Lapels": "Jacket"})
-    order = {layer["nm"]: i for i, layer in enumerate(movie["layers"])}
-    for side in (" L", " R"):
-        elbow, axis = "Orbit elbow" + side, "Orbit forearm" + side
-        palm, cuff = "Palm" + side, "Cuff" + side
-        verify_parents(layers, {
-            "Orbit arm" + side: "Jacket", elbow: "Orbit arm" + side,
-            "Shoulder" + side: "Orbit arm" + side, axis: elbow, "Forearm" + side: axis,
-            palm: axis, cuff: axis, "Thumb" + side: palm,
-        })
-        if layers[palm]["ks"]["p"] != layers[cuff]["ks"]["p"]:
-            raise ValueError("Shrug palm and cuff must share a wrist")
-        if not order[cuff] < order["Forearm" + side] < order["Thumb" + side] < order[palm]:
-            raise ValueError("The sleeve and cuff must cover the wrist")
-        arm = report["arms"][side.strip()]
-        if (arm["shoulder_rise_px"] < 12 or arm["hand_rise_px"] < 90
-                or arm["max_buffer_overlap_px"] or arm["min_cuff_overlap_px"] < 100
-                or arm["min_elbow_overlap_px"] < 100 or arm["poster_pixels"]["32"] < 10):
-            raise ValueError("Check shoulder lift, sleeve contact, face clearance and palm size")
-        # Test the rendered trajectories, independent of how many keys the rig uses.
-        if (arm["inward_travel_px"] < 40 or arm["max_hand_step_px"] > 9
-                or arm["loop_step_px"] > 1 or arm["release_lead_frames"] < 3
-                or arm["lift_lead_frames"] < 3):
-            raise ValueError("Check the hand arc, frame steps and shoulder lead")
-    if report["arms"]["L"]["highest_frame"] >= report["arms"]["R"]["highest_frame"]:
-        raise ValueError("Keep the slight delay between the two hands")
-
-
 def verify_shrug_polo(movie, report, digest):
     if report["sha256"] != digest or report["frames"] != movie["op"]:
         raise ValueError("Refresh the ShrugPolo coverage report with --render")
@@ -459,23 +419,20 @@ def verify_shrug_polo(movie, report, digest):
             or {"Jacket", "Tie", "Cuff L", "Cuff R", "Lapels"} & layers.keys()):
         raise ValueError("Check the tapered polo and bare wrists")
 
-    # The two outfits must switch on the same frame without moving the face or hands.
-    original = json.loads((POSES_DIR / "Shrug/Design/Shrug.json").read_bytes())
-    if next(l for l in original["layers"] if l["nm"] == "Jacket")["ks"] != layers["Polo"]["ks"]:
-        raise ValueError("ShrugPolo torso timing differs from Shrug")
-    for layer in original["layers"]:
-        name = layer["nm"]
-        if name in layers and not name.startswith("Forearm "):
-            if layers[name]["ks"] != layer["ks"]:
-                raise ValueError(f"ShrugPolo motion differs from Shrug in {name}")
-            if not name.startswith("Shoulder ") and layers[name].get("shapes") != layer.get("shapes"):
-                raise ValueError(f"ShrugPolo drawing differs from Shrug in {name}")
+    if {"Trousers", "Oxford L", "Oxford R"} & layers.keys():
+        raise ValueError("ShrugPolo is framed at the torso")
+    if report["arms"]["L"]["highest_frame"] >= report["arms"]["R"]["highest_frame"]:
+        raise ValueError("Keep the slight delay between the two hands")
     for side in ("L", "R"):
         root, elbow, axis = ("Orbit " + part + " " + side for part in ("arm", "elbow", "forearm"))
         verify_parents(layers, {root: "Polo", elbow: root, axis: elbow, "Shoulder " + side: root,
                                 "Forearm " + side: axis, "Palm " + side: axis,
                                 "Thumb " + side: "Palm " + side})
         arm = report["arms"][side]
+        if (arm["shoulder_rise_px"] < 12 or arm["hand_rise_px"] < 90
+                or arm["inward_travel_px"] < 40 or arm["release_lead_frames"] < 3
+                or arm["lift_lead_frames"] < 3):
+            raise ValueError(f"Check shoulder lead and palm trajectory on side {side}")
         if (min(arm["min_shoulder_px"], arm["min_sleeve_px"], arm["min_wrist_px"]) < 100
                 or arm["max_buffer_overlap_px"] or arm["max_hand_step_px"] > 9
                 or arm["loop_step_px"] > 1 or arm["poster_pixels"]["32"] < 10):
@@ -617,8 +574,6 @@ def verify_model(folder, name):
         verify_heart_rig(movie, json.loads(read("Tests/Heart.json")), playback["sha256"])
     elif folder.name == "ShrugPolo":
         verify_shrug_polo(movie, json.loads(read("Tests/ShrugPolo.json")), playback["sha256"])
-    elif folder.name == "Shrug":
-        verify_shrug_rig(movie, json.loads(read("Tests/Shrug.json")), playback["sha256"])
     elif folder.name == "MacBook":
         verify_macbook_rig(movie, json.loads(read("Tests/MacBook.json")), playback["sha256"])
     print(f"{folder.name}: {count} checksums, {len(frames)} frames, {len(raw)} bytes.", flush=True)

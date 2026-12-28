@@ -1,4 +1,4 @@
-"""Plan the shrug in jacket space. Both sides use local X pointing outwards."""
+"""Plan the shrug in torso space. Both sides use local X pointing outwards."""
 from math import atan2, cos, degrees, hypot, pi, sin
 
 from rig import END
@@ -30,7 +30,7 @@ def lift(t, part):
 
 
 def solve(t, side):
-    """Compute the two sleeve axes between the shoulder, elbow and wrist."""
+    """Compute the two arm axes between the shoulder, elbow and wrist."""
     right = side == "R"
     time = (t - DELAY[side]) % END
     shoulder, elbow = lift(time, "socket"), lift(time, "elbow")
@@ -46,11 +46,11 @@ def solve(t, side):
     sy = 550 - (31 if right else 37)*shoulder + 4*settle - 2*breath
     ex = 118 + (33 if right else 28)*elbow + 23*elbow*(1-elbow) - 3*settle + 4*accent
     ey = 648 - (17 if right else 25)*elbow + 29*elbow*(1-elbow) - 3*breath + 6*settle
-    # Art-direct the wrist as a point in space. The sleeve foreshortens
+    # Art-direct the wrist as a point in space. The arm foreshortens
     # as the forearm turns toward the viewer, independently of its pitch.
     wx = 149 + (67 if right else 64)*reach + 88*reach*(1-reach) + 3*accent
     wy = 691 - (144 if right else 151)*wrist - 3*breath + 6*settle - 8*accent
-    # Unroll the hand gradually as it clears the cuff. Keep the leading
+    # Unroll the hand gradually as the wrist turns. Keep the leading
     # palm a little flatter at the top of the gesture.
     angle = 80 - (75 if right else 78)*hand + 4*settle - 3*breath - 4*accent
     angle -= 16*hand*(1-hand)
