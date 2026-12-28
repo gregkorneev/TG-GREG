@@ -8,6 +8,7 @@ import re
 from urllib.parse import unquote, urlsplit
 
 from check import MODELS, ROOT
+import library
 
 WIKI = ROOT / "wiki"
 CATALOG = WIKI / "catalog.md"
@@ -138,7 +139,7 @@ def check_links():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--write", action="store_true", help="refresh the Markdown catalog")
+    mode.add_argument("--write", action="store_true", help="refresh the Markdown catalog and offline skin library")
     mode.add_argument("--json", action="store_true", help="emit current metadata as JSON")
     args = parser.parse_args()
     models = {pose: describe(pose, name) for pose, name in MODELS}
@@ -150,6 +151,7 @@ def main():
         if not args.write:
             raise ValueError("Каталог устарел. Выполните make wiki и проверьте изменения.")
         CATALOG.write_text(expected, encoding="utf-8")
+    library.sync(models, args.write)
     check_links()
     print(f"Вики проверена. Поз в каталоге — {len(models)}. Локальные ссылки доступны.")
 

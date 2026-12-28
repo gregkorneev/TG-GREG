@@ -1,9 +1,11 @@
 PYTHON ?= python3
 
-.PHONY: check wiki check-wiki publish
+.PHONY: check wiki library check-wiki publish
 
 check: check-wiki
 	$(PYTHON) -B tools/check.py
+
+library: wiki
 
 wiki:
 	$(PYTHON) -B tools/wiki.py --write
