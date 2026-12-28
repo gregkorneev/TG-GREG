@@ -69,7 +69,7 @@ python3 -B Poses/MacBook/Source/export.py
 
 ### Совместная сцена «Украшаем ёлку»
 
-[Экспортёр HeartHands](../Poses/HeartHands/Source/export.py) использует `reader.py` из Tablet и `motion.py` из Heart. Выполни `python3 -B Poses/HeartHands/Source/export.py` для векторов. Добавь `--adobe --render --compare` в окружении из следующего раздела для полной проверки. [Проверка жеста](../Poses/HeartHands/Source/check_gesture.py) измеряет перекрытие в запястьях и у рукавов, зазор до лица, касание пальцев сверху и снизу, два пика пульса и видимость сердца от 32 до 512 пикселей. [Отчёт](../Poses/HeartHands/Tests/HeartHands.json) привязан к SHA-256 TGS.
+[Экспортёр HeartHands](../Poses/HeartHands/Source/export.py) использует `reader.py` из Tablet и `motion.py` из Heart. Выполни `python3 -B Poses/HeartHands/Source/export.py` для векторов. Добавь `--adobe --render --compare` в окружении из следующего раздела для полной проверки. [Проверка жеста](../Poses/HeartHands/Source/check_gesture.py) сверяет полный рост в кадрах 0 и 179 и поясной план в кадрах 74 и 107. Она измеряет подъём кистей при фиксированном масштабе, перекрытие у плеч, рукавов и запястий, зазор до лица, касание пальцев сверху и снизу, два пика пульса и видимость сердца от 32 до 512 пикселей. [Отчёт](../Poses/HeartHands/Tests/HeartHands.json) привязан к SHA-256 TGS.
 
 [Экспортёр Together](../Poses/Together/Source/export.py) использует слои из `Tree/Design/Tree.json`, `KseniaWave/Design/Ksenia-wave.json` и интерполяцию из `Heart/Source/motion.py` внутри `Poses`. При изменении этих файлов проверь также Together. В архиве выпуска все три файла находятся в `Source/Base`.
 

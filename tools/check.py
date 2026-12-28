@@ -396,10 +396,22 @@ def verify_heart_hands(movie, report, digest):
     for part, channel in (("Eye ", "s"), ("Lid ", "o")):
         if layers[part + "L"]["ks"][channel] != layers[part + "R"]["ks"][channel]:
             raise ValueError("Both eyes must blink together in HeartHands")
+    verify_parents(layers, {name: "Orbit framing" for name in ("Orbit breath", "Black jeans", "Sneaker L", "Sneaker R")})
+    views = report["framing"]
+    if views["0"] != views["179"] or not views["0"]["lower_body_px"]:
+        raise ValueError("Restore the full figure at the HeartHands seam")
+    for frame in ("74", "107"):
+        view = views[frame]
+        if view["hair_width_px"] < 1.5 * views["0"]["hair_width_px"] or view["hair_top_px"] < 5:
+            raise ValueError("Check head size and clearance at the heart beats")
+        if view["lower_body_px"] or not 490 <= view["shirt_bottom_px"] < 511:
+            raise ValueError("Check the waist-up crop on both beats")
+    if report["min_shoulder_overlap_px"] < 500 or report["min_sleeve_overlap_px"] < 25:
+        raise ValueError("Check the shoulder and sleeve joins throughout HeartHands")
     if report["min_face_gap_px"] < 4 or report["lift_px"] < 85 or report["seam_px"] > 1:
         raise ValueError("Check clearance, lift and loop in HeartHands")
-    if min(report["min_sleeve_overlap_px"], report["min_wrist_overlap_px"]) < 1:
-        raise ValueError("Disconnected joint in HeartHands")
+    if report["min_wrist_overlap_px"] < 1:
+        raise ValueError("Disconnected wrist in HeartHands")
     if min(report["min_index_contact_px"], report["min_thumb_contact_px"]) < 2:
         raise ValueError("Fingertips must meet above and below the heart")
     start, first, trough, second, end = report["heart_areas_px"]

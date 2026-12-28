@@ -346,20 +346,20 @@ SHA-256 TGS `3aff271f4d190968c2e28d401d670190842cbd13ac3852885d5cfda125f1554c`
 
 ## HeartHands
 
-GREG · **[Poses/HeartHands/HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs)** · 33421 Б
+GREG · **[Poses/HeartHands/HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs)** · 58328 Б
 
-[After Effects](../Poses/HeartHands/HeartHands.aep) · [SVG](../Poses/HeartHands/Design/HeartHands.svg) · [JSON](../Poses/HeartHands/Design/HeartHands.json) · [PNG](../Poses/HeartHands/Design/HeartHands.png) · [WebP](../Poses/HeartHands/Preview/HeartHands.webp) · [Плеер](../Poses/HeartHands/index.html) · [HeartHands-v1.zip](../releases/HeartHands-v1.zip)
+[After Effects](../Poses/HeartHands/HeartHands.aep) · [SVG](../Poses/HeartHands/Design/HeartHands.svg) · [JSON](../Poses/HeartHands/Design/HeartHands.json) · [PNG](../Poses/HeartHands/Design/HeartHands.png) · [WebP](../Poses/HeartHands/Preview/HeartHands.webp) · [Плеер](../Poses/HeartHands/index.html) · [HeartHands-v1.zip](../releases/HeartHands-v1.zip) · [HeartHands-v2.zip](../releases/HeartHands-v2.zip)
 
 | Параметр | Значение |
 | --- | --- |
 | Холст | 512 × 512 |
 | Цикл | 180 кадров · 60 кадров/с · 3 с |
-| Слоёв | 33 |
-| Контуров | 192 |
-| Минимальное поле | 11 пикселей |
-| Минимальный IoU силуэтов в AE и tlottie | 99,80375% |
-| Максимальная средняя ошибка RGB | 0,45901 из 255 |
+| Слоёв | 34 |
+| Контуров | 194 |
+| Минимальное поле | 6 пикселей |
+| Минимальный IoU силуэтов в AE и tlottie | 99,80594% |
+| Максимальная средняя ошибка RGB | 0,66407 из 255 |
 
-SHA-256 TGS `e0c1e14c31be01f3169dbe6194df81474bd107a2746ea1e9e0b9cd56540804f9`
+SHA-256 TGS `7444c0d7df000049e472a9ae29ba83dfbf83769ca9f7e98f3a9e910bf030af5a`
 
 [Воспроизведение](../Poses/HeartHands/Tests/playback.json) · [After Effects](../Poses/HeartHands/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/HeartHands/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/HeartHands/Tests/SHA256SUMS) · [Контакт пальцев и пульс сердца](../Poses/HeartHands/Tests/HeartHands.json)

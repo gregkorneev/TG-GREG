@@ -4,7 +4,7 @@ from math import atan2, cos, degrees, hypot, radians, sin, tan
 
 from fingers import hand
 from motion import sample, smooth
-from outfit import COOL, EDGE, WHITE
+from outfit import sleeve
 from rig import bez, keys, line, oval, sun
 
 # Frame, elbow, wrist, angle of the palm, size of the palm.
@@ -25,24 +25,37 @@ MARKS = [
     (170, 185, 273, 180, 323, 96, 94),
     (180, 186, 272, 182, 321, 92, 94),
 ]
-SHOULDER = (209, 224)
+# The shoulders ease outward before the elbows, then settle forward.
+SLEEVE_MARKS = {row[0] for row in MARKS}
+SOCKETS = [
+    (0, 207, 225),
+    (10, 207, 226),
+    (31, 201, 220),
+    (45, 202, 221),
+    (57, 205, 222),
+    (76, 205, 221),
+    (96, 205, 222),
+    (117, 205, 221),
+    (132, 205, 222),
+    (145, 202, 221),
+    (167, 207, 226),
+    (180, 207, 225),
+]
 
 
 def solve(side):
-    channels = {
-        name: [] for name in ("upper", "length", "elbow", "shape", "direction", "wrist", "angle", "size")
-    }
-    times = sorted({row[0] for row in MARKS} | set(range(0, 57, 3)) | set(range(132, 181, 3)))
+    channels = {name: [] for name in ("sleeve", "elbow", "shape", "direction", "wrist", "angle", "size")}
+    times = sorted(SLEEVE_MARKS | set(range(0, 57, 3)) | set(range(132, 181, 3)))
     for t in times:
         # Let one side trail the other until both fingertips are touching.
         delay = sample([(0, 0), (26, 2), (56, 0), (132, 0), (151, 1.5), (180, 0)], t)[0] if side == "R" else 0
         x, y, wx, wy, angle, size = sample(MARKS, t - delay)
-        dx, dy = x - SHOULDER[0], y - SHOULDER[1]
+        sx, sy = sample(SOCKETS, t - delay)
+        dx, dy = x - sx, y - sy
         upper, lower = atan2(-dx, dy), atan2(wy - y, wx - x)
         length = hypot(dx, dy)
         values = {
-            "upper": degrees(upper),
-            "length": (100, 100 * length / 58),
+            "sleeve": (x - dx * 0.36, y - dy * 0.36, dy / length, -dx / length, 225 - sy),
             "elbow": (x, y),
             "shape": (hypot(wx - x, wy - y), upper - lower, length),
             "direction": degrees(lower),
@@ -93,18 +106,7 @@ def arm(s, side):
     parent = "Orbit arm " + side
     s.layer(parent, "Orbit breath", (256, 250), scale=(100 if side == "L" else -100, 100))
     tracks = solve(side)
-    p = s.layer(
-        "Sleeve " + side, parent, (209, 0), at=(0, SHOULDER[1]), scale=tracks["length"], turn=tracks["upper"]
-    )
-    smooth(s.current, "s", "r")
-    p("outline", EDGE, "190 40 C189 6 193 -15 211 -15 C227 -15 229 14 228 40 C217 36 201 36 190 40")
-    p(
-        "cotton",
-        line((192, 20), (226, 23), "D6D9E3", WHITE, "F2F3F8", "BCBECC"),
-        "193 36 C192 9 195 -12 211 -12 C225 -12 226 15 225 36 C216 33 202 33 193 36",
-    )
-    p("crease", COOL, "206 33 C218 31 220 20 224 12 225 35")
-    p("stitch", COOL, "193 32 C203 28 216 29 225 32 C214 31 206 30 193 33")
+    sleeve(s, side, parent, [(t, pose) for t, pose in tracks["sleeve"] if t in SLEEVE_MARKS or t % 6 == 0])
 
     p = s.layer("Forearm " + side, parent, (0, 0), at=tracks["elbow"], turn=tracks["direction"])
     smooth(s.current, "r", "p")
