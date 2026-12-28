@@ -7,13 +7,13 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
-from check import COMPOSITIONS, MODELS, POSES_DIR, ROOT, character
+from check import COMPOSITIONS, IMPORTS, MODELS, POSES_DIR, ROOT, character, imported_playback
 import library
 
 WIKI = ROOT / "wiki"
 CATALOG = WIKI / "catalog.md"
 LABELS = {"aep": "After Effects", "svg": "SVG", "json": "JSON", "png": "PNG",
-          "webp": "WebP", "player": "Плеер"}
+          "webp": "WebP", "player": "Плеер", "webm": "WebM", "art": "PNG 1254", "square": "PNG 512"}
 
 
 def describe(pose, name):
@@ -21,28 +21,17 @@ def describe(pose, name):
     prefix = folder.relative_to(ROOT).as_posix()
     raw = (folder / f"{name}.tgs").read_bytes()
     movie = json.loads(gzip.decompress(raw))
-    playback, = json.loads((folder / "Tests/playback.json").read_bytes())
-    frames = json.loads((folder / "Tests/AfterEffects.json").read_bytes())[name]
     digest = sha256(raw).hexdigest()
-    if movie["nm"] != COMPOSITIONS.get(name, name) or playback["sha256"] != digest:
-        raise ValueError(f"{pose}: сверьте TGS и Tests/playback.json")
-    if [f["frame"] for f in frames] != list(range(movie["ip"], movie["op"])):
-        raise ValueError(f"{pose}: неполный отчёт Tests/AfterEffects.json")
-
-    return {
+    files = {
+        "tgs": f"{prefix}/{name}.tgs",
+        "json": f"{prefix}/Design/{name}.json",
+        "webp": f"{prefix}/Preview/{name}.webp",
+    }
+    item = {
         "name": name,
         "character": character(pose),
-        "files": {
-            "tgs": f"{prefix}/{name}.tgs",
-            "aep": f"{prefix}/{pose}.aep",
-            "svg": f"{prefix}/Design/{name}.svg",
-            "json": f"{prefix}/Design/{name}.json",
-            "png": f"{prefix}/Design/{name}.png",
-            "webp": f"{prefix}/Preview/{name}.webp",
-            "player": f"{prefix}/index.html",
-        },
-        "archives": [p.relative_to(ROOT).as_posix()
-                     for p in sorted((ROOT / "releases").glob(f"{pose}-v[0-9]*.zip"))],
+        "files": files,
+        "archives": [],
         "bytes": len(raw),
         "sha256": digest,
         "width": movie["w"],
@@ -50,11 +39,43 @@ def describe(pose, name):
         "fps": movie["fr"],
         "frames": movie["op"] - movie["ip"],
         "layers": len(movie["layers"]),
-        "paths": playback["paths"],
-        "min_margin_px": playback["minimum_margin"],
-        "min_alpha_iou": min(f["alpha_iou"] for f in frames),
-        "max_rgb_mae": max(f["rgb_mae"] for f in frames),
     }
+    if pose in IMPORTS:
+        item["min_margin_px"] = imported_playback(folder, name, movie, raw)
+        types = [shape["ty"] for layer in movie["layers"] for shape in shapes(layer["shapes"])]
+        item.update(paths=types.count("sh"), gradients=types.count("gf"))
+        files["png"] = f"{prefix}/Tests/TGS-{name}-000.png"
+        if pose == "Ryzhaya":
+            files.update(webm=f"{prefix}/Preview/Ryzhaya.webm",
+                         art=f"{prefix}/Design/NewYear-Dog.png",
+                         square=f"{prefix}/Design/NewYear-Dog-512.png")
+        return item
+
+    playback, = json.loads((folder / "Tests/playback.json").read_bytes())
+    frames = json.loads((folder / "Tests/AfterEffects.json").read_bytes())[name]
+    if movie["nm"] != COMPOSITIONS.get(name, name) or playback["sha256"] != digest:
+        raise ValueError(f"{pose}: сверьте TGS и Tests/playback.json")
+    if [f["frame"] for f in frames] != list(range(movie["ip"], movie["op"])):
+        raise ValueError(f"{pose}: неполный отчёт Tests/AfterEffects.json")
+    files.update(aep=f"{prefix}/{pose}.aep", svg=f"{prefix}/Design/{name}.svg",
+                 png=f"{prefix}/Design/{name}.png", player=f"{prefix}/index.html")
+    item.update(
+        archives=[p.relative_to(ROOT).as_posix()
+                  for p in sorted((ROOT / "releases").glob(f"{pose}-v[0-9]*.zip"))],
+        paths=playback["paths"],
+        gradients=playback["gradients"],
+        min_margin_px=playback["minimum_margin"],
+        min_alpha_iou=min(f["alpha_iou"] for f in frames),
+        max_rgb_mae=max(f["rgb_mae"] for f in frames),
+    )
+    return item
+
+
+def shapes(items):
+    for shape in items:
+        yield shape
+        if shape["ty"] == "gr":
+            yield from shapes(shape["it"])
 
 
 def markdown(models):
@@ -71,12 +92,22 @@ def markdown(models):
     ]
     for pose, data in models.items():
         files = data["files"]
-        links = [f"[{label}](../{files[key]})" for key, label in LABELS.items()]
+        links = [f"[{label}](../{files[key]})" for key, label in LABELS.items() if key in files]
         archives = [f"[{Path(path).name}](../{path})" for path in data["archives"]]
         tgs = files["tgs"]
         tests = (Path(tgs).parent / "Tests").as_posix()
-        overlap = f"{data['min_alpha_iou']:.5%}".replace(".", ",")
-        error = f"{data['max_rgb_mae']:.5f}".replace(".", ",")
+        reports = [f"[Воспроизведение](../{tests}/playback.json)"]
+        metrics = []
+        if pose in IMPORTS:
+            metrics.append("| Проверка импорта | tlottie и rlottie |")
+        else:
+            overlap = f"{data['min_alpha_iou']:.5%}".replace(".", ",")
+            error = f"{data['max_rgb_mae']:.5f}".replace(".", ",")
+            metrics = [f"| Минимальный IoU силуэтов в AE и tlottie | {overlap} |",
+                       f"| Максимальная средняя ошибка RGB | {error} из 255 |"]
+            reports += [f"[After Effects](../{tests}/AfterEffects.json)",
+                        f"[Bodymovin-TG](../{tests}/Bodymovin-TG.json)"]
+        reports.append(f"[Суммы файлов](../{tests}/SHA256SUMS)")
         lines.extend([
             "",
             f"## {pose}" if pose == data["name"] else f"## {pose} · {data['name']}",
@@ -93,15 +124,11 @@ def markdown(models):
             f"| Слоёв | {data['layers']} |",
             f"| Контуров | {data['paths']} |",
             f"| Минимальное поле | {data['min_margin_px']} пикселей |",
-            f"| Минимальный IoU силуэтов в AE и tlottie | {overlap} |",
-            f"| Максимальная средняя ошибка RGB | {error} из 255 |",
+            *metrics,
             "",
             f"SHA-256 TGS `{data['sha256']}`",
             "",
-            f"[Воспроизведение](../{tests}/playback.json) · "
-            f"[After Effects](../{tests}/AfterEffects.json) · "
-            f"[Bodymovin-TG](../{tests}/Bodymovin-TG.json) · "
-            f"[Суммы файлов](../{tests}/SHA256SUMS)",
+            " · ".join(reports),
         ])
         if pose == "MacBook":
             lines[-1] += f" · [Крышка, мимика и наушники](../{tests}/MacBook.json)"

@@ -16,15 +16,27 @@ MANIFEST = "Tests/SHA256SUMS"
 MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Like", "ThumbsUp"),
           ("Tablet", "iPadAir"), ("Casual", "Burgundy"), ("Heart", "Heart"), ("Shrug", "Shrug"),
           ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
-          ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"))
+          ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"),
+          ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"))
+
+# These scenes were supplied as finished exports without an After Effects project.
+IMPORTS = {"Ryzhaya", "Hug"}
 
 # The approved Telegram file keeps its original internal composition name.
 COMPOSITIONS = {"Ksenia-wave": "Ksenia wave"}
-CHARACTERS = {"KseniaWave": "Ксения"}
+CHARACTERS = {
+    "KseniaWave": ("Ксения",),
+    "Ryzhaya": ("Такса",),
+    "Hug": ("Ксения", "Такса"),
+}
+
+
+def characters(pose):
+    return CHARACTERS.get(pose, ("GREG",))
 
 
 def character(pose):
-    return CHARACTERS.get(pose, "GREG")
+    return " и ".join(characters(pose))
 
 
 # These pose-specific helpers are included alongside Standing in standalone builds.
@@ -449,6 +461,49 @@ def verify_wave(movie, playback):
         raise ValueError("Check the wave and the resting pose at the seam")
 
 
+def imported_playback(folder, name, movie, raw):
+    report = json.loads((folder / "Tests/playback.json").read_bytes())
+    timing = movie["w"], movie["h"], movie["fr"], movie["ip"]
+    frames = movie["op"]
+    if timing != (512, 512, 60, 0) or not 0 < frames <= 180 or movie["tgs"] != 1:
+        raise ValueError(f"{name}: invalid imported composition")
+    if (len(raw) > 65536 or sha256(raw).hexdigest() != report["sha256"]
+            or gzip.decompress(raw) != (folder / f"Design/{name}.json").read_bytes()):
+        raise ValueError(f"{name}: check TGS, JSON and playback digest")
+    engines = ("tlottie", "rlottie")
+    for engine in engines:
+        data = report[engine]
+        if (data["frames"] != frames or data["fps"] != movie["fr"]
+                or not 2 <= data["distinct"] <= frames or data["minimum_margin"] < 1):
+            raise ValueError(f"{name}: check {engine} playback")
+    return min(report[engine]["minimum_margin"] for engine in engines)
+
+
+def verify_import(folder, name):
+    manifest = (folder / MANIFEST).read_bytes()
+    count = verify_manifest(manifest, lambda path: (folder / path).read_bytes())
+    tracked = {row.split("  ", 1)[1] for row in manifest.decode().splitlines()}
+    files = {p.relative_to(folder).as_posix() for p in folder.rglob("*")
+             if p.is_file() and not p.name.startswith(".")}
+    if tracked != files - {MANIFEST} or count != len(tracked):
+        raise ValueError(f"{name}: incomplete manifest")
+    raw = (folder / f"{name}.tgs").read_bytes()
+    movie = json.loads(gzip.decompress(raw))
+    imported_playback(folder, name, movie, raw)
+    # Bodymovin reserializes JSON. Check equivalence without replacing the delivered gzip.
+    with TemporaryDirectory(prefix=".check-", dir=ROOT) as directory:
+        dest = Path(directory)
+        (dest / "Design").mkdir()
+        (dest / "Tests").mkdir()
+        source = folder / f"Design/{name}.json"
+        shutil.copyfile(source, dest / "Design" / source.name)
+        subprocess.run(["node", SHARED / "pack.cjs", dest, name], check=True)
+        packed = (dest / f"{name}.tgs").read_bytes()
+        if len(packed) > 65536 or json.loads(gzip.decompress(packed)) != movie:
+            raise ValueError(f"{name}: Bodymovin-TG round trip failed")
+    print(f"{folder.name}: {count} checksums, {movie['op']} frames, {len(raw)} bytes.", flush=True)
+
+
 def verify_model(folder, name):
     def read(path):
         return (folder / path).read_bytes()
@@ -530,6 +585,9 @@ if __name__ == "__main__":
         raise ValueError("Keep the Navy wardrobe")
     for pose, movie in MODELS:
         folder = POSES_DIR / pose
+        if pose in IMPORTS:
+            verify_import(folder, movie)
+            continue
         verify_model(folder, movie)
         verify_releases(pose, movie)
         rebuild(folder, movie)

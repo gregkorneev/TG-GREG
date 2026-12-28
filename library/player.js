@@ -3,6 +3,8 @@ const $ = id => document.getElementById(id)
 const {skins, poses, wasm} = JSON.parse($('catalog').textContent)
 const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0))
 const format = value => value.toLocaleString('ru-RU')
+const fileLabels = {tgs:'TGS', aep:'AEP', svg:'SVG', png:'PNG', json:'JSON', webp:'WebP',
+  webm:'WebM', art:'PNG 1254', square:'PNG 512'}
 const poster = skin => 'data:image/png;base64,' + skin.poster
 const number = skin => String(skin.number).padStart(3, '0')
 const normal = text => text.toLocaleLowerCase('ru').replaceAll('ё', 'е')
@@ -93,8 +95,8 @@ function describe(skin) {
     if (title === 'TGS' || title.startsWith('ZIP')) a.download = path.split('/').pop()
     $('links').append(a)
   }
-  for (const key of ['tgs', 'aep', 'svg', 'png', 'json', 'webp']) {
-    link(key === 'webp' ? 'WebP' : key.toUpperCase(), skin.files[key])
+  for (const [key, label] of Object.entries(fileLabels)) {
+    if (skin.files[key]) link(label, skin.files[key])
   }
   for (const path of skin.archives) link('ZIP ' + path.match(/v\d+/)[0], path)
   for (const item of rows) displayCard(item, item.pick, item.selected)
@@ -287,13 +289,17 @@ function pick(row, large) {
   return button
 }
 
+function matchesCharacter(skin) {
+  return !character || skin.characters.includes(character)
+}
+
 function filterCatalog() {
   const words = normal($('query').value).replace(/№/g, '').trim().split(/\s+/)
   const category = $('filter').value
   let count = 0, matches = 0
   for (const row of rows) {
     const found = row.variants.filter(skin =>
-      (!character || skin.character === character) &&
+      matchesCharacter(skin) &&
       (!category || skin.categories.includes(category)) &&
       words.every(word => row.text.get(skin).includes(word)))
     row.tile.hidden = !found.length
@@ -314,8 +320,8 @@ function selectCharacter(name) {
   for (const button of $('characters').children) {
     button.setAttribute('aria-pressed', String(button.dataset.character === name))
   }
-  for (const row of rows) row.pick.hidden = Boolean(name && row.selected.character !== name)
-  if (name && active.character !== name) {
+  for (const row of rows) row.pick.hidden = !matchesCharacter(row.selected)
+  if (!matchesCharacter(active)) {
     const first = rows.find(row => !row.pick.hidden)
     choose(first.selected, !reduced.matches)
   } else {
@@ -324,14 +330,15 @@ function selectCharacter(name) {
 }
 
 function makeCharacters() {
-  const names = new Set(skins.map(skin => skin.character).reverse())
+  const names = new Set(skins.slice().reverse().flatMap(skin => skin.characters))
   for (const name of ['', ...names]) {
     const button = element('button', name || 'Все')
     button.dataset.character = name
     button.setAttribute('aria-pressed', String(!name))
     if (name) {
       const image = element('img')
-      image.src = poster(skins.find(skin => skin.character === name))
+      const portrait = skins.find(skin => skin.character === name)
+      image.src = poster(portrait || skins.find(skin => skin.characters.includes(name)))
       image.alt = ''
       button.prepend(image)
     }

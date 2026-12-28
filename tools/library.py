@@ -6,13 +6,21 @@ from html import unescape
 from pathlib import Path
 import re
 
-from check import POSES_DIR, ROOT, SHARED
+from check import IMPORTS, POSES_DIR, ROOT, SHARED, characters
 
 SOURCE = ROOT / "library"
 OUTPUT = ROOT / "index.html"
 
 # Only shared poses need an entry. The first scene is the default outfit.
-POSE_STACKS = {"Стоя": ("Standing", "Casual"), "Хохот": ("LaughPolo", "Laugh")}
+POSE_STACKS = {
+    "Стоя": ("Standing", "Casual"),
+    "Хохот": ("LaughPolo", "Laugh"),
+}
+IMPORT_TITLES = {
+    "Ryzhaya": ("Звезда на носу", "Такса держит гирлянду, следит за взлетающей звездой и подмигивает."),
+    "Hug": ("Объятия", "Ксения прижимает Таксу к щеке. Обе закрывают глаза, вокруг кружатся снежинки."),
+}
+
 # The original Laugh player uses the action as its heading.
 OUTFIT_TITLES = {"Laugh": "Бордовый джемпер"}
 
@@ -74,28 +82,38 @@ def entry(number, pose, item):
         if not (ROOT / path).is_file():
             raise FileNotFoundError(path)
     raw = (ROOT / files["tgs"]).read_bytes()
-    layers = json.loads(gzip.decompress(raw))["layers"]
-    page = (ROOT / files["player"]).read_text(encoding="utf-8").split("<script>", 1)[0]
-    bodymovin, = json.loads((folder / "Tests/Bodymovin-TG.json").read_bytes())
-    playback, = json.loads((folder / "Tests/playback.json").read_bytes())
-    passed = (bodymovin["passed_layer_checks"] and bodymovin["official_compressor_bytes"] == len(raw)
-              and not playback["blank"] and item["min_margin_px"] > 0
-              and item["min_alpha_iou"] >= .99 and item["max_rgb_mae"] < 1)
+    if pose in IMPORTS:
+        title, description = IMPORT_TITLES[pose]
+        action = "собака Новый год"
+        tags = ["Вдвоём"] if len(characters(pose)) > 1 else []
+        passed = item["min_margin_px"] > 0 and item["bytes"] == len(raw) <= 65536
+    else:
+        layers = json.loads(gzip.decompress(raw))["layers"]
+        page = (ROOT / files["player"]).read_text(encoding="utf-8").split("<script>", 1)[0]
+        bodymovin, = json.loads((folder / "Tests/Bodymovin-TG.json").read_bytes())
+        playback, = json.loads((folder / "Tests/playback.json").read_bytes())
+        passed = (bodymovin["passed_layer_checks"] and bodymovin["official_compressor_bytes"] == len(raw)
+                  and not playback["blank"] and item["min_margin_px"] > 0
+                  and item["min_alpha_iou"] >= .99 and item["max_rgb_mae"] < 1)
+        title = OUTFIT_TITLES.get(pose) or player_text(page, r"<h1\b[^>]*>(.*?)</h1>", name)
+        action = player_text(page, r"<h2\b[^>]*>(.*?)</h2>")
+        description = player_text(page, r'<p class="sub">(.*?)</p>', name)
+        tags = categories({layer["nm"] for layer in layers})
     poster = folder / "Tests" / f"TGS-{name}-000.png"
     return {
         "id": pose,
         "character": item["character"],
         "number": number,
         "name": name,
-        "title": OUTFIT_TITLES.get(pose) or player_text(page, r"<h1\b[^>]*>(.*?)</h1>", name),
-        "action": player_text(page, r"<h2\b[^>]*>(.*?)</h2>"),
-        "description": player_text(page, r'<p class="sub">(.*?)</p>', name),
-        "categories": categories({layer["nm"] for layer in layers}),
+        "characters": characters(pose),
+        "title": title,
+        "action": action,
+        "description": description,
+        "categories": tags,
         "files": files,
         "archives": archives,
         "passed": passed,
-        "gradients": playback["gradients"],
-        **{key: item[key] for key in ("width", "height", "frames", "fps", "layers", "paths", "bytes")},
+        **{key: item[key] for key in ("width", "height", "frames", "fps", "layers", "paths", "gradients", "bytes")},
         "data": encoded(raw),
         "poster": encoded(poster.read_bytes()),
     }
@@ -104,6 +122,8 @@ def entry(number, pose, item):
 def render(models):
     skins = [entry(i, pose, data) for i, (pose, data) in enumerate(models.items(), 1)]
     icons = SOURCE / "icons"
+    if len({skin["name"] for skin in skins}) != len(skins):
+        raise ValueError("У каждой анимации должно быть своё имя файла TGS.")
     skins.reverse()
     bundle = {
         "skins": skins,
