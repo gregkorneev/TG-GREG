@@ -21,12 +21,19 @@ def isolate(movie, names):
     return Player(model)
 
 
+def red_pixels(scene, heart, frame, size):
+    """Count red pixels in the rendered heart, excluding the hands and shirt."""
+    image = scene.pixels(frame, size).astype(int)
+    visible = (image[:, :, 0] - image[:, :, 1] > 70) & (heart.pixels(frame, size)[:, :, 3] >= 128)
+    return int(visible.sum())
+
+
 def inspect():
     raw = (ROOT / (NAME + ".tgs")).read_bytes()
     movie = json.loads(gzip.decompress(raw))
     contact, gaps, joints, areas, centers = [], [], [], [], []
     overlap = 0
-    red = {}
+    emoji = []
     # Measure the hand lift in the original composition, independent of the zoom.
     fixed_view = deepcopy(movie)
     camera = next(layer for layer in fixed_view["layers"] if layer["nm"] == CAMERA)
@@ -56,7 +63,7 @@ def inspect():
                 shoulders.append(int((sleeve & shirt).sum()))
                 palms.append(palm)
             left, right = palms
-            if t in (0, 74, 179):
+            if t in (0, 56, 179):
                 centers.append([np.nonzero(p.pixels(t)[:, :, 3] >= 128)[0].mean() for p in fixed_palms])
             if t in (0, 74, 107, 179):
                 hy, hx = np.nonzero(hair.pixels(t)[:, :, 3] >= 128)
@@ -77,13 +84,12 @@ def inspect():
                 contact.append([int(join[:split].sum()), int(join[split:].sum())])
             shape = heart.pixels(t)[:, :, 3] >= 128
             areas.append(int(shape.sum()))
+            if 74 <= t <= 107:
+                emoji.append([red_pixels(scene, heart, t, size) for size in (20, 32)])
             overlap = max(overlap, int((shape & hands).sum()))
-            if t in (33, 48, 56, 74, 107, 132, 144, 154):
+            if t in (33, 48, 56, 74, 89, 100, 107, 132, 144, 154):
                 scene.still(t, 512).save(ROOT / "Tests" / f"TGS-{NAME}-{t:03d}.png")
-        for size in (32, 64, 100, 512):
-            image = scene.pixels(74, size).astype(int)
-            visible = (image[:, :, 0] - image[:, :, 1] > 70) & (heart.pixels(74, size)[:, :, 3] >= 128)
-            red[str(size)] = int(visible.sum())
+        red = {str(size): red_pixels(scene, heart, 74, size) for size in (20, 32, 64, 100, 512)}
     centers = np.array(centers)
     report = {
         "sha256": sha256(raw).hexdigest(),
@@ -99,6 +105,7 @@ def inspect():
         "seam_px": round(float(np.abs(centers[0] - centers[-1]).max()), 3),
         "max_heart_overlap_px": overlap,
         "red_pixels": red,
+        "min_red_between_beats": dict(zip(("20", "32"), map(min, zip(*emoji)))),
         "heart_areas_px": [areas[t] for t in (60, 74, 89, 107, 130)],
     }
     print(report, flush=True)
