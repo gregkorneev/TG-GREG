@@ -8,23 +8,21 @@ from outfit import sleeve
 from rig import bez, keys, line, oval, sun
 
 # Frame, elbow, wrist, angle of the palm, size of the palm.
-# The wrist travels in front of the elbow as the fingers turn towards one another.
-# Bring the joined hands towards the viewer. At both scales their inner
-# tips stay on the centreline, 70 hand units from each wrist.
-JOIN_X = 256 - 70 * .73
+# Once the fingertips touch, keep the wrists 52 units off centre.
+# Only the camera moves closer. The hands stay at chest level.
 MARKS = [
     (0, 186, 272, 182, 321, 92, 94),
     (10, 184, 273, 180, 322, 94, 94),
     (20, 177, 274, 186, 314, 76, 96),
-    (33, 164, 278, 191, 288, 22, 90),
-    (44, 158, 276, 192, 261, 7, 76),
-    (56, 164, 274, JOIN_X, 254, 0, 73),
-    (75, 151, 283, 186, 267, 0, 100),
-    (96, 149, 285, 186, 269, 0, 100),
-    (117, 151, 284, 186, 268, 0, 100),
-    (132, 164, 274, JOIN_X, 254, 0, 73),
-    (143, 158, 276, 192, 263, 9, 76),
-    (154, 167, 279, 192, 294, 29, 90),
+    (33, 162, 277, 194, 289, 28, 99),
+    (44, 158, 276, 193, 265, 5, 100),
+    (56, 165, 276, 204, 261, 0, 100),
+    (75, 167, 274, 204, 259, 0, 100),
+    (96, 166, 276, 204, 261, 0, 100),
+    (117, 167, 275, 204, 260, 0, 100),
+    (132, 165, 276, 204, 261, 0, 100),
+    (143, 159, 277, 192, 267, 7, 100),
+    (154, 166, 278, 192, 294, 36, 98),
     (170, 185, 273, 180, 323, 96, 94),
     (180, 186, 272, 182, 321, 92, 94),
 ]
@@ -60,7 +58,7 @@ def solve(side):
         values = {
             "sleeve": (x - dx * 0.36, y - dy * 0.36, dy / length, -dx / length, 225 - sy),
             "elbow": (x, y),
-            "shape": (hypot(wx - x, wy - y), upper - lower, length, size / 100),
+            "shape": (hypot(wx - x, wy - y), upper - lower, length),
             "direction": degrees(lower),
             "wrist": (wx, wy),
             "angle": angle,
@@ -73,7 +71,7 @@ def solve(side):
     return channels
 
 
-def outline(wrist, phi, length, size, inset):
+def outline(wrist, phi, length, inset):
     """Sweep from the tee hem around the outside elbow. The inner fold
     disappears behind the forearm as it comes up in front of the sleeve."""
     reach = length * 0.36
@@ -85,7 +83,7 @@ def outline(wrist, phi, length, size, inset):
             (0.61 * wrist, -7, 0.28 * wrist, -11, 1, -8),
         ]
     radius = 15 - inset
-    tip = 11.5 * size - inset
+    tip = 11.5 - inset
     handle = radius * 4 / 3 * tan(bend / 4)
     inside = min(radius * tan(bend / 2), reach - 3)
     # At deep bends the forearm occludes the inner edge of the upper arm.
@@ -136,11 +134,10 @@ def arms(s):
 
 
 def heart(s):
-    # The aperture is centred six hand units above the wrists.
+    # While the hands touch, keep the heart anchored to the wrist heights.
     pivot_y = 242
-    lift = [(t, (0, wy - 6 * size / 100 - pivot_y))
-            for t, _, _, _, wy, _, size in MARKS if 56 <= t <= 132]
-    beat = [(0, 0.1), (60, 0.1), (74, 193), (89, 165), (107, 196), (117, 178), (130, 0.1), (180, 0.1)]
+    lift = [(t, (0, wy - 9 - pivot_y)) for t, _, _, _, wy, _, _ in MARKS if 56 <= t <= 132]
+    beat = [(0, 0.1), (60, 0.1), (74, 133), (89, 117), (107, 135), (119, 121), (130, 0.1), (180, 0.1)]
     p = s.layer(
         "Ruby heart",
         "Orbit breath",
@@ -153,13 +150,13 @@ def heart(s):
     p(
         "rim",
         "901126",
-        "256 260 C251 255 236 247 236 236 C236 224 249 221 256 233 "
+        "256 260 C251 255 236 247 236 236 C236 224 249 221 256 232 "
         "C263 221 276 224 276 236 C276 247 261 255 256 260",
     )
     p(
         "candy",
         sun((249, 231), (257, 256), "FF715E", "FF2035", "ED0026", "B00020"),
-        "256 257 C250 252 238 245 238 236 C238 225 250 224 256 236 "
+        "256 257 C250 252 238 245 238 236 C238 225 250 224 256 235 "
         "C262 224 274 225 274 236 C274 245 262 252 256 257",
     )
     p("bounce", "FF6D58", "269 245 C266 250 259 254 256 256 251 252 C257 255 263 249 269 245")

@@ -1,8 +1,8 @@
 [
   {
     "name": "HeartHands",
-    "bytes": 59511,
-    "sha256": "7425e5f9007c3940bc41008d7d207731dbb81b29ab4d2c72337bf6b785667142",
+    "bytes": 58918,
+    "sha256": "5080d449fe88c606f9b28ca9c2d905ba1ee95fd9f2349a1c65249db3651ca559",
     "frames": 180,
     "rate": 60,
     "layers": 34,
@@ -12,9 +12,9 @@
     "minimum_margin": 6,
     "blank": 0,
     "distinct_frames": 180,
-    "cross_mean": 0.5031333446502686,
-    "largest_cross_difference": 0.8364648818969727,
-    "seam": 0.07527446746826172,
-    "p95_delta": 6.930077075958252
+    "cross_mean": 0.5004027207692464,
+    "largest_cross_difference": 0.8283443450927734,
+    "seam": 0.07472419738769531,
+    "p95_delta": 6.903016853332519
   }
 ]

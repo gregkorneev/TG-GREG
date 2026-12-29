@@ -377,9 +377,9 @@ SHA-256 TGS `3aff271f4d190968c2e28d401d670190842cbd13ac3852885d5cfda125f1554c`
 
 ### HeartHands
 
-GREG · **[Poses/HeartHands/HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs)** · 59511 Б
+GREG · **[Poses/HeartHands/HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs)** · 58918 Б
 
-[After Effects](../Poses/HeartHands/HeartHands.aep) · [SVG](../Poses/HeartHands/Design/HeartHands.svg) · [JSON](../Poses/HeartHands/Design/HeartHands.json) · [PNG](../Poses/HeartHands/Design/HeartHands.png) · [WebP](../Poses/HeartHands/Preview/HeartHands.webp) · [Плеер](../Poses/HeartHands/index.html) · [HeartHands-v2.zip](../releases/HeartHands-v2.zip) · [HeartHands-v3.zip](../releases/HeartHands-v3.zip)
+[After Effects](../Poses/HeartHands/HeartHands.aep) · [SVG](../Poses/HeartHands/Design/HeartHands.svg) · [JSON](../Poses/HeartHands/Design/HeartHands.json) · [PNG](../Poses/HeartHands/Design/HeartHands.png) · [WebP](../Poses/HeartHands/Preview/HeartHands.webp) · [Плеер](../Poses/HeartHands/index.html) · [HeartHands-v2.zip](../releases/HeartHands-v2.zip) · [HeartHands-v3.zip](../releases/HeartHands-v3.zip) · [HeartHands-v4.zip](../releases/HeartHands-v4.zip)
 
 | Параметр | Значение |
 | --- | --- |
@@ -388,10 +388,10 @@ GREG · **[Poses/HeartHands/HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs)*
 | Слоёв | 34 |
 | Контуров | 194 |
 | Минимальное поле | 6 пикселей |
-| Минимальный IoU силуэтов в AE и tlottie | 99,80152% |
-| Максимальная средняя ошибка RGB | 0,73339 из 255 |
+| Минимальный IoU силуэтов в AE и tlottie | 99,80454% |
+| Максимальная средняя ошибка RGB | 0,68798 из 255 |
 
-SHA-256 TGS `7425e5f9007c3940bc41008d7d207731dbb81b29ab4d2c72337bf6b785667142`
+SHA-256 TGS `5080d449fe88c606f9b28ca9c2d905ba1ee95fd9f2349a1c65249db3651ca559`
 
 [Воспроизведение](../Poses/HeartHands/Tests/playback.json) · [After Effects](../Poses/HeartHands/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/HeartHands/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/HeartHands/Tests/SHA256SUMS) · [Контакт пальцев и пульс сердца](../Poses/HeartHands/Tests/HeartHands.json)
 

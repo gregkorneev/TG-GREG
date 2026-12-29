@@ -40,6 +40,7 @@ def inspect():
     camera["ks"]["s"] = {"a": 0, "k": [100, 100, 100]}
     framing = {}
     shoulders = []
+    spans = []
 
     with ExitStack() as stack:
         scene = stack.enter_context(Player(raw))
@@ -78,6 +79,9 @@ def inspect():
                 int(np.nonzero(hands)[0].min() - np.nonzero(head.pixels(t)[:, :, 3] >= 128)[0].max() - 1)
             )
             if 56 <= t <= 132:
+                # Check the gesture in shirt space so the camera cannot hide hand growth.
+                pair = [p.pixels(t)[:, :, 3] >= 128 for p in fixed_palms]
+                spans.append(int(np.ptp(np.nonzero(pair[0] | pair[1])[1]) + 1))
                 # Confirm both pairs of fingertips meet, even before the heart appears.
                 join = left[:, 255] & right[:, 256]
                 split = int(np.nonzero(hands)[0].mean())
@@ -99,6 +103,7 @@ def inspect():
         "min_face_gap_px": min(gaps),
         "min_sleeve_overlap_px": min(x for x, y in joints),
         "min_wrist_overlap_px": min(y for x, y in joints),
+        "joined_span_px": [min(spans), max(spans)],
         "min_index_contact_px": min(x for x, y in contact),
         "min_thumb_contact_px": min(y for x, y in contact),
         "lift_px": round(float((centers[0] - centers[1]).min()), 2),

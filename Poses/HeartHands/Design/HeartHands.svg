@@ -87,12 +87,12 @@
       <stop offset="0.667" stop-color="#FFC17D" />
       <stop offset="1.0" stop-color="#EC873C" />
     </linearGradient>
-    <radialGradient id="grad_Palm_L_1" gradientUnits="userSpaceOnUse" cx="17" cy="-10" r="52.009614495783374">
+    <radialGradient id="grad_Palm_L_1" gradientUnits="userSpaceOnUse" cx="15" cy="-8" r="31.622776601683793">
       <stop offset="0.0" stop-color="#FFD99F" />
       <stop offset="0.5" stop-color="#FFC17D" />
       <stop offset="1.0" stop-color="#F8A05B" />
     </radialGradient>
-    <linearGradient id="grad_Palm_L_10" gradientUnits="userSpaceOnUse" x1="26" y1="4" x2="26" y2="18">
+    <linearGradient id="grad_Palm_L_10" gradientUnits="userSpaceOnUse" x1="23" y1="1" x2="23" y2="14">
       <stop offset="0.0" stop-color="#FFDFAD" />
       <stop offset="1.0" stop-color="#FFB875" />
     </linearGradient>
@@ -112,12 +112,12 @@
       <stop offset="0.667" stop-color="#FFC17D" />
       <stop offset="1.0" stop-color="#EC873C" />
     </linearGradient>
-    <radialGradient id="grad_Palm_R_1" gradientUnits="userSpaceOnUse" cx="17" cy="-10" r="52.009614495783374">
+    <radialGradient id="grad_Palm_R_1" gradientUnits="userSpaceOnUse" cx="15" cy="-8" r="31.622776601683793">
       <stop offset="0.0" stop-color="#FFD99F" />
       <stop offset="0.5" stop-color="#FFC17D" />
       <stop offset="1.0" stop-color="#F8A05B" />
     </radialGradient>
-    <linearGradient id="grad_Palm_R_10" gradientUnits="userSpaceOnUse" x1="26" y1="4" x2="26" y2="18">
+    <linearGradient id="grad_Palm_R_10" gradientUnits="userSpaceOnUse" x1="23" y1="1" x2="23" y2="14">
       <stop offset="0.0" stop-color="#FFDFAD" />
       <stop offset="1.0" stop-color="#FFB875" />
     </linearGradient>
@@ -453,24 +453,24 @@
   </g>
   <g id="Forearm_L" transform="translate(186 272) rotate(94.667) scale(1.0 1.0) translate(0 0)">
     <title>Forearm L</title>
-    <path id="Forearm_L_0_edge" d="M-22.46 7.99 C-15.47 10.45 -10.93 12.05 -4.98 14.15 C-3.38 14.71 -1.7 15 0 15 C19.17 17 36.87 10.81 49.16 10.81 L49.16 -10.81 C39.33 -10.81 13.75 -15 4.57 -15 C2.57 -15 2.57 -15 -12.49 -20.31 L-22.46 7.99 Z" fill="#914318" />
-    <path id="Forearm_L_1_skin" d="M-21.6 5.54 C-14.61 8 -10.06 9.6 -4.12 11.7 C-2.8 12.16 -1.4 12.4 0 12.4 C19.17 14.4 36.87 8.21 49.16 8.21 L49.16 -8.21 C39.33 -8.21 13.41 -12.4 4.12 -12.4 C2.12 -12.4 2.12 -12.4 -13.36 -17.85 L-21.6 5.54 Z" fill="url(#grad_Forearm_L_1)" />
+    <path id="Forearm_L_0_edge" d="M-22.46 7.99 C-15.47 10.45 -10.93 12.05 -4.98 14.15 C-3.38 14.71 -1.7 15 0 15 C19.17 17 36.87 11.5 49.16 11.5 L49.16 -11.5 C39.33 -11.5 13.75 -15 4.57 -15 C2.57 -15 2.57 -15 -12.49 -20.31 L-22.46 7.99 Z" fill="#914318" />
+    <path id="Forearm_L_1_skin" d="M-21.6 5.54 C-14.61 8 -10.06 9.6 -4.12 11.7 C-2.8 12.16 -1.4 12.4 0 12.4 C19.17 14.4 36.87 8.9 49.16 8.9 L49.16 -8.9 C39.33 -8.9 13.41 -12.4 4.12 -12.4 C2.12 -12.4 2.12 -12.4 -13.36 -17.85 L-21.6 5.54 Z" fill="url(#grad_Forearm_L_1)" />
     <path id="Forearm_L_2_glint" d="M1 -8 C10.82 -14 31.96 -9 43.16 -8 C29.99 -7 13.77 -11 1 -8 Z" fill="#FFDEA5" />
   </g>
   <g id="Palm_L" transform="translate(182 321) rotate(92) scale(0.94 0.94) translate(0 0)">
     <title>Palm L</title>
     <path id="Palm_L_0_edge" d="M-5 -11 C3 -11 9 -15 17 -15 C25 -15 31 -14 33 -10 C37 -10 40 -6 39 -2 C42 3 38 10 33 10 C30 14 26 14 23 11 C22 10 22 10 22 11 C22 16 14 17 9 14 C2 11 -1 11 -4 11 L-5 -11 Z" fill="#914318" />
-    <path id="Palm_L_1_palm" d="M-7 -9 C3 -9 9 -13 17 -13 C25 -13 30 -12 32 -8 C36 -8 38 -5 36 -2 C40 3 36 8 32 8 C28 13 25 10 22 8 C20 7 19 9 20 11 C20 14 14 15 10 12 C2 9 -2 9 -7 9 L-7 -9 Z" fill="url(#grad_Palm_L_1)" />
+    <path id="Palm_L_1_palm" d="M-7 -9 C3 -9 9 -13 17 -13 C25 -13 30 -12 32 -8 C36 -8 38 -5 36 -2 C40 3 36 8 32 8 C28 13 25 10 22 8 C20 7 19 9 20 11 C20 14 14 15 10 12 C2 9 -2 9 -7 9 C-7 3 -7 -3 -7 -9 Z" fill="url(#grad_Palm_L_1)" />
     <path id="Palm_L_2_little_crease" d="M32 -9 C33 -7 30 -6 24 -6 C30 -4 35 -6 32 -9 Z" fill="#CC682D" />
-    <path id="Palm_L_3_little_knuckle" d="M5 -22 C9 -28 16 -29 21 -27 C16 -32 8 -30 5 -22 Z" fill="#D77836" opacity="0.0" />
+    <path id="Palm_L_3_little_knuckle" d="M4 -19 C7 -24 12 -24 16 -23 C12 -26 7 -26 4 -19 Z" fill="#D77836" opacity="0.0" />
     <path id="Palm_L_4_ring_crease" d="M36 -3 C35 0 31 0 24 -1 C32 2 38 1 36 -3 Z" fill="#CC682D" />
-    <path id="Palm_L_5_ring_knuckle" d="M10 -32 C15 -37 21 -35 24 -34 C20 -38 13 -39 10 -32 Z" fill="#D77836" opacity="0.0" />
+    <path id="Palm_L_5_ring_knuckle" d="M8 -27 C12 -31 16 -30 21 -29 C17 -32 11 -33 8 -27 Z" fill="#D77836" opacity="0.0" />
     <path id="Palm_L_6_middle_crease" d="M34 6 C32 9 28 7 23 5 C29 10 34 10 34 6 Z" fill="#CC682D" />
-    <path id="Palm_L_7_middle_knuckle" d="M17 -41 C22 -43 27 -42 30 -41 C25 -45 21 -45 17 -41 Z" fill="#D77836" opacity="0.0" />
+    <path id="Palm_L_7_middle_knuckle" d="M14 -33 C19 -36 23 -35 28 -35 C23 -38 17 -38 14 -33 Z" fill="#D77836" opacity="0.0" />
     <path id="Palm_L_8_thumb_fold" d="M8 8 C13 8 18 5 21 7 C23 8 23 11 21 12 C21 11 21 10 20 9 C18 7 13 10 8 8 Z" fill="#D07736" />
     <path id="Palm_L_9_ridge" d="M0 -7 C8 -7 15 -14 26 -10 C16 -11 12 -5 0 -7 Z" fill="#FFE6BB" />
-    <path id="Palm_L_10_thumb_pad" d="M15 8 C23 0 38 13 54 24 C35 14 26 10 15 8 Z" fill="url(#grad_Palm_L_10)" opacity="0.0" />
-    <path id="Palm_L_11_index_light" d="M25 -47 C40 -56 57 -49 63 -41 C52 -49 37 -49 25 -47 Z" fill="#FFE3A8" opacity="0.0" />
+    <path id="Palm_L_10_thumb_pad" d="M17 6 C24 -1 33 7 44 14 C33 10 25 6 17 6 Z" fill="url(#grad_Palm_L_10)" opacity="0.0" />
+    <path id="Palm_L_11_index_light" d="M24 -41 C35 -45 45 -40 48 -34 C42 -39 33 -41 24 -41 Z" fill="#FFE3A8" opacity="0.0" />
   </g>
   <g id="Sleeve_R" transform="translate(256 250) rotate(0) scale(-1.0 1.0) translate(-256 -250)">
     <title>Sleeve R</title>
@@ -482,24 +482,24 @@
   </g>
   <g id="Forearm_R" transform="translate(256 250) rotate(0) scale(-1.0 1.0) translate(-256 -250) translate(186 272) rotate(94.667) scale(1.0 1.0) translate(0 0)">
     <title>Forearm R</title>
-    <path id="Forearm_R_0_edge" d="M-22.46 7.99 C-15.47 10.45 -10.93 12.05 -4.98 14.15 C-3.38 14.71 -1.7 15 0 15 C19.17 17 36.87 10.81 49.16 10.81 L49.16 -10.81 C39.33 -10.81 13.75 -15 4.57 -15 C2.57 -15 2.57 -15 -12.49 -20.31 L-22.46 7.99 Z" fill="#914318" />
-    <path id="Forearm_R_1_skin" d="M-21.6 5.54 C-14.61 8 -10.06 9.6 -4.12 11.7 C-2.8 12.16 -1.4 12.4 0 12.4 C19.17 14.4 36.87 8.21 49.16 8.21 L49.16 -8.21 C39.33 -8.21 13.41 -12.4 4.12 -12.4 C2.12 -12.4 2.12 -12.4 -13.36 -17.85 L-21.6 5.54 Z" fill="url(#grad_Forearm_R_1)" />
+    <path id="Forearm_R_0_edge" d="M-22.46 7.99 C-15.47 10.45 -10.93 12.05 -4.98 14.15 C-3.38 14.71 -1.7 15 0 15 C19.17 17 36.87 11.5 49.16 11.5 L49.16 -11.5 C39.33 -11.5 13.75 -15 4.57 -15 C2.57 -15 2.57 -15 -12.49 -20.31 L-22.46 7.99 Z" fill="#914318" />
+    <path id="Forearm_R_1_skin" d="M-21.6 5.54 C-14.61 8 -10.06 9.6 -4.12 11.7 C-2.8 12.16 -1.4 12.4 0 12.4 C19.17 14.4 36.87 8.9 49.16 8.9 L49.16 -8.9 C39.33 -8.9 13.41 -12.4 4.12 -12.4 C2.12 -12.4 2.12 -12.4 -13.36 -17.85 L-21.6 5.54 Z" fill="url(#grad_Forearm_R_1)" />
     <path id="Forearm_R_2_glint" d="M1 -8 C10.82 -14 31.96 -9 43.16 -8 C29.99 -7 13.77 -11 1 -8 Z" fill="#FFDEA5" />
   </g>
   <g id="Palm_R" transform="translate(256 250) rotate(0) scale(-1.0 1.0) translate(-256 -250) translate(182 321) rotate(92) scale(0.94 0.94) translate(0 0)">
     <title>Palm R</title>
     <path id="Palm_R_0_edge" d="M-5 -11 C3 -11 9 -15 17 -15 C25 -15 31 -14 33 -10 C37 -10 40 -6 39 -2 C42 3 38 10 33 10 C30 14 26 14 23 11 C22 10 22 10 22 11 C22 16 14 17 9 14 C2 11 -1 11 -4 11 L-5 -11 Z" fill="#914318" />
-    <path id="Palm_R_1_palm" d="M-7 -9 C3 -9 9 -13 17 -13 C25 -13 30 -12 32 -8 C36 -8 38 -5 36 -2 C40 3 36 8 32 8 C28 13 25 10 22 8 C20 7 19 9 20 11 C20 14 14 15 10 12 C2 9 -2 9 -7 9 L-7 -9 Z" fill="url(#grad_Palm_R_1)" />
+    <path id="Palm_R_1_palm" d="M-7 -9 C3 -9 9 -13 17 -13 C25 -13 30 -12 32 -8 C36 -8 38 -5 36 -2 C40 3 36 8 32 8 C28 13 25 10 22 8 C20 7 19 9 20 11 C20 14 14 15 10 12 C2 9 -2 9 -7 9 C-7 3 -7 -3 -7 -9 Z" fill="url(#grad_Palm_R_1)" />
     <path id="Palm_R_2_little_crease" d="M32 -9 C33 -7 30 -6 24 -6 C30 -4 35 -6 32 -9 Z" fill="#CC682D" />
-    <path id="Palm_R_3_little_knuckle" d="M5 -22 C9 -28 16 -29 21 -27 C16 -32 8 -30 5 -22 Z" fill="#D77836" opacity="0.0" />
+    <path id="Palm_R_3_little_knuckle" d="M4 -19 C7 -24 12 -24 16 -23 C12 -26 7 -26 4 -19 Z" fill="#D77836" opacity="0.0" />
     <path id="Palm_R_4_ring_crease" d="M36 -3 C35 0 31 0 24 -1 C32 2 38 1 36 -3 Z" fill="#CC682D" />
-    <path id="Palm_R_5_ring_knuckle" d="M10 -32 C15 -37 21 -35 24 -34 C20 -38 13 -39 10 -32 Z" fill="#D77836" opacity="0.0" />
+    <path id="Palm_R_5_ring_knuckle" d="M8 -27 C12 -31 16 -30 21 -29 C17 -32 11 -33 8 -27 Z" fill="#D77836" opacity="0.0" />
     <path id="Palm_R_6_middle_crease" d="M34 6 C32 9 28 7 23 5 C29 10 34 10 34 6 Z" fill="#CC682D" />
-    <path id="Palm_R_7_middle_knuckle" d="M17 -41 C22 -43 27 -42 30 -41 C25 -45 21 -45 17 -41 Z" fill="#D77836" opacity="0.0" />
+    <path id="Palm_R_7_middle_knuckle" d="M14 -33 C19 -36 23 -35 28 -35 C23 -38 17 -38 14 -33 Z" fill="#D77836" opacity="0.0" />
     <path id="Palm_R_8_thumb_fold" d="M8 8 C13 8 18 5 21 7 C23 8 23 11 21 12 C21 11 21 10 20 9 C18 7 13 10 8 8 Z" fill="#D07736" />
     <path id="Palm_R_9_ridge" d="M0 -7 C8 -7 15 -14 26 -10 C16 -11 12 -5 0 -7 Z" fill="#FFE6BB" />
-    <path id="Palm_R_10_thumb_pad" d="M15 8 C23 0 38 13 54 24 C35 14 26 10 15 8 Z" fill="url(#grad_Palm_R_10)" opacity="0.0" />
-    <path id="Palm_R_11_index_light" d="M25 -47 C40 -56 57 -49 63 -41 C52 -49 37 -49 25 -47 Z" fill="#FFE3A8" opacity="0.0" />
+    <path id="Palm_R_10_thumb_pad" d="M17 6 C24 -1 33 7 44 14 C33 10 25 6 17 6 Z" fill="url(#grad_Palm_R_10)" opacity="0.0" />
+    <path id="Palm_R_11_index_light" d="M24 -41 C35 -45 45 -40 48 -34 C42 -39 33 -41 24 -41 Z" fill="#FFE3A8" opacity="0.0" />
   </g>
   <g id="Ear_far" transform="translate(256 112) rotate(7.5) scale(0.48 0.48) translate(-610 -345) translate(456.07 439.9) rotate(0) scale(1.0 1.0) translate(-461 -448)">
     <title>Ear far</title>
