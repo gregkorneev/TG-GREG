@@ -19,16 +19,17 @@ MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Li
           ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"),
           ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"), ("Together", "Together"),
           ("ShrugPolo", "ShrugPolo"), ("HeartHands", "HeartHands"), ("JoyStanding", "JoyStanding"),
-          ("JoyBall", "JoyBall"), ("JoyKnit", "JoyKnit"))
+          ("JoyBall", "JoyBall"), ("JoyKnit", "JoyKnit"), ("JoySnow", "JoySnow"))
 
 # These scenes were supplied as finished exports without an After Effects project.
 IMPORTS = {"Ryzhaya", "Hug"}
 STILLS = {"JoyStanding", "JoyKnit"}
-VECTOR_ONLY = IMPORTS | STILLS | {"JoyBall"}
+VECTOR_ONLY = IMPORTS | STILLS | {"JoyBall", "JoySnow"}
 
 # The approved Telegram file keeps its original internal composition name.
 COMPOSITIONS = {"Ksenia-wave": "Ksenia wave"}
 CHARACTERS = {
+    "JoySnow": ("Джой",),
     "JoyKnit": ("Джой",),
     "JoyBall": ("Джой",),
     "JoyStanding": ("Джой",),

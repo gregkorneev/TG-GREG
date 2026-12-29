@@ -114,7 +114,7 @@ async function check() {
       }))
       const paths = await at('#links a').evaluateAll(links => links.map(a => a.getAttribute('href')))
       const {player, ...assets} = skin.files
-      if (imported.has(skin.id) || ['JoyStanding', 'JoyBall', 'JoyKnit'].includes(skin.id)) {
+      if (imported.has(skin.id) || ['JoyStanding', 'JoyBall', 'JoyKnit', 'JoySnow'].includes(skin.id)) {
         assert.equal(player, undefined)
         const extra = skin.id === 'Ryzhaya' ? ['art', 'square', 'webm'] : []
         assert.deepEqual(Object.keys(assets).sort(), ['tgs', 'png', 'json', 'webp', ...extra].sort())
@@ -165,7 +165,16 @@ async function check() {
     assert.ok(await at('#tiles [data-skin="KseniaWave"]').isVisible())
     await search.fill('')
     await selectCharacter('Джой')
-    assert.equal(await count(), 2)
+    assert.equal(await count(), 3)
+    assert.deepEqual(poseOf('JoySnow').variants, ['JoySnow'])
+    await at('#picks [data-skin="JoySnow"]').click()
+    await ready()
+    assert.equal(await at('#download').getAttribute('download'), 'JoySnow.tgs')
+    await frame(0)
+    const cover = await at('#image').evaluate(canvas => canvas.toDataURL())
+    await frame(34)
+    await assertFrame(34)
+    assert.notEqual(await at('#image').evaluate(canvas => canvas.toDataURL()), cover)
     assert.deepEqual(poseOf('JoyKnit').variants, ['JoyKnit', 'JoyStanding'])
     await at('#picks [data-pose="JoyKnit"]').click()
     await ready()

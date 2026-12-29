@@ -36,6 +36,10 @@ PYTHON
 
 Из корня выполни `python3 -B Poses/JoyBall/Source/draw.py`, затем `PYTHONPATH=DurovLab/tools:tools python3 -B Poses/JoyBall/Source/preview.py`. Вторая команда проверяет все 180 кадров двумя движками, сохраняет PNG и анимированный WebP при 30 кадрах/с. Сверь рендеры и обнови манифест сцены перед `make wiki`.
 
+### Снежинка на носу
+
+После сборки JoyKnit выполни `python3 -B Poses/JoySnow/Source/draw.py` и `PYTHONPATH=DurovLab/tools:tools python3 -B Poses/JoySnow/Source/preview.py`. Проверка сравнивает силуэты в tlottie и rlottie на всех 180 кадрах и проверяет переход с последнего кадра на первый в обоих движках. Сверь обложку, кадр 34 и WebP, затем обнови `Poses/JoySnow/Tests/SHA256SUMS` перед `make wiki`.
+
 ## Локальная библиотека скинов
 
 Готовая страница [index.html](../index.html) открывается с диска. В неё встроены TGS, первые кадры, значки и tlottie WASM. Ссылки на AEP, SVG, PNG, JSON, WebP и ZIP ведут в соседние папки. Сервер не требуется.

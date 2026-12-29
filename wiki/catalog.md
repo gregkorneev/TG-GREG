@@ -31,6 +31,7 @@
 | 19 | Джой | [JoyStanding](../Poses/JoyStanding/) | [JoyStanding.tgs](../Poses/JoyStanding/JoyStanding.tgs) | [WebP](../Poses/JoyStanding/Preview/JoyStanding.webp) |
 | 20 | Джой | [JoyBall](../Poses/JoyBall/) | [JoyBall.tgs](../Poses/JoyBall/JoyBall.tgs) | [WebP](../Poses/JoyBall/Preview/JoyBall.webp) |
 | 21 | Джой | [JoyKnit](../Poses/JoyKnit/) | [JoyKnit.tgs](../Poses/JoyKnit/JoyKnit.tgs) | [WebP](../Poses/JoyKnit/Preview/JoyKnit.webp) |
+| 22 | Джой | [JoySnow](../Poses/JoySnow/) | [JoySnow.tgs](../Poses/JoySnow/JoySnow.tgs) | [WebP](../Poses/JoySnow/Preview/JoySnow.webp) |
 
 ## Файлы и результаты проверок
 
@@ -450,3 +451,22 @@ SHA-256 TGS `928b7a86d7a76b9a19841e527cda6300bb26e08daba1f33d1dddd61c83082aed`
 SHA-256 TGS `a2442db569bca9c0bfc2b873f35a238eeaaa09275826a40778575e9e9bcd2132`
 
 [Воспроизведение](../Poses/JoyKnit/Tests/playback.json) · [Суммы файлов](../Poses/JoyKnit/Tests/SHA256SUMS)
+
+### JoySnow
+
+Джой · **[Poses/JoySnow/JoySnow.tgs](../Poses/JoySnow/JoySnow.tgs)** · 11410 Б
+
+[JSON](../Poses/JoySnow/Design/JoySnow.json) · [PNG](../Poses/JoySnow/Tests/TGS-JoySnow-000.png) · [WebP](../Poses/JoySnow/Preview/JoySnow.webp)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 21 |
+| Контуров | 199 |
+| Минимальное поле | 13 пикселей |
+| Проверка анимации | tlottie и rlottie |
+
+SHA-256 TGS `967789a427f49b47a7694dccc07a83599e1ca22023c48b8cddb41c944fe81177`
+
+[Воспроизведение](../Poses/JoySnow/Tests/playback.json) · [Суммы файлов](../Poses/JoySnow/Tests/SHA256SUMS)
