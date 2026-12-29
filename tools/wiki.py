@@ -118,7 +118,7 @@ def markdown(models):
         reports = [f"[Воспроизведение](../{tests}/playback.json)"]
         metrics = []
         if pose in VECTOR_ONLY:
-            label = "Проверка рисунка" if pose in STILLS else "Проверка импорта"
+            label = "Проверка рисунка" if pose in STILLS else "Проверка анимации"
             metrics.append(f"| {label} | tlottie и rlottie |")
         else:
             overlap = f"{data['min_alpha_iou']:.5%}".replace(".", ",")

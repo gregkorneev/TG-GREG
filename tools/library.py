@@ -17,6 +17,7 @@ POSE_STACKS = {
     "Хохот": ("LaughPolo", "Laugh"),
 }
 VECTOR_TITLES = {
+    "JoyBall": ("Красный мячик", "Джой прижимает лапой красный мячик и следит за отскоками, виляя хвостом."),
     "JoyStanding": ("Джой стоит", "Мальтийская болонка. Джой чуть наклонил голову и показал кончик языка."),
     "Ryzhaya": ("Звезда на носу", "Такса держит гирлянду, следит за взлетающей звездой и подмигивает."),
     "Hug": ("Объятия", "Ксения прижимает Таксу к щеке. Обе закрывают глаза, вокруг кружатся снежинки."),
@@ -86,7 +87,9 @@ def entry(number, pose, item):
     if pose in VECTOR_ONLY:
         title, description = VECTOR_TITLES[pose]
         action = "собака стоя мальтезе" if pose in STILLS else "собака Новый год"
-        tags = ["В полный рост"] if pose in STILLS else []
+        if pose == "JoyBall":
+            action = "собака мальтезе болонка игра мяч"
+        tags = ["В полный рост"] if "Джой" in characters(pose) else []
         passed = item["min_margin_px"] > 0 and item["bytes"] == len(raw) <= 65536
     else:
         layers = json.loads(gzip.decompress(raw))["layers"]

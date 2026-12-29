@@ -18,16 +18,18 @@ MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Li
           ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
           ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"),
           ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"), ("Together", "Together"),
-          ("ShrugPolo", "ShrugPolo"), ("HeartHands", "HeartHands"), ("JoyStanding", "JoyStanding"))
+          ("ShrugPolo", "ShrugPolo"), ("HeartHands", "HeartHands"), ("JoyStanding", "JoyStanding"),
+          ("JoyBall", "JoyBall"))
 
 # These scenes were supplied as finished exports without an After Effects project.
 IMPORTS = {"Ryzhaya", "Hug"}
 STILLS = {"JoyStanding"}
-VECTOR_ONLY = IMPORTS | STILLS
+VECTOR_ONLY = IMPORTS | STILLS | {"JoyBall"}
 
 # The approved Telegram file keeps its original internal composition name.
 COMPOSITIONS = {"Ksenia-wave": "Ksenia wave"}
 CHARACTERS = {
+    "JoyBall": ("Джой",),
     "JoyStanding": ("Джой",),
     "KseniaWave": ("Ксения",),
     "Ryzhaya": ("Такса",),
@@ -669,7 +671,7 @@ if __name__ == "__main__":
     for pose, movie in MODELS:
         folder = POSES_DIR / pose
         if pose in VECTOR_ONLY:
-            if pose in STILLS:
+            if pose not in IMPORTS:
                 subprocess.run([sys.executable, "-B", folder / "Source/draw.py", "--check"], check=True)
             verify_import(folder, movie)
             continue

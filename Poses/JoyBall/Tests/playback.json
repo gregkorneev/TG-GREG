@@ -1,0 +1,15 @@
+{
+  "sha256": "928b7a86d7a76b9a19841e527cda6300bb26e08daba1f33d1dddd61c83082aed",
+  "tlottie": {
+    "frames": 180,
+    "fps": 60.0,
+    "distinct": 174,
+    "minimum_margin": 24
+  },
+  "rlottie": {
+    "frames": 180,
+    "fps": 60.0,
+    "distinct": 171,
+    "minimum_margin": 24
+  }
+}

@@ -32,6 +32,10 @@ PYTHON
 
 После сверки рисунка обнови `Tests/SHA256SUMS`. При `make check` генератор сравнивает рисунок с JSON.
 
+### Игра с мячиком
+
+Из корня выполни `python3 -B Poses/JoyBall/Source/draw.py`, затем `PYTHONPATH=DurovLab/tools:tools python3 -B Poses/JoyBall/Source/preview.py`. Вторая команда проверяет все 180 кадров двумя движками, сохраняет PNG и анимированный WebP при 30 кадрах/с. Сверь рендеры и обнови манифест сцены перед `make wiki`.
+
 ## Локальная библиотека скинов
 
 Готовая страница [index.html](../index.html) открывается с диска. В неё встроены TGS, первые кадры, значки и tlottie WASM. Ссылки на AEP, SVG, PNG, JSON, WebP и ZIP ведут в соседние папки. Сервер не требуется.

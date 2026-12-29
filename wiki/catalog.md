@@ -29,6 +29,7 @@
 | 17 | GREG | [ShrugPolo](../Poses/ShrugPolo/) | [ShrugPolo.tgs](../Poses/ShrugPolo/ShrugPolo.tgs) | [WebP](../Poses/ShrugPolo/Preview/ShrugPolo.webp) |
 | 18 | GREG | [HeartHands](../Poses/HeartHands/) | [HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs) | [WebP](../Poses/HeartHands/Preview/HeartHands.webp) |
 | 19 | Джой | [JoyStanding](../Poses/JoyStanding/) | [JoyStanding.tgs](../Poses/JoyStanding/JoyStanding.tgs) | [WebP](../Poses/JoyStanding/Preview/JoyStanding.webp) |
+| 20 | Джой | [JoyBall](../Poses/JoyBall/) | [JoyBall.tgs](../Poses/JoyBall/JoyBall.tgs) | [WebP](../Poses/JoyBall/Preview/JoyBall.webp) |
 
 ## Файлы и результаты проверок
 
@@ -307,7 +308,7 @@ SHA-256 TGS `8e5634c9263fe00d8fde29337f1bfaabe2de72dea4051b562f64f84e7d99592e`
 | Слоёв | 31 |
 | Контуров | 63 |
 | Минимальное поле | 14 пикселей |
-| Проверка импорта | tlottie и rlottie |
+| Проверка анимации | tlottie и rlottie |
 
 SHA-256 TGS `070035dcdbcfb7a5a9c7ce667c363df0fa21c882cfdc6431ff9d86773f18c651`
 
@@ -326,7 +327,7 @@ SHA-256 TGS `070035dcdbcfb7a5a9c7ce667c363df0fa21c882cfdc6431ff9d86773f18c651`
 | Слоёв | 70 |
 | Контуров | 487 |
 | Минимальное поле | 17 пикселей |
-| Проверка импорта | tlottie и rlottie |
+| Проверка анимации | tlottie и rlottie |
 
 SHA-256 TGS `4279ec4d02da37941770d74866c8cdd1131901ad7ed0813e26bccd41066b217f`
 
@@ -410,3 +411,22 @@ SHA-256 TGS `7444c0d7df000049e472a9ae29ba83dfbf83769ca9f7e98f3a9e910bf030af5a`
 SHA-256 TGS `d2f5050a33f41bb8e0f07b6eb17b7bf4f9b4285c532a630c57591ddd3477226a`
 
 [Воспроизведение](../Poses/JoyStanding/Tests/playback.json) · [Суммы файлов](../Poses/JoyStanding/Tests/SHA256SUMS)
+
+### JoyBall
+
+Джой · **[Poses/JoyBall/JoyBall.tgs](../Poses/JoyBall/JoyBall.tgs)** · 5735 Б
+
+[JSON](../Poses/JoyBall/Design/JoyBall.json) · [PNG](../Poses/JoyBall/Tests/TGS-JoyBall-000.png) · [WebP](../Poses/JoyBall/Preview/JoyBall.webp)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Цикл | 180 кадров · 60 кадров/с · 3 с |
+| Слоёв | 10 |
+| Контуров | 106 |
+| Минимальное поле | 24 пикселей |
+| Проверка анимации | tlottie и rlottie |
+
+SHA-256 TGS `928b7a86d7a76b9a19841e527cda6300bb26e08daba1f33d1dddd61c83082aed`
+
+[Воспроизведение](../Poses/JoyBall/Tests/playback.json) · [Суммы файлов](../Poses/JoyBall/Tests/SHA256SUMS)
