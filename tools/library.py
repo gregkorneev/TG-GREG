@@ -13,12 +13,14 @@ OUTPUT = ROOT / "index.html"
 
 # Only shared poses need an entry. The first scene is the default outfit.
 POSE_STACKS = {
+    "Джой стоит": ("JoyKnit", "JoyStanding"),
     "Стоя": ("Standing", "Casual"),
     "Хохот": ("LaughPolo", "Laugh"),
 }
 VECTOR_TITLES = {
     "JoyBall": ("Красный мячик", "Джой прижимает лапой красный мячик и следит за отскоками, виляя хвостом."),
-    "JoyStanding": ("Джой стоит", "Мальтийская болонка. Джой чуть наклонил голову и показал кончик языка."),
+    "JoyKnit": ("Новогодний свитер", "Джой в тёмно-зелёном свитере с высоким воротом и красно-белыми леденцами."),
+    "JoyStanding": ("Без свитера", "Мальтийская болонка. Джой чуть наклонил голову и показал кончик языка."),
     "Ryzhaya": ("Звезда на носу", "Такса держит гирлянду, следит за взлетающей звездой и подмигивает."),
     "Hug": ("Объятия", "Ксения прижимает Таксу к щеке. Обе закрывают глаза, вокруг кружатся снежинки."),
 }
@@ -87,6 +89,8 @@ def entry(number, pose, item):
     if pose in VECTOR_ONLY:
         title, description = VECTOR_TITLES[pose]
         action = "собака стоя мальтезе" if pose in STILLS else "собака Новый год"
+        if pose == "JoyKnit":
+            action += " Новый год вязка"
         if pose == "JoyBall":
             action = "собака мальтезе болонка игра мяч"
         tags = ["В полный рост"] if "Джой" in characters(pose) else []

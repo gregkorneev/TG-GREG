@@ -114,7 +114,7 @@ async function check() {
       }))
       const paths = await at('#links a').evaluateAll(links => links.map(a => a.getAttribute('href')))
       const {player, ...assets} = skin.files
-      if (imported.has(skin.id) || ['JoyStanding', 'JoyBall'].includes(skin.id)) {
+      if (imported.has(skin.id) || ['JoyStanding', 'JoyBall', 'JoyKnit'].includes(skin.id)) {
         assert.equal(player, undefined)
         const extra = skin.id === 'Ryzhaya' ? ['art', 'square', 'webm'] : []
         assert.deepEqual(Object.keys(assets).sort(), ['tgs', 'png', 'json', 'webp', ...extra].sort())
@@ -166,10 +166,21 @@ async function check() {
     await search.fill('')
     await selectCharacter('Джой')
     assert.equal(await count(), 2)
+    assert.deepEqual(poseOf('JoyKnit').variants, ['JoyKnit', 'JoyStanding'])
+    await at('#picks [data-pose="JoyKnit"]').click()
+    await ready()
+    await at('#outfits [data-skin="JoyKnit"]').click()
+    await ready()
+    assert.equal(await at('#download').getAttribute('download'), 'JoyKnit.tgs')
+    assert.ok(await at('#play').isDisabled())
+    await at('#picks [data-skin="JoyBall"]').click()
+    await ready()
     assert.equal(await at('#download').getAttribute('download'), 'JoyBall.tgs')
     await frame(48)
     await assertFrame(48)
-    await at('#picks [data-skin="JoyStanding"]').click()
+    await at('#picks [data-pose="JoyKnit"]').click()
+    await ready()
+    await at('#outfits [data-skin="JoyStanding"]').click()
     await ready()
     assert.equal(await at('#download').getAttribute('download'), 'JoyStanding.tgs')
     assert.ok(await at('#play').isDisabled())
