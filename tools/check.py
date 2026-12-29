@@ -92,18 +92,16 @@ def verify_archive(path):
 def verify_releases(pose, name):
     releases = ROOT / "releases"
     archives = sorted(releases.glob(f"{pose}-v[0-9]*.zip"))
-    if pose == "ShrugPolo":
+    if pose in {"ShrugPolo", "HeartHands"}:
         if len(archives) != 1:
-            raise ValueError("Keep only the current ShrugPolo release")
+            raise ValueError(f"Keep only the current {pose} release")
         current, = archives
         with ZipFile(current) as archive:
             packed = archive.read(f"{current.stem}/{name}.tgs")
             if packed != (POSES_DIR / pose / f"{name}.tgs").read_bytes():
-                raise ValueError("ShrugPolo archive differs from the current animation")
-    else:
-        first = 2 if pose == "HeartHands" else 1
-        if (releases / f"{pose}-v{first}.zip") not in archives:
-            raise ValueError(f"Missing required release for {pose} v{first}")
+                raise ValueError(f"{pose} archive differs from the current animation")
+    elif (releases / f"{pose}-v1.zip") not in archives:
+        raise ValueError(f"Missing required release for {pose} v1")
     for path in archives:
         verify_archive(path)
 
