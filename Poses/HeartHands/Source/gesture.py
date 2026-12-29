@@ -9,19 +9,22 @@ from rig import bez, keys, line, oval, sun
 
 # Frame, elbow, wrist, angle of the palm, size of the palm.
 # The wrist travels in front of the elbow as the fingers turn towards one another.
+# Bring the joined hands towards the viewer. At both scales their inner
+# tips stay on the centreline, 70 hand units from each wrist.
+JOIN_X = 256 - 70 * .73
 MARKS = [
     (0, 186, 272, 182, 321, 92, 94),
     (10, 184, 273, 180, 322, 94, 94),
     (20, 177, 274, 186, 314, 76, 96),
-    (33, 165, 275, 199, 287, 34, 99),
-    (44, 163, 273, 201, 260, 5, 100),
-    (56, 171, 271, 211, 253, 0, 100),
-    (75, 172, 269, 211, 251, 0, 100),
-    (96, 171, 271, 211, 253, 0, 100),
-    (117, 172, 270, 211, 252, 0, 100),
-    (132, 171, 271, 211, 253, 0, 100),
-    (143, 164, 274, 199, 262, 7, 100),
-    (154, 169, 275, 196, 293, 43, 98),
+    (33, 164, 278, 191, 288, 22, 90),
+    (44, 158, 276, 192, 261, 7, 76),
+    (56, 164, 274, JOIN_X, 254, 0, 73),
+    (75, 151, 283, 186, 267, 0, 100),
+    (96, 149, 285, 186, 269, 0, 100),
+    (117, 151, 284, 186, 268, 0, 100),
+    (132, 164, 274, JOIN_X, 254, 0, 73),
+    (143, 158, 276, 192, 263, 9, 76),
+    (154, 167, 279, 192, 294, 29, 90),
     (170, 185, 273, 180, 323, 96, 94),
     (180, 186, 272, 182, 321, 92, 94),
 ]
@@ -57,7 +60,7 @@ def solve(side):
         values = {
             "sleeve": (x - dx * 0.36, y - dy * 0.36, dy / length, -dx / length, 225 - sy),
             "elbow": (x, y),
-            "shape": (hypot(wx - x, wy - y), upper - lower, length),
+            "shape": (hypot(wx - x, wy - y), upper - lower, length, size / 100),
             "direction": degrees(lower),
             "wrist": (wx, wy),
             "angle": angle,
@@ -70,7 +73,7 @@ def solve(side):
     return channels
 
 
-def outline(wrist, phi, length, inset):
+def outline(wrist, phi, length, size, inset):
     """Sweep from the tee hem around the outside elbow. The inner fold
     disappears behind the forearm as it comes up in front of the sleeve."""
     reach = length * 0.36
@@ -82,7 +85,7 @@ def outline(wrist, phi, length, inset):
             (0.61 * wrist, -7, 0.28 * wrist, -11, 1, -8),
         ]
     radius = 15 - inset
-    tip = 11.5 - inset
+    tip = 11.5 * size - inset
     handle = radius * 4 / 3 * tan(bend / 4)
     inside = min(radius * tan(bend / 2), reach - 3)
     # At deep bends the forearm occludes the inner edge of the upper arm.
@@ -133,28 +136,31 @@ def arms(s):
 
 
 def heart(s):
-    # While the hands touch, keep the heart anchored to the wrist heights.
-    lift = [(t, wy - 253) for t, _, _, _, wy, _, _ in MARKS if 56 <= t <= 132]
-    beat = [(0, 0.1), (60, 0.1), (74, 88), (89, 68), (107, 90), (119, 76), (130, 0.1), (180, 0.1)]
+    # The aperture is centred six hand units above the wrists.
+    pivot_y = 242
+    lift = [(t, (0, wy - 6 * size / 100 - pivot_y))
+            for t, _, _, _, wy, _, size in MARKS if 56 <= t <= 132]
+    beat = [(0, 0.1), (60, 0.1), (74, 193), (89, 165), (107, 196), (117, 178), (130, 0.1), (180, 0.1)]
     p = s.layer(
         "Ruby heart",
         "Orbit breath",
-        (256, 242),
-        at=[(t, (0, y + 2)) for t, y in lift],
-        scale=[(t, (k, k)) for t, k in beat],
+        (256, pivot_y),
+        at=lift,
+        scale=[(t, (k, round(k * .89, 2))) for t, k in beat],
         opacity=[(0, 0), (60, 0), (65, 100), (125, 100), (130, 0), (180, 0)],
     )
+    smooth(s.current, "p")
     p(
         "rim",
         "901126",
-        "256 260 C251 255 236 247 236 236 C236 225 249 221 256 230 "
-        "C263 221 276 225 276 236 C276 247 261 255 256 260",
+        "256 260 C251 255 236 247 236 236 C236 224 249 221 256 233 "
+        "C263 221 276 224 276 236 C276 247 261 255 256 260",
     )
     p(
         "candy",
-        sun((249, 231), (257, 256), "FF8E78", "FF3842", "EA1029", "AD0723"),
-        "256 257 C250 252 238 245 238 236 C238 226 250 224 256 233 "
-        "C262 224 274 226 274 236 C274 245 262 252 256 257",
+        sun((249, 231), (257, 256), "FF715E", "FF2035", "ED0026", "B00020"),
+        "256 257 C250 252 238 245 238 236 C238 225 250 224 256 236 "
+        "C262 224 274 225 274 236 C274 245 262 252 256 257",
     )
     p("bounce", "FF6D58", "269 245 C266 250 259 254 256 256 251 252 C257 255 263 249 269 245")
     p("shine", "FFF4DC", "241 235 C241 230 248 227 250 231 C250 233 246 231 244 236 C243 238 241 237 241 235")

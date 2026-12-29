@@ -1,5 +1,5 @@
 {
-  "sha256": "7444c0d7df000049e472a9ae29ba83dfbf83769ca9f7e98f3a9e910bf030af5a",
+  "sha256": "7425e5f9007c3940bc41008d7d207731dbb81b29ab4d2c72337bf6b785667142",
   "frames": 180,
   "framing": {
     "0": {
@@ -27,26 +27,31 @@
       "lower_body_px": 21623
     }
   },
-  "min_shoulder_overlap_px": 955,
-  "min_face_gap_px": 6,
+  "min_shoulder_overlap_px": 961,
+  "min_face_gap_px": 5,
   "min_sleeve_overlap_px": 37,
-  "min_wrist_overlap_px": 123,
-  "min_index_contact_px": 10,
+  "min_wrist_overlap_px": 76,
+  "min_index_contact_px": 9,
   "min_thumb_contact_px": 9,
-  "lift_px": 95.18,
+  "lift_px": 88.99,
   "seam_px": 0.175,
   "max_heart_overlap_px": 0,
   "red_pixels": {
-    "32": 8,
-    "64": 30,
-    "100": 66,
-    "512": 1762
+    "20": 10,
+    "32": 30,
+    "64": 112,
+    "100": 276,
+    "512": 7357
+  },
+  "min_red_between_beats": {
+    "20": 10,
+    "32": 21
   },
   "heart_areas_px": [
     0,
-    1836,
-    1082,
-    1922,
+    7652,
+    5548,
+    7892,
     0
   ]
 }
