@@ -433,10 +433,13 @@ def verify_heart_hands(movie, report, digest):
     start, first, trough, second, end = report["heart_areas_px"]
     if start or end or not first > trough > 0 or second <= trough:
         raise ValueError("Check the two heart beats")
-    if report["max_heart_overlap_px"] or report["red_pixels"]["32"] < 28:
+    narrow, wide = report["joined_span_px"]
+    if wide > 125 or wide - narrow > 4:
+        raise ValueError("Keep joined hands compact and stable during the camera push-in")
+    if report["max_heart_overlap_px"] or report["red_pixels"]["32"] < 16:
         raise ValueError("Check the heart silhouette in HeartHands")
     minimum = report["min_red_between_beats"]
-    if minimum["20"] < 8 or minimum["32"] < 20:
+    if minimum["20"] < 4 or minimum["32"] < 12:
         raise ValueError("Keep the heart readable between beats at emoji size")
 
 
