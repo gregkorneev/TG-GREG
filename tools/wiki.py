@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
-from check import COMPOSITIONS, IMPORTS, MODELS, POSES_DIR, ROOT, character, imported_playback
+from check import COMPOSITIONS, STILLS, VECTOR_ONLY, MODELS, POSES_DIR, ROOT, character, imported_playback
 import library
 
 WIKI = ROOT / "wiki"
@@ -40,7 +40,7 @@ def describe(pose, name):
         "frames": movie["op"] - movie["ip"],
         "layers": len(movie["layers"]),
     }
-    if pose in IMPORTS:
+    if pose in VECTOR_ONLY:
         item["min_margin_px"] = imported_playback(folder, name, movie, raw)
         types = [shape["ty"] for layer in movie["layers"] for shape in shapes(layer["shapes"])]
         item.update(paths=types.count("sh"), gradients=types.count("gf"))
@@ -117,8 +117,9 @@ def markdown(models):
         tests = (Path(tgs).parent / "Tests").as_posix()
         reports = [f"[Воспроизведение](../{tests}/playback.json)"]
         metrics = []
-        if pose in IMPORTS:
-            metrics.append("| Проверка импорта | tlottie и rlottie |")
+        if pose in VECTOR_ONLY:
+            label = "Проверка рисунка" if pose in STILLS else "Проверка импорта"
+            metrics.append(f"| {label} | tlottie и rlottie |")
         else:
             overlap = f"{data['min_alpha_iou']:.5%}".replace(".", ",")
             error = f"{data['max_rgb_mae']:.5f}".replace(".", ",")
@@ -138,7 +139,7 @@ def markdown(models):
             "| Параметр | Значение |",
             "| --- | --- |",
             f"| Холст | {data['width']} × {data['height']} |",
-            f"| Цикл | {data['frames']} кадров · {data['fps']} кадров/с · "
+            "| Рисунок | 1 кадр |" if pose in STILLS else f"| Цикл | {data['frames']} кадров · {data['fps']} кадров/с · "
             f"{data['frames'] / data['fps']:g} с |",
             f"| Слоёв | {data['layers']} |",
             f"| Контуров | {data['paths']} |",

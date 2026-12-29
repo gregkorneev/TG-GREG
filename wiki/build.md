@@ -15,6 +15,23 @@
 
 [Makefile](../Makefile) запускает проверку вики и [tools/check.py](../tools/check.py). Для неё достаточно Make, Python 3.9+ и Node.js 22. Она проверяет сохранённые отчёты, манифесты и все архивы в `releases/`, заново собирает в отдельных временных папках JSON, TGS, SVG, HTML и отчёт Bodymovin-TG. Сравнение побайтовое. Для нового рендера After Effects нужны отдельные команды ниже.
 
+## Рисунок Джоя
+
+Один кадр в `STILLS` отключает воспроизведение. Команда `python3 -B Poses/JoyStanding/Source/draw.py` создаёт JSON и TGS. Для проверки в обоих движках и обновления PNG и WebP нужны зависимости рендера.
+
+```sh
+PYTHONPATH=DurovLab/tools:tools python3 -B - <<'PYTHON'
+from pathlib import Path
+from PIL import Image
+from preview_imports import preview
+folder = Path("Poses/JoyStanding")
+preview(folder, folder.name)
+Image.open(folder / "Tests/TGS-JoyStanding-000.png").save(folder / "Preview/JoyStanding.webp", lossless=True)
+PYTHON
+```
+
+После сверки рисунка обнови `Tests/SHA256SUMS`. При `make check` генератор сравнивает рисунок с JSON.
+
 ## Локальная библиотека скинов
 
 Готовая страница [index.html](../index.html) открывается с диска. В неё встроены TGS, первые кадры, значки и tlottie WASM. Ссылки на AEP, SVG, PNG, JSON, WebP и ZIP ведут в соседние папки. Сервер не требуется.

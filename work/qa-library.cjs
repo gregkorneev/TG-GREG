@@ -24,7 +24,7 @@ async function check() {
     await page.setContent(html)
     const at = selector => page.locator(selector)
     const shot = name => page.screenshot({path:path.join(out, 'library-'+name+'.png')})
-    const ready = () => at('#play:enabled').waitFor({timeout:6000})
+    const ready = () => at('#play:enabled, body:has(#timeline[max="0"]) #image:visible').waitFor({timeout:6000})
     const frame = n => at('#timeline').evaluate((el, number) => {
       el.value = number
       el.dispatchEvent(new Event('input'))
@@ -69,8 +69,14 @@ async function check() {
     assert.ok(await at('img').evaluateAll(items => items.every(img => img.naturalWidth > 0)))
     assert.equal(await at('#title').innerText(), data.poses[0].title)
     await assertFrame(0)
+    if (data.poses[0].variants.includes('JoyStanding')) {
+      assert.ok(await at('#play').isDisabled())
+      await at('#picks [data-pose="HeartHands"]').click()
+      await ready()
+    }
+    await frame(0)
     await at('#prev').click()
-    await assertFrame(data.skins[0].frames - 1)
+    await assertFrame(Number(await at('#timeline').getAttribute('max')))
     await at('#next').click()
     await assertFrame(0)
     await at('#speed').selectOption('.5')
@@ -97,7 +103,7 @@ async function check() {
         assert.equal(await at('#stage').getAttribute('data-bg'),tone)
       }
       await frame(30)
-      await assertFrame(30)
+      await assertFrame(Math.min(30, skin.frames - 1))
       assert.equal(await at('#title').innerText(),pose.title)
       assert.equal(await at('#tiles '+key).getAttribute('aria-pressed'),'true')
       assert.equal(await at('#image').isVisible(),true)
@@ -108,7 +114,7 @@ async function check() {
       }))
       const paths = await at('#links a').evaluateAll(links => links.map(a => a.getAttribute('href')))
       const {player, ...assets} = skin.files
-      if (imported.has(skin.id)) {
+      if (imported.has(skin.id) || skin.id === "JoyStanding") {
         assert.equal(player, undefined)
         const extra = skin.id === 'Ryzhaya' ? ['art', 'square', 'webm'] : []
         assert.deepEqual(Object.keys(assets).sort(), ['tgs', 'png', 'json', 'webp', ...extra].sort())
@@ -131,7 +137,7 @@ async function check() {
     await ready()
     await frame(0)
     assert.equal(await at('#title').innerText(),data.poses[0].title)
-    await at('#speed').selectOption('1')
+    if (await at('#speed').isEnabled()) await at('#speed').selectOption('1')
     await at('#collection').evaluate(section => section.scrollIntoView({block:'start'}))
     await shot('catalog')
     const search = at('#query')
@@ -158,6 +164,10 @@ async function check() {
     assert.equal(await count(), posesFor('Ксения'))
     assert.ok(await at('#tiles [data-skin="KseniaWave"]').isVisible())
     await search.fill('')
+    await selectCharacter('Джой')
+    assert.equal(await count(), 1)
+    assert.equal(await at('#download').getAttribute('download'), 'JoyStanding.tgs')
+    assert.ok(await at('#play').isDisabled())
     await selectCharacter('GREG')
     assert.equal(await count(), posesFor('GREG'))
     assert.equal(await at('#picks button:visible').count(), posesFor('GREG'))
@@ -263,7 +273,7 @@ async function check() {
     await at('#tiles button').last().click()
     await ready()
     assert.equal(await at('#title').innerText(),data.poses.at(-1).title)
-    await at('#picks button').first().click()
+    await at('#picks [data-pose="HeartHands"]').click()
     await ready()
     await frame(0)
     await at('#sizes').scrollIntoViewIfNeeded()

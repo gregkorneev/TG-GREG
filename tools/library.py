@@ -6,7 +6,7 @@ from html import unescape
 from pathlib import Path
 import re
 
-from check import IMPORTS, POSES_DIR, ROOT, SHARED, characters
+from check import STILLS, VECTOR_ONLY, POSES_DIR, ROOT, SHARED, characters
 
 SOURCE = ROOT / "library"
 OUTPUT = ROOT / "index.html"
@@ -16,7 +16,8 @@ POSE_STACKS = {
     "Стоя": ("Standing", "Casual"),
     "Хохот": ("LaughPolo", "Laugh"),
 }
-IMPORT_TITLES = {
+VECTOR_TITLES = {
+    "JoyStanding": ("Джой стоит", "Мальтийская болонка. Джой чуть наклонил голову и показал кончик языка."),
     "Ryzhaya": ("Звезда на носу", "Такса держит гирлянду, следит за взлетающей звездой и подмигивает."),
     "Hug": ("Объятия", "Ксения прижимает Таксу к щеке. Обе закрывают глаза, вокруг кружатся снежинки."),
 }
@@ -82,10 +83,10 @@ def entry(number, pose, item):
         if not (ROOT / path).is_file():
             raise FileNotFoundError(path)
     raw = (ROOT / files["tgs"]).read_bytes()
-    if pose in IMPORTS:
-        title, description = IMPORT_TITLES[pose]
-        action = "собака Новый год"
-        tags = []
+    if pose in VECTOR_ONLY:
+        title, description = VECTOR_TITLES[pose]
+        action = "собака стоя мальтезе" if pose in STILLS else "собака Новый год"
+        tags = ["В полный рост"] if pose in STILLS else []
         passed = item["min_margin_px"] > 0 and item["bytes"] == len(raw) <= 65536
     else:
         layers = json.loads(gzip.decompress(raw))["layers"]

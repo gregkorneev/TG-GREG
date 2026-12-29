@@ -28,6 +28,7 @@
 | 16 | GREG и Ксения | [Together](../Poses/Together/) | [Together.tgs](../Poses/Together/Together.tgs) | [WebP](../Poses/Together/Preview/Together.webp) |
 | 17 | GREG | [ShrugPolo](../Poses/ShrugPolo/) | [ShrugPolo.tgs](../Poses/ShrugPolo/ShrugPolo.tgs) | [WebP](../Poses/ShrugPolo/Preview/ShrugPolo.webp) |
 | 18 | GREG | [HeartHands](../Poses/HeartHands/) | [HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs) | [WebP](../Poses/HeartHands/Preview/HeartHands.webp) |
+| 19 | Джой | [JoyStanding](../Poses/JoyStanding/) | [JoyStanding.tgs](../Poses/JoyStanding/JoyStanding.tgs) | [WebP](../Poses/JoyStanding/Preview/JoyStanding.webp) |
 
 ## Файлы и результаты проверок
 
@@ -390,3 +391,22 @@ GREG · **[Poses/HeartHands/HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs)*
 SHA-256 TGS `7444c0d7df000049e472a9ae29ba83dfbf83769ca9f7e98f3a9e910bf030af5a`
 
 [Воспроизведение](../Poses/HeartHands/Tests/playback.json) · [After Effects](../Poses/HeartHands/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/HeartHands/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/HeartHands/Tests/SHA256SUMS) · [Контакт пальцев и пульс сердца](../Poses/HeartHands/Tests/HeartHands.json)
+
+### JoyStanding
+
+Джой · **[Poses/JoyStanding/JoyStanding.tgs](../Poses/JoyStanding/JoyStanding.tgs)** · 3298 Б
+
+[JSON](../Poses/JoyStanding/Design/JoyStanding.json) · [PNG](../Poses/JoyStanding/Tests/TGS-JoyStanding-000.png) · [WebP](../Poses/JoyStanding/Preview/JoyStanding.webp)
+
+| Параметр | Значение |
+| --- | --- |
+| Холст | 512 × 512 |
+| Рисунок | 1 кадр |
+| Слоёв | 9 |
+| Контуров | 48 |
+| Минимальное поле | 28 пикселей |
+| Проверка рисунка | tlottie и rlottie |
+
+SHA-256 TGS `d2f5050a33f41bb8e0f07b6eb17b7bf4f9b4285c532a630c57591ddd3477226a`
+
+[Воспроизведение](../Poses/JoyStanding/Tests/playback.json) · [Суммы файлов](../Poses/JoyStanding/Tests/SHA256SUMS)

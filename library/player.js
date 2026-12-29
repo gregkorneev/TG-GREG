@@ -71,7 +71,7 @@ function describe(skin) {
   $('size-name').textContent = skin.character + ' · ' + skin.title
   canvas.setAttribute('aria-label', skin.title + '. ' + skin.description)
   const facts = [
-    ['Длительность', format(skin.frames / skin.fps) + ' с'],
+    skin.frames === 1 ? ['Рисунок', '1 кадр'] : ['Длительность', format(skin.frames / skin.fps) + ' с'],
     ['Частота', skin.fps + ' FPS'],
     ['Размер TGS', format(skin.bytes) + ' Б'],
     ['Слоёв', skin.layers], ['Контуров', skin.paths], ['Градиентов', skin.gradients],
@@ -83,7 +83,7 @@ function describe(skin) {
   }))
   $('check').classList.toggle('pass', skin.passed)
   $('check').querySelector('span').textContent = skin.passed
-    ? 'Локальные проверки пройдены · ' + skin.frames + ' кадров'
+    ? 'Локальные проверки пройдены · ' + (skin.frames === 1 ? '1 кадр' : skin.frames + ' кадров')
     : 'Проверьте локальные отчёты этой сцены'
   $('download').href = 'data:application/octet-stream;base64,' + skin.data
   $('download').download = skin.name + '.tgs'
@@ -124,7 +124,7 @@ function draw(n) {
 
 function play(enabled) {
   cancelAnimationFrame(raf)
-  running = enabled && Boolean(movie)
+  running = enabled && Boolean(movie) && active.frames > 1
   const label = running ? 'Пауза' : 'Воспроизвести'
   $('play').title = $('motion').textContent = label
   $('play').setAttribute('aria-label', label)
@@ -196,8 +196,9 @@ async function choose(skin, autoplay, keepFrame = false) {
     draw(start)
     canvas.hidden = false
     $('fallback').hidden = true
-    controls.forEach(control => { control.disabled = false })
+    controls.forEach(control => { control.disabled = skin.frames === 1 })
     play(autoplay && !document.hidden)
+    if (skin.frames === 1) $('motion').textContent = 'Рисунок'
   } catch {
     if (ticket !== request) return
     release()
