@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
-from check import COMPOSITIONS, STILLS, VECTOR_ONLY, MODELS, POSES_DIR, ROOT, character, imported_playback
+from check import COMPOSITIONS, VECTOR_ONLY, MODELS, POSES_DIR, ROOT, character, imported_playback
 import library
 
 WIKI = ROOT / "wiki"
@@ -118,8 +118,7 @@ def markdown(models):
         reports = [f"[Воспроизведение](../{tests}/playback.json)"]
         metrics = []
         if pose in VECTOR_ONLY:
-            label = "Проверка рисунка" if pose in STILLS else "Проверка анимации"
-            metrics.append(f"| {label} | tlottie и rlottie |")
+            metrics.append("| Проверка анимации | tlottie и rlottie |")
         else:
             overlap = f"{data['min_alpha_iou']:.5%}".replace(".", ",")
             error = f"{data['max_rgb_mae']:.5f}".replace(".", ",")
@@ -139,7 +138,7 @@ def markdown(models):
             "| Параметр | Значение |",
             "| --- | --- |",
             f"| Холст | {data['width']} × {data['height']} |",
-            "| Рисунок | 1 кадр |" if pose in STILLS else f"| Цикл | {data['frames']} кадров · {data['fps']} кадров/с · "
+            f"| Цикл | {data['frames']} кадров · {data['fps']} кадров/с · "
             f"{data['frames'] / data['fps']:g} с |",
             f"| Слоёв | {data['layers']} |",
             f"| Контуров | {data['paths']} |",

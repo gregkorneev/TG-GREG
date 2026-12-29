@@ -1,21 +1,17 @@
-"""Standing winter portrait with ribbing and striped candy canes."""
-import gzip
-import json
+"""Winter coat, candy-cane sweater and folded ears for JoySnow."""
 from math import cos, radians, sin
-from pathlib import Path
-import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT.parent / "JoyStanding/Source"))
-from draw import scene, shape, coat, point, WHITE, SHADE
+from maltese import Maltese, SHADE, WHITE, coat, point
 from rig import UNIT, line, mapped
+
 
 GREEN = "174933"
 RIB = "103B2B"
 LIGHT = "39765A"
 
 
-def cane(x, y, angle, size=1):
+def cane(scene, x, y, angle, size=1):
+    shape = scene.shape
     c, s = cos(radians(angle))*size, sin(radians(angle))*size
 
     def yarn(color, path):
@@ -29,7 +25,8 @@ def cane(x, y, angle, size=1):
     yarn("CA1E34", "14 -10 22 -15 C27 -5 15 -1 14 -10")
 
 
-def paw(x, y, tilt, far=False):
+def paw(scene, x, y, tilt, far=False):
+    shape = scene.shape
     scene.layer(f"Paw {x}", pivot=point(x, y), turn=tilt)
 
     def fur(name, ink, path, width=0):
@@ -45,7 +42,8 @@ def paw(x, y, tilt, far=False):
              (offset+5, -11, offset+4, -5, offset+5, 2)])
 
 
-def plume():
+def plume(scene):
+    shape = scene.shape
     scene.layer("Plume")
     shape("Feathers", coat(57, 178),
           "77 183 C46 138 69 89 123 85 107 76 133 78 123 64 "
@@ -56,7 +54,8 @@ def plume():
     shape("Silk", "EAE7E5", "135 91 C176 85 185 134 220 120 C184 146 170 96 135 91")
 
 
-def sweater():
+def sweater(scene):
+    shape = scene.shape
     scene.layer("Pine wool")
     shape("Pullover", line(point(200, 158), point(183, 356), "418362", "246042", "103727"),
           "106 163 C165 138 222 180 293 163 388 219 C429 301 410 359 366 368 "
@@ -70,11 +69,11 @@ def sweater():
         shape("Rib", LIGHT, [(x, y), (x+12, y-6+10*t), (x+12, y-3+10*t), (x, y+3)])
     for motif in [(193, 198, -32), (230, 222, 25), (198, 270, 16), (235, 294, -25),
                   (349, 320, 25), (381, 303, -22)]:
-        cane(*motif)
+        cane(scene, *motif)
     shape("Sleeve", line(point(259, 287), point(337, 318), "347853", GREEN),
           "278 257 C242 278 243 338 248 375 C268 386 301 386 321 374 "
           "C325 338 342 315 323 286")
-    cane(282, 321, -16)
+    cane(scene, 282, 321, -16)
     shape("Cuff", RIB, "246 356 C268 364 301 364 324 355 322 380 "
           "C305 391 263 390 245 380", 2)
     for x in range(250, 323, 6):
@@ -92,13 +91,12 @@ def sweater():
                               (x+27-23*t, y-19-12*t), (x+3, y+2-2*t)])
 
 
-def portrait():
-    head = scene.parts[-1]
-    scene.parts.clear()
-    scene.ids.clear()
-    plume()
-    paw(157, 388, 6, True)
-    paw(400, 438, -8, True)
+def winter_model():
+    scene = Maltese({"name": "JoySnow"})
+    shape = scene.shape
+    plume(scene)
+    paw(scene, 157, 388, 6, True)
+    paw(scene, 400, 438, -8, True)
     scene.layer("Hindquarters")
     shape("Haunch", coat(206, 425),
           "58 295 C37 216 64 158 116 155 C170 158 184 257 151 301 "
@@ -112,32 +110,15 @@ def portrait():
     for x in range(361, 416, 6):
         y = 356 - (x-385)*.15
         shape("Rib", LIGHT, [(x, y), (x-2, y-24), (x, y-24), (x+2, y)])
-    paw(283, 466, 1)
-    sweater()
-    scene.layer("Ears", pivot=point(174, 186), at=((357-174)/UNIT, (163-186)/UNIT),
+    paw(scene, 283, 466, 1)
+    sweater(scene)
+    pose = dict(pivot=point(174, 186), at=((357-174)/UNIT, (163-186)/UNIT),
                 scale=(69, 70), turn=-6)
+    scene.layer("Ears", **pose)
     shape("Folded ear", coat(84, 180), "121 92 C59 64 54 128 8 149 C1 176 73 163 92 146", 5)
     shape("Raised ear", coat(66, 176), "211 95 C235 55 289 73 342 80 "
           "C327 117 304 156 270 174", 5)
     shape("Rose", "D89B89", "249 89 C279 79 307 90 323 90 C311 122 288 147 265 151")
     shape("Tip", WHITE, "268 79 C289 79 316 78 340 82 320 111 C302 100 288 85 268 79")
-    head["ks"] = scene.current["ks"]
-    head["shapes"] = [g for g in head["shapes"] if g["nm"] not in
-                      {"Left ear", "Right ear", "Ear fold", "Ear fringe"}]
-    scene.parts.append(head)
-    for index, layer in enumerate(scene.parts, 1):
-        layer.update(ind=index, op=1)
-    movie = scene.movie()
-    movie.update(nm=ROOT.name, op=1)
-    return json.dumps(movie, separators=(",", ":")).encode()
-
-
-if __name__ == "__main__":
-    raw = portrait()
-    design = ROOT / "Design/JoyKnit.json"
-    if "--check" in sys.argv:
-        if design.read_bytes() != raw:
-            raise SystemExit("Rebuild JoyKnit")
-    else:
-        design.write_bytes(raw)
-        (ROOT / "JoyKnit.tgs").write_bytes(gzip.compress(raw, mtime=0))
+    scene.head(ears=False, **pose)
+    return scene.movie()

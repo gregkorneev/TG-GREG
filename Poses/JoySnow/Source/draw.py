@@ -6,8 +6,10 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT.parent / "Standing/Source"))
-from rig import CX, CY, END, UNIT, Scene, fixed, keys, mapped, oval
+sys.path.insert(0, str(ROOT.parent / "JoyBall/Source"))
+from sweater import winter_model
+from maltese import point
+from rig import END, Scene, fixed, keys, mapped, oval
 
 # Frame, head centre, tilt and squash. Both ears follow this pose before flopping.
 POSES = [
@@ -20,10 +22,6 @@ POSES = [
     (133, 362, 151, 5, 69, 70), (151, 350, 160, -9, 69, 70),
     (169, 357, 163, -6, 69, 70), (END, 357, 163, -6, 69, 70),
 ]
-
-
-def point(x, y):
-    return CX + (x-256)/UNIT, CY + (y-256)/UNIT
 
 
 def pivot(transform, x, y):
@@ -65,8 +63,6 @@ def expression(head):
 
 def dog(layers):
     parts = {layer["nm"]: layer for layer in layers}
-    for layer in layers:
-        layer["op"] = END
     for name in ("Head", "Ears"):
         parts[name]["ks"].update(
             p=keys([(t, [x, y, 0]) for t, x, y, *_ in POSES]),
@@ -169,8 +165,7 @@ def snowfall(scene):
 
 
 def build():
-    movie = json.loads((ROOT.parent / "JoyKnit/Design/JoyKnit.json").read_bytes())
-    movie.update(nm=ROOT.name, op=END)
+    movie = winter_model()
     dog(movie["layers"])
     snow = Scene({})
     snowfall(snow)

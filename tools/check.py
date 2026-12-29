@@ -18,21 +18,18 @@ MODELS = (("Standing", "Navy"), ("Seated", "Laptop"), ("Holiday", "Santa"), ("Li
           ("MacBook", "MacBookProSilver"), ("Tree", "Tree"), ("Laugh", "Laugh"),
           ("LaughPolo", "LaughPolo"), ("Flex", "Flex"), ("KseniaWave", "Ksenia-wave"),
           ("Ryzhaya", "Ryzhaya"), ("Hug", "Hug"), ("Together", "Together"),
-          ("ShrugPolo", "ShrugPolo"), ("HeartHands", "HeartHands"), ("JoyStanding", "JoyStanding"),
-          ("JoyBall", "JoyBall"), ("JoyKnit", "JoyKnit"), ("JoySnow", "JoySnow"))
+          ("ShrugPolo", "ShrugPolo"), ("HeartHands", "HeartHands"),
+          ("JoyBall", "JoyBall"), ("JoySnow", "JoySnow"))
 
 # These scenes were supplied as finished exports without an After Effects project.
 IMPORTS = {"Ryzhaya", "Hug"}
-STILLS = {"JoyStanding", "JoyKnit"}
-VECTOR_ONLY = IMPORTS | STILLS | {"JoyBall", "JoySnow"}
+VECTOR_ONLY = IMPORTS | {"JoyBall", "JoySnow"}
 
 # The approved Telegram file keeps its original internal composition name.
 COMPOSITIONS = {"Ksenia-wave": "Ksenia wave"}
 CHARACTERS = {
     "JoySnow": ("Джой",),
-    "JoyKnit": ("Джой",),
     "JoyBall": ("Джой",),
-    "JoyStanding": ("Джой",),
     "KseniaWave": ("Ксения",),
     "Ryzhaya": ("Такса",),
     "Hug": ("Ксения", "Такса"),
@@ -554,14 +551,11 @@ def imported_playback(folder, name, movie, raw):
     if (len(raw) > 65536 or sha256(raw).hexdigest() != report["sha256"]
             or gzip.decompress(raw) != (folder / f"Design/{name}.json").read_bytes()):
         raise ValueError(f"{name}: check TGS, JSON and playback digest")
-    if folder.name in STILLS and frames != 1:
-        raise ValueError(f"{name}: expected a still")
-    minimum = 1 if folder.name in STILLS else 2
     engines = ("tlottie", "rlottie")
     for engine in engines:
         data = report[engine]
         if (data["frames"] != frames or data["fps"] != movie["fr"]
-                or not minimum <= data["distinct"] <= frames or data["minimum_margin"] < 1):
+                or not 2 <= data["distinct"] <= frames or data["minimum_margin"] < 1):
             raise ValueError(f"{name}: check {engine} playback")
     return min(report[engine]["minimum_margin"] for engine in engines)
 

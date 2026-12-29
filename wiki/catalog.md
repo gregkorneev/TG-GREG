@@ -28,10 +28,8 @@
 | 16 | GREG и Ксения | [Together](../Poses/Together/) | [Together.tgs](../Poses/Together/Together.tgs) | [WebP](../Poses/Together/Preview/Together.webp) |
 | 17 | GREG | [ShrugPolo](../Poses/ShrugPolo/) | [ShrugPolo.tgs](../Poses/ShrugPolo/ShrugPolo.tgs) | [WebP](../Poses/ShrugPolo/Preview/ShrugPolo.webp) |
 | 18 | GREG | [HeartHands](../Poses/HeartHands/) | [HeartHands.tgs](../Poses/HeartHands/HeartHands.tgs) | [WebP](../Poses/HeartHands/Preview/HeartHands.webp) |
-| 19 | Джой | [JoyStanding](../Poses/JoyStanding/) | [JoyStanding.tgs](../Poses/JoyStanding/JoyStanding.tgs) | [WebP](../Poses/JoyStanding/Preview/JoyStanding.webp) |
-| 20 | Джой | [JoyBall](../Poses/JoyBall/) | [JoyBall.tgs](../Poses/JoyBall/JoyBall.tgs) | [WebP](../Poses/JoyBall/Preview/JoyBall.webp) |
-| 21 | Джой | [JoyKnit](../Poses/JoyKnit/) | [JoyKnit.tgs](../Poses/JoyKnit/JoyKnit.tgs) | [WebP](../Poses/JoyKnit/Preview/JoyKnit.webp) |
-| 22 | Джой | [JoySnow](../Poses/JoySnow/) | [JoySnow.tgs](../Poses/JoySnow/JoySnow.tgs) | [WebP](../Poses/JoySnow/Preview/JoySnow.webp) |
+| 19 | Джой | [JoyBall](../Poses/JoyBall/) | [JoyBall.tgs](../Poses/JoyBall/JoyBall.tgs) | [WebP](../Poses/JoyBall/Preview/JoyBall.webp) |
+| 20 | Джой | [JoySnow](../Poses/JoySnow/) | [JoySnow.tgs](../Poses/JoySnow/JoySnow.tgs) | [WebP](../Poses/JoySnow/Preview/JoySnow.webp) |
 
 ## Файлы и результаты проверок
 
@@ -395,25 +393,6 @@ SHA-256 TGS `5080d449fe88c606f9b28ca9c2d905ba1ee95fd9f2349a1c65249db3651ca559`
 
 [Воспроизведение](../Poses/HeartHands/Tests/playback.json) · [After Effects](../Poses/HeartHands/Tests/AfterEffects.json) · [Bodymovin-TG](../Poses/HeartHands/Tests/Bodymovin-TG.json) · [Суммы файлов](../Poses/HeartHands/Tests/SHA256SUMS) · [Контакт пальцев и пульс сердца](../Poses/HeartHands/Tests/HeartHands.json)
 
-### JoyStanding
-
-Джой · **[Poses/JoyStanding/JoyStanding.tgs](../Poses/JoyStanding/JoyStanding.tgs)** · 3298 Б
-
-[JSON](../Poses/JoyStanding/Design/JoyStanding.json) · [PNG](../Poses/JoyStanding/Tests/TGS-JoyStanding-000.png) · [WebP](../Poses/JoyStanding/Preview/JoyStanding.webp)
-
-| Параметр | Значение |
-| --- | --- |
-| Холст | 512 × 512 |
-| Рисунок | 1 кадр |
-| Слоёв | 9 |
-| Контуров | 48 |
-| Минимальное поле | 28 пикселей |
-| Проверка рисунка | tlottie и rlottie |
-
-SHA-256 TGS `d2f5050a33f41bb8e0f07b6eb17b7bf4f9b4285c532a630c57591ddd3477226a`
-
-[Воспроизведение](../Poses/JoyStanding/Tests/playback.json) · [Суммы файлов](../Poses/JoyStanding/Tests/SHA256SUMS)
-
 ### JoyBall
 
 Джой · **[Poses/JoyBall/JoyBall.tgs](../Poses/JoyBall/JoyBall.tgs)** · 5735 Б
@@ -432,25 +411,6 @@ SHA-256 TGS `d2f5050a33f41bb8e0f07b6eb17b7bf4f9b4285c532a630c57591ddd3477226a`
 SHA-256 TGS `928b7a86d7a76b9a19841e527cda6300bb26e08daba1f33d1dddd61c83082aed`
 
 [Воспроизведение](../Poses/JoyBall/Tests/playback.json) · [Суммы файлов](../Poses/JoyBall/Tests/SHA256SUMS)
-
-### JoyKnit
-
-Джой · **[Poses/JoyKnit/JoyKnit.tgs](../Poses/JoyKnit/JoyKnit.tgs)** · 7073 Б
-
-[JSON](../Poses/JoyKnit/Design/JoyKnit.json) · [PNG](../Poses/JoyKnit/Tests/TGS-JoyKnit-000.png) · [WebP](../Poses/JoyKnit/Preview/JoyKnit.webp)
-
-| Параметр | Значение |
-| --- | --- |
-| Холст | 512 × 512 |
-| Рисунок | 1 кадр |
-| Слоёв | 9 |
-| Контуров | 150 |
-| Минимальное поле | 40 пикселей |
-| Проверка рисунка | tlottie и rlottie |
-
-SHA-256 TGS `a2442db569bca9c0bfc2b873f35a238eeaaa09275826a40778575e9e9bcd2132`
-
-[Воспроизведение](../Poses/JoyKnit/Tests/playback.json) · [Суммы файлов](../Poses/JoyKnit/Tests/SHA256SUMS)
 
 ### JoySnow
 

@@ -6,22 +6,19 @@ from html import unescape
 from pathlib import Path
 import re
 
-from check import STILLS, VECTOR_ONLY, POSES_DIR, ROOT, SHARED, characters
+from check import VECTOR_ONLY, POSES_DIR, ROOT, SHARED, characters
 
 SOURCE = ROOT / "library"
 OUTPUT = ROOT / "index.html"
 
 # Only shared poses need an entry. The first scene is the default outfit.
 POSE_STACKS = {
-    "Джой стоит": ("JoyKnit", "JoyStanding"),
     "Стоя": ("Standing", "Casual"),
     "Хохот": ("LaughPolo", "Laugh"),
 }
 VECTOR_TITLES = {
     "JoySnow": ("Снежинка на носу", "Джой в новогоднем свитере косится на снежинку, чихает и встряхивает ушами."),
     "JoyBall": ("Красный мячик", "Джой прижимает лапой красный мячик и следит за отскоками, виляя хвостом."),
-    "JoyKnit": ("Новогодний свитер", "Джой в тёмно-зелёном свитере с высоким воротом и красно-белыми леденцами."),
-    "JoyStanding": ("Без свитера", "Мальтийская болонка. Джой чуть наклонил голову и показал кончик языка."),
     "Ryzhaya": ("Звезда на носу", "Такса держит гирлянду, следит за взлетающей звездой и подмигивает."),
     "Hug": ("Объятия", "Ксения прижимает Таксу к щеке. Обе закрывают глаза, вокруг кружатся снежинки."),
 }
@@ -89,10 +86,8 @@ def entry(number, pose, item):
     raw = (ROOT / files["tgs"]).read_bytes()
     if pose in VECTOR_ONLY:
         title, description = VECTOR_TITLES[pose]
-        action = "собака стоя мальтезе" if pose in STILLS else "собака Новый год"
-        if pose == "JoyKnit":
-            action += " Новый год вязка"
-        elif pose == "JoySnow":
+        action = "собака Новый год"
+        if pose == "JoySnow":
             action += " мальтезе болонка снег зима свитер"
         elif pose == "JoyBall":
             action = "собака мальтезе болонка игра мяч"
